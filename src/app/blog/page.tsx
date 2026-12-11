@@ -197,7 +197,7 @@ export default function BlogPage() {
                     <img 
                       src={post.image_url} 
                       alt={post.title}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain bg-gray-100 dark:bg-gray-800"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
                   </div>

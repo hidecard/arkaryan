@@ -71,8 +71,6 @@ export default function Navigation({
     setIsMenuOpen(false);
   };
 
-  if (!mounted) return null;
-
   return (
     <nav className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 ${
       currentActiveSection !== 'home'
@@ -119,16 +117,27 @@ export default function Navigation({
 
           {/* Theme Toggle */}
           <button
+            type="button"
+            aria-label="Toggle theme"
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
             className={`relative p-2.5 rounded-lg transition-all duration-200 ${
               theme === 'dark' ? 'text-amber-500' : 'text-gray-500 dark:text-gray-400'
             } hover:bg-gray-100 dark:hover:bg-gray-800/50`}
           >
-            {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+            {!mounted ? (
+              <span className="block w-5 h-5" aria-hidden="true" />
+            ) : theme === 'dark' ? (
+              <Sun className="w-5 h-5" />
+            ) : (
+              <Moon className="w-5 h-5" />
+            )}
           </button>
 
           {/* Mobile Menu Toggle */}
           <button
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded={isMenuOpen}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             className="lg:hidden relative p-2.5 rounded-lg transition-all duration-200 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800/50"
           >

@@ -220,7 +220,7 @@ export default function SkillsSection() {
                   <Globe className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="font-heading text-lg sm:text-xl font-bold text-gray-900 dark:text-white truncate">
+                  <h3 className="font-heading text-lg sm:text-xl font-bold text-gray-900 dark:text-white break-words">
                     {clusters[0].title}
                   </h3>
                   <p className="font-body text-xs sm:text-sm text-gray-500 dark:text-gray-400 hidden sm:block">
@@ -245,7 +245,7 @@ export default function SkillsSection() {
                   <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br ${cluster.color} flex items-center justify-center shrink-0`}>
                     <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
                   </div>
-                  <h3 className="font-heading text-base sm:text-lg font-bold text-gray-900 dark:text-white truncate">
+                  <h3 className="font-heading text-base sm:text-lg font-bold text-gray-900 dark:text-white break-words">
                     {cluster.title}
                   </h3>
                 </div>
@@ -267,7 +267,7 @@ export default function SkillsSection() {
                   <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br ${cluster.color} flex items-center justify-center shrink-0`}>
                     <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
                   </div>
-                  <h3 className="font-heading text-sm sm:text-base font-bold text-gray-900 dark:text-white truncate">
+                  <h3 className="font-heading text-sm sm:text-base font-bold text-gray-900 dark:text-white break-words">
                     {cluster.title}
                   </h3>
                 </div>

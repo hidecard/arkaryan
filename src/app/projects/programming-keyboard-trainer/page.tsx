@@ -393,8 +393,8 @@ export default function ProgrammingKeyboardTrainerPage() {
       {/* Navigation Tabs */}
       <section className="sticky top-0 z-40 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="flex space-x-8 overflow-x-auto py-4">
-            {['overview', 'features', 'troubleshooting'].map((tab) => (
+          <div className="flex space-x-4 sm:space-x-8 overflow-x-auto py-4">
+            {['overview', 'features', 'snippets', 'installation', 'troubleshooting'].map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}

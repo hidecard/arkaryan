@@ -135,7 +135,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${spaceGrotesk.variable} ${inter.variable} font-body antialiased bg-background text-foreground`}
+        className={`${spaceGrotesk.variable} ${inter.variable} font-body antialiased bg-background text-foreground overflow-x-clip`}
       >
         <ThemeProvider
           attribute="class"

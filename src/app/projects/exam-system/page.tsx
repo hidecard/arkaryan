@@ -306,7 +306,7 @@ export default function ExamSystemPage() {
       {/* Navigation Tabs */}
       <section className="sticky top-0 z-40 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="flex space-x-8 overflow-x-auto py-4">
+          <div className="flex space-x-4 sm:space-x-8 overflow-x-auto py-4">
             {['overview', 'features', 'technology', 'architecture', 'security'].map((tab) => (
               <button
                 key={tab}
@@ -429,8 +429,95 @@ export default function ExamSystemPage() {
               </div>
             </AnimatedSection>
           )}
-          
-          {/* Add more tabs as needed... */}
+
+          {/* Technology Tab */}
+          {activeTab === 'technology' && (
+            <AnimatedSection delay={400}>
+              <div className="space-y-8">
+                <h2 className="text-3xl font-bold mb-8">Technology Stack</h2>
+                <Card>
+                  <CardContent className="pt-6">
+                    <div className="grid md:grid-cols-2 gap-6">
+                      {techStack.map((item) => (
+                        <div key={`${item.category}-${item.technology}`} className="space-y-1">
+                          <div className="flex justify-between items-center gap-3">
+                            <span className="font-medium">{item.technology}</span>
+                            <Badge variant="secondary">{item.category}</Badge>
+                          </div>
+                          <p className="text-sm text-gray-600 dark:text-gray-400">{item.purpose}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </AnimatedSection>
+          )}
+
+          {/* Architecture Tab */}
+          {activeTab === 'architecture' && (
+            <AnimatedSection delay={400}>
+              <div className="space-y-8">
+                <h2 className="text-3xl font-bold mb-8">System Architecture</h2>
+                <div className="grid md:grid-cols-2 gap-8">
+                  {systemComponents.map((component) => (
+                    <Card key={component.title} className="h-full hover:shadow-lg transition-all duration-300">
+                      <CardHeader>
+                        <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mb-4">
+                          <component.icon className="h-6 w-6 text-blue-600 dark:text-blue-400" />
+                        </div>
+                        <CardTitle className="text-xl">{component.title}</CardTitle>
+                        <CardDescription>{component.description}</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <ul className="space-y-2">
+                          {component.features.slice(0, 4).map((feature) => (
+                            <li key={feature} className="flex items-start gap-2 text-sm">
+                              <CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-gray-600 dark:text-gray-400">{feature}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+            </AnimatedSection>
+          )}
+
+          {/* Security Tab */}
+          {activeTab === 'security' && (
+            <AnimatedSection delay={400}>
+              <div className="space-y-8">
+                <h2 className="text-3xl font-bold mb-8">Security</h2>
+                <div className="grid md:grid-cols-3 gap-8">
+                  {securityFeatures.map((item) => (
+                    <Card key={item.title} className="h-full hover:shadow-lg transition-all duration-300">
+                      <CardHeader>
+                        <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mb-4">
+                          <item.icon className="h-6 w-6 text-blue-600 dark:text-blue-400" />
+                        </div>
+                        <CardTitle className="text-xl">{item.title}</CardTitle>
+                        <CardDescription>{item.description}</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <ul className="space-y-2">
+                          {item.features.map((feature) => (
+                            <li key={feature} className="flex items-start gap-2 text-sm">
+                              <CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-gray-600 dark:text-gray-400">{feature}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+            </AnimatedSection>
+          )}
+
         </div>
       </section>
     </div>

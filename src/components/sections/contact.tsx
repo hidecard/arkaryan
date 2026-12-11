@@ -77,7 +77,7 @@ export default function ContactSection() {
                 <h3 className="font-medium mb-2">Location</h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Yangon, Myanmar</p>
                 <Button variant="outline" size="sm" className="hover:bg-purple-50 dark:hover:bg-purple-900/20 hover:border-purple-500 transition-colors" asChild>
-                  <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer">View map</a>
+                  <a href="https://maps.google.com/?q=Yangon,+Myanmar" target="_blank" rel="noopener noreferrer">View map</a>
                 </Button>
               </div>
             </div>

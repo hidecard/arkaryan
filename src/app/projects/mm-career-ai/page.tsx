@@ -226,7 +226,7 @@ export default function MMCareerAIPage() {
       {/* Navigation Tabs */}
       <section className="sticky top-0 z-40 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="flex space-x-8 overflow-x-auto py-4">
+          <div className="flex space-x-4 sm:space-x-8 overflow-x-auto py-4">
             {['overview', 'features', 'technology', 'usage', 'architecture'].map((tab) => (
               <button
                 key={tab}
@@ -417,6 +417,128 @@ export default function MMCareerAIPage() {
                     </div>
                   </CardContent>
                 </Card>
+              </div>
+            </AnimatedSection>
+          )}
+
+          {/* Usage Tab */}
+          {activeTab === 'usage' && (
+            <AnimatedSection delay={400}>
+              <div className="space-y-8">
+                <h2 className="text-3xl font-bold mb-8">How It Works</h2>
+                <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+                  One guided flow connects a skills-and-interests assessment to an
+                  AI-generated career guide, learning roadmap, related job
+                  suggestions, interview practice, a resume builder and an AI mentor.
+                </p>
+                <div className="space-y-6">
+                  {[
+                    {
+                      step: '1. Take the assessment',
+                      text: 'Enter your skills and interests with suggested tags, and get an AI-generated career guide with a match score, job summary, salary range, market demand, required experience, soft skills, interview tips, potential companies, recommended certifications and mentorship advice. Your guide is kept in localStorage for returning visits.',
+                    },
+                    {
+                      step: '2. Review your career guide and skill gaps',
+                      text: 'Compare possible roles, then check the gap analysis between your current skills and the target job requirements — gaps are grouped Beginner to Advanced, classified Essential/Recommended/Nice-to-have, with estimated learning time and milestones.',
+                    },
+                    {
+                      step: '3. Follow the learning roadmap',
+                      text: 'Work through the AI-generated multi-stage roadmap: each stage lists skills and tools to acquire, prerequisites, project ideas, success metrics and curated learning resources with external links. Stages can be copied to the clipboard, and the roadmap is print-friendly for offline reference.',
+                    },
+                    {
+                      step: '4. Explore learning resources',
+                      text: 'Open the curated resources for your career path — courses, tutorials, books, videos, certifications and workshops, each with platform, duration, level, price, rating and a direct external link.',
+                    },
+                    {
+                      step: '5. Check Myanmar job opportunities',
+                      text: 'Browse job openings in the Myanmar market with title, company, location, salary, type, description, requirements, benefits, source and application links, each with a match score based on your career guide.',
+                    },
+                    {
+                      step: '6. Practise interviews',
+                      text: 'Answer interview questions tailored to your target job across Behavioral, Technical, Situational and General categories, with difficulty levels, tips and key points. Submit answers for AI evaluation with a score, feedback, improvement tips and a suggested best answer; progress tracks answered count and average score.',
+                    },
+                    {
+                      step: '7. Build your resume',
+                      text: 'Fill in personal info, summary, skills, experience, education, certifications and projects, with AI wording suggestions and job-search keywords. Export the result as a PDF (jsPDF + html2canvas); work auto-saves to localStorage.',
+                    },
+                    {
+                      step: '8. Ask the AI mentor',
+                      text: 'Use the floating chat widget (bottom-right) for real-time career advice, interview tips and technology guidance in Burmese, with streaming responses and conversation history kept within the session.',
+                    },
+                  ].map((item) => (
+                    <Card key={item.step}>
+                      <CardHeader>
+                        <CardTitle className="text-xl">{item.step}</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{item.text}</p>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+            </AnimatedSection>
+          )}
+
+          {/* Architecture Tab */}
+          {activeTab === 'architecture' && (
+            <AnimatedSection delay={400}>
+              <div className="space-y-8">
+                <h2 className="text-3xl font-bold mb-8">Architecture</h2>
+                <div className="grid md:grid-cols-2 gap-8">
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-xl">Frontend</CardTitle>
+                      <CardDescription>Single-page application</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                        <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" /><span>React 19 with TypeScript, built with Vite</span></li>
+                        <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" /><span>Tailwind CSS for styling</span></li>
+                        <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" /><span>React Router for the guided flow between assessment, roadmap, jobs, interview practice and resume builder</span></li>
+                      </ul>
+                    </CardContent>
+                  </Card>
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-xl">AI Layer</CardTitle>
+                      <CardDescription>Gemini AI via Puter.js</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                        <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" /><span>gemini-3-flash-preview accessed through Puter.js — no API key required (Puter.js &quot;User-Pays&quot; model)</span></li>
+                        <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" /><span>Streaming chat responses for the AI mentor</span></li>
+                        <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" /><span>JSON-structured responses for career analysis and matching, resume suggestions and interview Q&amp;A generation</span></li>
+                      </ul>
+                    </CardContent>
+                  </Card>
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-xl">Persistence</CardTitle>
+                      <CardDescription>Browser-local storage</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                        <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" /><span>Career guide saved in localStorage for returning users</span></li>
+                        <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" /><span>Resume builder auto-saves to localStorage</span></li>
+                        <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" /><span>Mentor conversation history maintained within the session</span></li>
+                      </ul>
+                    </CardContent>
+                  </Card>
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-xl">Export</CardTitle>
+                      <CardDescription>Offline copies of your results</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                        <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" /><span>Resume PDF export using jsPDF + html2canvas</span></li>
+                        <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" /><span>Roadmap stages support copy-to-clipboard</span></li>
+                        <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" /><span>Print-friendly roadmap styling for offline reference</span></li>
+                      </ul>
+                    </CardContent>
+                  </Card>
+                </div>
               </div>
             </AnimatedSection>
           )}

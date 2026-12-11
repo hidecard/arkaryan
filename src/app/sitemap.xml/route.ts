@@ -12,6 +12,13 @@ export async function GET() {
 
   // Project routes based on directory structure
   const projects = [
+    'atuthin',
+    'zap-lang',
+    'cortexenv',
+    'wecare',
+    'smartzay',
+    'zap-vs-code-ext',
+    'code-notes-manager',
     'css-labs',
     'dwmblurglass',
     'exam-system',
