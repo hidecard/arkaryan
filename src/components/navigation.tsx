@@ -1,10 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { Moon, Sun, Menu, X } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useTheme } from 'next-themes';
-import VisitorCounter from '@/components/visitor-counter';
+import { Menu, X } from 'lucide-react';
 
 interface NavigationProps {
   activeSection?: string;
@@ -12,163 +10,146 @@ interface NavigationProps {
   showScrollNavigation?: boolean;
 }
 
-const navItems = [
-  { name: 'home', label: 'Home' },
-  { name: 'about', label: 'About' },
-  { name: 'skills', label: 'Skills' },
-  { name: 'projects', label: 'Projects' },
-  { name: 'blog', label: 'Blog' },
-  { name: 'services', label: 'Services' },
-  { name: 'experience', label: 'Experience' },
-  { name: 'contact', label: 'Contact' },
+const menuItems = [
+  { number: '02', name: 'about', label: 'About' },
+  { number: '03', name: 'projects', label: 'Selected work' },
+  { number: '04', name: 'services', label: 'Services' },
+  { number: '05', name: 'experience', label: 'Experience' },
+  { number: '06', name: 'skills', label: 'Skills' },
+  { number: '07', name: 'contact', label: 'Contact' },
 ];
 
-export default function Navigation({ 
-  activeSection = 'home', 
-  onSectionClick,
-}: NavigationProps) {
-  const [mounted, setMounted] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [currentActiveSection, setCurrentActiveSection] = useState(activeSection);
-  const { theme, setTheme } = useTheme();
+function YangonClock() {
+  const [time, setTime] = useState('--:--:--');
 
   useEffect(() => {
-    setMounted(true);
-    
-    // Handle scroll detection for active section
-    const handleScroll = () => {
-      const sections = ['home', 'about', 'skills', 'projects', 'blog', 'contact', 'services', 'experience', 'education', 'achievements'];
-      const currentSection = sections.find(section => {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          return rect.top <= 100 && rect.bottom >= 100;
-        }
-        return false;
-      });
-      
-      if (currentSection) {
-        setCurrentActiveSection(currentSection);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Initial check
-    return () => window.removeEventListener('scroll', handleScroll);
+    const formatter = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Yangon',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    });
+    const update = () => setTime(formatter.format(new Date()));
+    update();
+    const interval = window.setInterval(update, 1000);
+    return () => window.clearInterval(interval);
   }, []);
 
-  const scrollToSection = (sectionId: string) => {
+  return (
+    <p
+      className="hidden font-mono text-[11px] font-medium tracking-[0.18em] text-[#a8a49b] min-[761px]:block"
+      aria-label={`Current time in Yangon: ${time}`}
+    >
+      YANGON&nbsp;&nbsp;{time}
+    </p>
+  );
+}
+
+export default function Navigation({ onSectionClick }: NavigationProps) {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const closeMenu = useCallback(() => setIsMenuOpen(false), []);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeMenu();
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [closeMenu, isMenuOpen]);
+
+  const goToSection = (sectionId: string) => {
+    closeMenu();
     if (onSectionClick) {
       onSectionClick(sectionId);
-    } else {
-      const element = document.getElementById(sectionId);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        window.location.href = sectionId === 'home' ? '/' : `/#${sectionId}`;
-      }
+      return;
     }
-    setIsMenuOpen(false);
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.location.href = `/#${sectionId}`;
+    }
   };
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 ${
-      currentActiveSection !== 'home'
-        ? 'bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl border-b border-gray-200/70 dark:border-gray-800 shadow-sm'
-        : 'bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-b border-gray-200/50 dark:border-gray-800/70'
-    }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-        {/* Left: Logo */}
-        <div className="flex items-center">
-          <Link href="/" className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105">
-              <span className="text-white font-bold text-sm">AY</span>
-            </div>
-            <span className="hidden sm:block font-semibold text-gray-900 dark:text-white">Arkar Yan</span>
+    <>
+      <header className="sticky top-0 z-[100] border-b border-white/[0.13] bg-[#141412]/85 backdrop-blur-xl">
+        <div className="preview-wrap flex h-[76px] items-center justify-between gap-6">
+          <Link
+            href="/"
+            onClick={closeMenu}
+            className="flex min-w-0 items-center gap-3 text-[#f4f2ec]"
+            aria-label="Arkar Yan — home"
+          >
+            <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-[#e8262d] font-mono text-[13px] font-bold tracking-[0.08em] text-white">
+              AY
+            </span>
+            <span className="truncate font-mono text-[13px] font-semibold tracking-[0.22em]">
+              ARKAR YAN
+            </span>
           </Link>
-        </div>
 
-        {/* Center: Desktop Navigation */}
-        <div className="hidden lg:flex items-center justify-center flex-1">
-          <div className="flex items-center gap-1 rounded-full border border-gray-200/70 bg-gray-50/80 px-3 py-1 dark:border-gray-800 dark:bg-gray-800/60">
-            {navItems.map((item) => (
-              <button
-                key={item.name}
-                onClick={() => scrollToSection(item.name)}
-                className={`relative rounded-full px-3 py-1.5 text-sm font-medium transition-all duration-200 ${
-                  currentActiveSection === item.name
-                    ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-900'
-                    : 'text-gray-600 hover:bg-white hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
+          <div className="flex shrink-0 items-center gap-5 sm:gap-7">
+            <YangonClock />
+            <button
+              type="button"
+              onClick={() => setIsMenuOpen((open) => !open)}
+              aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isMenuOpen}
+              aria-controls="site-menu"
+              className="flex h-[46px] w-[46px] items-center justify-center rounded-full bg-[#e8262d] text-white transition-colors hover:bg-[#c4141a]"
+            >
+              {isMenuOpen ? (
+                <X className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              )}
+            </button>
           </div>
         </div>
+      </header>
 
-        {/* Right Actions */}
-        <div className="flex items-center gap-2">
-          {/* Visitor Counter */}
-          <div className="hidden sm:block">
-            <VisitorCounter variant="compact" showLabel={false} />
-          </div>
-
-          {/* Theme Toggle */}
-          <button
-            type="button"
-            aria-label="Toggle theme"
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            className={`relative p-2.5 rounded-lg transition-all duration-200 ${
-              theme === 'dark' ? 'text-amber-500' : 'text-gray-500 dark:text-gray-400'
-            } hover:bg-gray-100 dark:hover:bg-gray-800/50`}
-          >
-            {!mounted ? (
-              <span className="block w-5 h-5" aria-hidden="true" />
-            ) : theme === 'dark' ? (
-              <Sun className="w-5 h-5" />
-            ) : (
-              <Moon className="w-5 h-5" />
-            )}
-          </button>
-
-          {/* Mobile Menu Toggle */}
-          <button
-            type="button"
-            aria-label="Toggle menu"
-            aria-expanded={isMenuOpen}
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="lg:hidden relative p-2.5 rounded-lg transition-all duration-200 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800/50"
-          >
-            {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
-      </div>
-      </div>
-
-      {/* Mobile Menu - Full Width Below Nav */}
       {isMenuOpen && (
-        <div className="lg:hidden border-t border-gray-200/50 dark:border-gray-700/50 bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
-            <div className="grid grid-cols-2 gap-2">
-              {navItems.map((item) => (
-                <button
-                  key={item.name}
-                  onClick={() => scrollToSection(item.name)}
-                  className={`text-left px-4 py-3 rounded-xl transition-all duration-200 text-sm font-medium ${
-                    currentActiveSection === item.name
-                      ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-900'
-                      : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white'
-                  }`}
-                >
-                  {item.label}
-                </button>
+        <div
+          id="site-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site menu"
+          className="fixed inset-0 z-[90] overflow-y-auto bg-[#101010] pt-[76px] text-[#f4f2ec]"
+        >
+          <nav className="preview-wrap flex min-h-full flex-col justify-center py-12" aria-label="Homepage sections">
+            <p className="preview-label mb-8 text-[#e8262d]">Menu</p>
+            <ul className="divide-y divide-white/[0.13] border-y border-white/[0.13]">
+              {menuItems.map((item) => (
+                <li key={item.name}>
+                  <button
+                    type="button"
+                    onClick={() => goToSection(item.name)}
+                    className="group flex w-full items-baseline gap-5 py-4 text-left sm:gap-8 sm:py-5"
+                  >
+                    <span className="font-mono text-sm font-semibold tracking-[0.18em] text-[#e8262d]">
+                      {item.number}
+                    </span>
+                    <span className="font-heading text-[clamp(38px,8vw,84px)] font-extrabold leading-none tracking-[-0.04em] transition-colors group-hover:text-[#f2b33d] group-focus-visible:text-[#f2b33d]">
+                      {item.label}
+                    </span>
+                  </button>
+                </li>
               ))}
-            </div>
-          </div>
+            </ul>
+          </nav>
         </div>
       )}
-    </nav>
+    </>
   );
 }

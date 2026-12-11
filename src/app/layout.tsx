@@ -2,8 +2,6 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/theme-provider";
 import StructuredData from "@/components/structured-data";
-import { BackToTop } from "@/components/ui/back-to-top";
-import LoadingScreen from "@/components/loading-screen";
 import { metadata } from "./metadata";
 
 export default function RootLayout({
@@ -12,7 +10,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         {/* Fonts loaded at runtime, not build time: next/font/google fetches
             Google Fonts during `next build` and the Hostinger build fails
@@ -20,7 +18,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
         {/* Google Analytics */}
@@ -135,14 +133,12 @@ export default function RootLayout({
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="dark"
+          forcedTheme="dark"
+          enableSystem={false}
           disableTransitionOnChange
         >
-          <LoadingScreen>
-            {children}
-          </LoadingScreen>
-          <BackToTop />
+          {children}
           <Toaster />
         </ThemeProvider>
       </body>

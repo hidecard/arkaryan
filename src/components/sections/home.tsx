@@ -1,168 +1,92 @@
 'use client';
-import { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
-import { AnimatedSection } from '@/hooks/use-animations';
 
-// Custom Cursor Glow Component
-const CursorGlow = () => {
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setPosition({ x: e.clientX, y: e.clientY });
-      if (!isVisible) setIsVisible(true);
-    };
-
-    const handleMouseLeave = () => setIsVisible(false);
-    const handleMouseEnter = () => setIsVisible(true);
-
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    document.addEventListener('mouseleave', handleMouseLeave);
-    document.addEventListener('mouseenter', handleMouseEnter);
-
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('mouseleave', handleMouseLeave);
-      document.removeEventListener('mouseenter', handleMouseEnter);
-    };
-  }, [isVisible]);
-
-  return (
-    <>
-      <div
-        className={`fixed pointer-events-none z-50 transition-opacity duration-300 mix-blend-screen ${
-          isVisible ? 'opacity-100' : 'opacity-0'
-        }`}
-        style={{
-          left: position.x - 150,
-          top: position.y - 150,
-          width: 300,
-          height: 300,
-          background: 'radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(168, 85, 247, 0.08) 40%, transparent 70%)',
-        }}
-      />
-      <div
-        className={`fixed pointer-events-none z-50 transition-opacity duration-150 ${
-          isVisible ? 'opacity-100' : 'opacity-0'
-        }`}
-        style={{
-          left: position.x - 4,
-          top: position.y - 4,
-          width: 8,
-          height: 8,
-          background: 'linear-gradient(135deg, #6366f1, #a855f7)',
-          borderRadius: '50%',
-          boxShadow: '0 0 10px rgba(99, 102, 241, 0.5)',
-        }}
-      />
-    </>
-  );
-};
+import { ArrowDownRight } from 'lucide-react';
 
 interface HomeSectionProps {
-  scrollToSection: (sectionId: string) => void;
+  scrollToSection?: (section: string) => void;
 }
 
 export default function HomeSection({ scrollToSection }: HomeSectionProps) {
+  const goTo = (section: string) => {
+    if (scrollToSection) {
+      scrollToSection(section);
+    } else {
+      document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
-    <>
-      <CursorGlow />
-      <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden section-white px-4 py-24 sm:py-28 lg:px-0 lg:py-24">
-        {/* Background decorative elements */}
-        <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-          <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-100/80 blur-[120px] rounded-full dark:bg-blue-900/10" />
-          <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-100/70 blur-[120px] rounded-full dark:bg-purple-900/10" />
-        </div>
+    <section id="home" className="relative overflow-hidden bg-[#141412] text-[#f4f2ec]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-8 left-0 max-w-none select-none whitespace-nowrap font-heading text-[clamp(72px,13vw,190px)] font-black leading-none tracking-[-0.05em] text-white/[0.035]"
+      >
+        WEB · MOBILE · AI · EDUCATION
+      </div>
 
-        <div className="max-w-7xl mx-auto w-full relative z-10">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-6 xl:gap-8">
-            
-            {/* Left Content */}
-            <div className="order-2 space-y-6 text-center lg:order-1 lg:col-span-3 lg:text-left xl:space-y-8">
-              <AnimatedSection delay={300}>
-                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl font-bold leading-tight text-gray-900 dark:text-white">
-                  Hi, I am<br />
-                  <span>Arkar Yan</span>
-                </h1>
-              </AnimatedSection>
-              
-              <AnimatedSection delay={500}>
-                <p className="text-gray-600 dark:text-gray-400 text-base sm:text-lg max-w-md mx-auto lg:mx-0">
-                  Full-Stack & AI Product Engineer
-                </p>
-              </AnimatedSection>
-              
-              <AnimatedSection delay={700}>
-                <div className="flex flex-wrap gap-4 justify-center lg:justify-start">
-                  <Button 
-                    onClick={() => scrollToSection('contact')}
-                    className="bg-gray-900 hover:bg-gray-800 text-white dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100 px-6 sm:px-8 py-6 rounded-lg font-medium transition-all"
-                  >
-                    Start a conversation
-                  </Button>
-                  <Button 
-                    variant="outline"
-                    onClick={() => scrollToSection('projects')}
-                    className="border-gray-300 text-gray-900 hover:bg-gray-100 dark:border-gray-700 dark:text-white dark:hover:bg-gray-800 px-6 sm:px-8 py-6 rounded-lg font-medium transition-all bg-transparent"
-                  >
-                    Explore my work
-                  </Button>
-                </div>
-              </AnimatedSection>
-            </div>
+      <div className="preview-wrap relative grid items-center gap-14 pb-16 pt-[clamp(56px,8vw,104px)] min-[1021px]:grid-cols-[minmax(0,1.08fr)_minmax(320px,0.72fr)]">
+        <div className="min-w-0">
+          <p className="preview-label flex items-center gap-3 text-[#f4f2ec]">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#e8262d]" aria-hidden="true" />
+            Hi, I am Arkar
+          </p>
 
-            {/* Center Character Image */}
-            <div className="order-1 flex justify-center lg:order-2 lg:col-span-6">
-              <AnimatedSection delay={200}>
-                <div className="relative mx-auto aspect-square w-full max-w-[320px] sm:max-w-[400px] md:max-w-[480px] lg:max-w-[540px] xl:max-w-[620px]">
-                  <div className="absolute inset-0 bg-red-500/10 blur-3xl rounded-full scale-75" />
-                  <img 
-                    src="/hero-character.png" 
-                    alt="Arkar Yan Character" 
-                    className="w-full h-full object-contain relative z-10 drop-shadow-[0_0_30px_rgba(255,255,255,0.1)]"
-                  />
-                </div>
-              </AnimatedSection>
-            </div>
+          <h1 className="mt-7 font-heading text-[clamp(58px,9vw,138px)] font-black leading-[0.9] tracking-[-0.055em]">
+            Built for
+            <br />
+            <span className="text-[#e8262d]">useful</span>
+            <br />
+            ideas.
+          </h1>
 
-            {/* Right Content */}
-            <div className="order-3 space-y-6 text-center lg:col-span-3 lg:text-left xl:space-y-8">
-              <AnimatedSection delay={400}>
-                <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-4xl xl:text-5xl font-bold text-gray-900 dark:text-white">
-                  Built for<br />
-                  useful ideas.
-                </h2>
-              </AnimatedSection>
-              
-              <AnimatedSection delay={600}>
-                <p className="text-gray-600 dark:text-gray-400 text-base sm:text-lg max-w-md mx-auto lg:mx-0">
-                  Based in Yangon, Myanmar.
-                </p>
-              </AnimatedSection>
-              
-              <AnimatedSection delay={800}>
-                <div className="grid grid-cols-1 gap-4 max-w-md mx-auto sm:grid-cols-3 lg:grid-cols-1 lg:mx-0 xl:grid-cols-3">
-                  <div>
-                    <div className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">200+</div>
-                    <div className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">Projects Delivered</div>
-                  </div>
-                  <div>
-                    <div className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">10+</div>
-                    <div className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">Years Experience</div>
-                  </div>
-                  <div>
-                    <div className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">14.5K+</div>
-                    <div className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">Students Taught</div>
-                  </div>
-                </div>
-              </AnimatedSection>
-            </div>
+          <p className="mt-9 font-mono text-[12px] font-semibold leading-relaxed tracking-[0.2em] text-[#a8a49b] sm:text-[13px]">
+            FULL-STACK &amp; AI PRODUCT ENGINEER
+          </p>
 
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
+            <button
+              type="button"
+              onClick={() => goTo('projects')}
+              className="group flex items-center gap-4 font-mono text-[12px] font-bold tracking-[0.18em] text-[#f4f2ec]"
+            >
+              EXPLORE MY WORK
+              <span className="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#e8262d] text-white transition-colors group-hover:bg-[#c4141a]">
+                <ArrowDownRight className="h-6 w-6" aria-hidden="true" />
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => goTo('contact')}
+              className="border-b border-white/30 pb-1 font-mono text-[12px] font-semibold tracking-[0.14em] text-[#a8a49b] transition-colors hover:border-[#f2b33d] hover:text-[#f2b33d]"
+            >
+              Start a conversation
+            </button>
           </div>
-
         </div>
-      </section>
-    </>
+
+        <figure className="mx-auto w-full max-w-[420px] min-[1021px]:max-w-none">
+          <figcaption className="preview-label mb-5 text-[#6f6c64]">01 — Intro</figcaption>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/hero-character.png"
+            alt="Illustrated portrait of Arkar Yan"
+            className="mx-auto h-auto w-full max-w-[420px] object-contain min-[1021px]:max-w-[520px]"
+          />
+        </figure>
+      </div>
+
+      <div className="preview-wrap relative">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.13] py-6 font-mono text-[11px] font-semibold tracking-[0.18em]">
+          <p className="text-[#a8a49b]">BASED IN YANGON, MYANMAR</p>
+          <button
+            type="button"
+            onClick={() => goTo('about')}
+            className="text-[#e8262d] transition-colors hover:text-[#f2b33d]"
+          >
+            SCROLL TO EXPLORE
+          </button>
+        </div>
+      </div>
+    </section>
   );
 }

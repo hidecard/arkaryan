@@ -149,7 +149,7 @@ export default function BlogContent({ slug }: BlogContentProps) {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       <ReadingProgress targetId="article-content" height={3} />
       <Navigation activeSection="blog" />
-      <div className="pt-20">
+      <div className="pt-4">
         <div className="max-w-4xl mx-auto px-4 py-12">
         {/* Back Button */}
         <div className="mb-8">

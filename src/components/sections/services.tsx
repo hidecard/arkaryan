@@ -1,142 +1,132 @@
-'use client';
-import { AnimatedSection, AnimatedCard } from '@/hooks/use-animations';
+import { ArrowUpRight } from 'lucide-react';
 
-
-import { useState, useEffect, useRef } from 'react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Code, Database, Smartphone, Settings, Award, CheckCircle } from 'lucide-react';
+const services = [
+  {
+    number: '01',
+    title: 'Product engineering',
+    description:
+      'From a clear brief to a dependable, responsive product that is ready to ship.',
+    audience: 'Startups and product teams',
+    duration: '4–12 weeks',
+    bullets: [
+      'Full product lifecycle — discovery, design, build and launch',
+      'Responsive web and mobile frontends',
+      'API design, databases and production deployment',
+    ],
+    tags: ['TypeScript', 'React', 'Laravel', 'Rust', 'Flutter'],
+  },
+  {
+    number: '02',
+    title: 'Web & mobile apps',
+    description:
+      'Thoughtful interfaces and strong technical foundations across web, Flutter and native Android.',
+    audience: 'Businesses needing web + mobile',
+    duration: '6–16 weeks',
+    bullets: [
+      'Custom web applications (React, Laravel, Inertia.js)',
+      'Flutter cross-platform mobile apps',
+      'Native Android (Java, OpenVPN)',
+    ],
+    tags: ['React', 'Laravel', 'Inertia.js', 'Flutter', 'Native Android'],
+  },
+  {
+    number: '03',
+    title: 'AI & automation',
+    description:
+      'Useful AI features and workflows that solve a real problem instead of adding noise.',
+    audience: 'Teams adding practical AI',
+    duration: '3–8 weeks',
+    bullets: [
+      'Gemini AI integrations and assistants',
+      'AI-generated code sandboxing (Wasmtime)',
+      'Routing, recommendation and voice-alert features',
+    ],
+    tags: ['Gemini AI', 'Wasmtime', 'Routing', 'Voice alerts'],
+  },
+  {
+    number: '04',
+    title: 'Teaching & mentoring',
+    description:
+      'Practical guidance for people learning to build, debug and think like developers.',
+    audience: 'Students & junior developers',
+    duration: 'Ongoing',
+    bullets: [
+      'Full-stack web & mobile bootcamps',
+      '1-on-1 code reviews and debugging',
+      'Cybersecurity fundamentals labs',
+    ],
+    tags: ['Bootcamps', 'Code reviews', 'Debugging', 'Security labs'],
+  },
+];
 
 export default function ServicesSection() {
   return (
-    <section id="services" className="py-20 bg-gray-50 dark:bg-gray-800/50">
-      <div className="max-w-6xl mx-auto px-6">
-        <AnimatedSection>
-          <div className="mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">From first idea to finished product.</h2>
-            <p className="text-lg text-gray-600 dark:text-gray-400">
-              I work across strategy, design and engineering to make digital work feel simple and human.
-            </p>
-          </div>
-        </AnimatedSection>
-        
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {/* Service 1 */}
-          <AnimatedCard delay={200}>
-            <div className="bg-white dark:bg-gray-800 p-8 rounded-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300 hover:scale-105 group">
-              <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 group-hover:bg-blue-200 dark:group-hover:bg-blue-800/40">
-                <Code className="h-8 w-8 text-blue-600 dark:text-blue-400" />
-              </div>
-              <h3 className="text-xl font-semibold mb-4 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                Product engineering
-              </h3>
-              <p className="text-gray-600 dark:text-gray-400 mb-6">
-                From a clear brief to a dependable, responsive product that is ready to ship.
-              </p>
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">Full product lifecycle — discovery, design, build and launch</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">Responsive web and mobile frontends</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">API design, databases and production deployment</span>
-                </div>
-              </div>
-            </div>
-          </AnimatedCard>
+    <section id="services" className="preview-section bg-[#141412] text-[#f4f2ec]">
+      <div className="preview-wrap">
+        <p className="preview-label text-[#e8262d]">04 — What I do</p>
+        <div className="mt-7 grid gap-8 min-[1021px]:grid-cols-[minmax(0,1fr)_minmax(280px,0.42fr)] min-[1021px]:items-end">
+          <h2 className="preview-h2">
+            From first idea to finished <span className="text-[#f2b33d]">product.</span>
+          </h2>
+          <p className="max-w-md text-[17px] leading-[1.75] text-[#a8a49b]">
+            I work across strategy, design and engineering to make digital work feel simple and
+            human.
+          </p>
+        </div>
 
-          {/* Service 2 */}
-          <AnimatedCard delay={400}>
-            <div className="bg-white dark:bg-gray-800 p-8 rounded-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300 hover:scale-105 group">
-              <div className="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 group-hover:bg-green-200 dark:group-hover:bg-green-800/40">
-                <Smartphone className="h-8 w-8 text-green-600 dark:text-green-400" />
+        <div className="mt-16 border-t border-white/[0.13]">
+          {services.map((service) => (
+            <article
+              key={service.number}
+              className="grid gap-9 border-b border-white/[0.13] py-10 min-[1021px]:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] min-[1021px]:gap-16 min-[1021px]:py-12"
+            >
+              <div>
+                <p className="font-mono text-sm font-semibold tracking-[0.18em] text-[#e8262d]">
+                  {service.number}
+                </p>
+                <h3 className="mt-4 font-heading text-[clamp(32px,4vw,52px)] font-extrabold leading-none tracking-[-0.04em]">
+                  {service.title}
+                </h3>
+                <p className="mt-5 max-w-xl text-[16px] leading-[1.7] text-[#a8a49b]">
+                  {service.description}
+                </p>
+                <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-4 font-mono text-[11px] uppercase tracking-[0.14em]">
+                  <div>
+                    <dt className="text-[#6f6c64]">For</dt>
+                    <dd className="mt-1.5 text-[#f4f2ec]">{service.audience}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-[#6f6c64]">Timeline</dt>
+                    <dd className="mt-1.5 text-[#f4f2ec]">{service.duration}</dd>
+                  </div>
+                </dl>
               </div>
-              <h3 className="text-xl font-semibold mb-4 group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">
-                Web &amp; mobile apps
-              </h3>
-              <p className="text-gray-600 dark:text-gray-400 mb-6">
-                Thoughtful interfaces and strong technical foundations across web, Flutter and native Android.
-              </p>
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">Custom web applications (React, Laravel, Inertia.js)</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">Flutter cross-platform mobile apps</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">Native Android (Java, OpenVPN)</span>
-                </div>
-              </div>
-            </div>
-          </AnimatedCard>
 
-          {/* Service 3 */}
-          <AnimatedCard delay={600}>
-            <div className="bg-white dark:bg-gray-800 p-8 rounded-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300 hover:scale-105 group">
-              <div className="w-16 h-16 bg-purple-100 dark:bg-purple-900/30 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 group-hover:bg-purple-200 dark:group-hover:bg-purple-800/40">
-                <Database className="h-8 w-8 text-purple-600 dark:text-purple-400" />
+              <div className="flex gap-6">
+                <div className="min-w-0 flex-1">
+                  <ul className="space-y-4">
+                    {service.bullets.map((bullet) => (
+                      <li key={bullet} className="flex gap-3 text-[15px] leading-[1.65] text-[#a8a49b]">
+                        <span className="mt-[0.55em] h-2 w-2 shrink-0 rounded-full bg-[#f2b33d]" aria-hidden="true" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <ul className="mt-7 flex flex-wrap gap-2" aria-label={`${service.title} focus areas`}>
+                    {service.tags.map((tag) => (
+                      <li
+                        key={tag}
+                        className="rounded-full border border-white/[0.13] px-3 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[#a8a49b]"
+                      >
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <ArrowUpRight className="h-7 w-7 shrink-0 text-[#e8262d]" aria-hidden="true" />
               </div>
-              <h3 className="text-xl font-semibold mb-4 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
-                AI &amp; automation
-              </h3>
-              <p className="text-gray-600 dark:text-gray-400 mb-6">
-                Useful AI features and workflows that solve a real problem instead of adding noise.
-              </p>
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">Gemini AI integrations and assistants</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">AI-generated code sandboxing (Wasmtime)</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">Routing, recommendation and voice-alert features</span>
-                </div>
-              </div>
-            </div>
-          </AnimatedCard>
-
-          {/* Service 4 */}
-          <AnimatedCard delay={800}>
-            <div className="bg-white dark:bg-gray-800 p-8 rounded-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300 hover:scale-105 group">
-              <div className="w-16 h-16 bg-orange-100 dark:bg-orange-900/30 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 group-hover:bg-orange-200 dark:group-hover:bg-orange-800/40">
-                <Award className="h-8 w-8 text-orange-600 dark:text-orange-400" />
-              </div>
-              <h3 className="text-xl font-semibold mb-4 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
-                Teaching &amp; mentoring
-              </h3>
-              <p className="text-gray-600 dark:text-gray-400 mb-6">
-                Practical guidance for people learning to build, debug and think like developers.
-              </p>
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">Full-stack web &amp; mobile bootcamps</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">1-on-1 code reviews and debugging</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">Cybersecurity fundamentals labs</span>
-                </div>
-              </div>
-            </div>
-          </AnimatedCard>
+            </article>
+          ))}
         </div>
       </div>
     </section>
