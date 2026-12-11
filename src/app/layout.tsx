@@ -1,4 +1,3 @@
-import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -6,18 +5,6 @@ import StructuredData from "@/components/structured-data";
 import { BackToTop } from "@/components/ui/back-to-top";
 import LoadingScreen from "@/components/loading-screen";
 import { metadata } from "./metadata";
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-heading",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const inter = Inter({
-  variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
 
 export default function RootLayout({
   children,
@@ -27,6 +14,15 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Fonts loaded at runtime, not build time: next/font/google fetches
+            Google Fonts during `next build` and the Hostinger build fails
+            parsing that response. CSS variables are defined in globals.css. */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
         {/* Google Analytics */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-F67B1SFD7W"></script>
         <script
@@ -135,7 +131,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${spaceGrotesk.variable} ${inter.variable} font-body antialiased bg-background text-foreground overflow-x-clip`}
+        className="font-body antialiased bg-background text-foreground overflow-x-clip"
       >
         <ThemeProvider
           attribute="class"
