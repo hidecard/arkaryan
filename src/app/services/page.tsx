@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Navigation from '@/components/navigation';
 import SiteFooter from '@/components/site-footer';
+import NextSectionCta from '@/components/next-section-cta';
 import ServicesSection from '@/components/sections/services';
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default function ServicesPage() {
       <Navigation />
       <main>
         <ServicesSection />
+        <NextSectionCta title="Experience" href="/experience" />
       </main>
       <SiteFooter />
     </div>

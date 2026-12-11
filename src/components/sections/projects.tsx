@@ -43,24 +43,14 @@ function ProjectArt({ project, index }: { project: Project; index: number }) {
       />
       <text
         x="42"
-        y="112"
-        fill="#f4f2ec"
-        fontFamily="Archivo, system-ui, sans-serif"
-        fontSize={project.title.length > 16 ? 34 : project.title.length > 13 ? 38 : 44}
-        fontWeight="800"
-        letterSpacing="-1.5"
-      >
-        {project.title}
-      </text>
-      <text
-        x="44"
-        y="148"
-        fill="#a8a49b"
+        y="330"
+        fill="rgba(244,242,236,0.72)"
         fontFamily="'IBM Plex Mono', ui-monospace, monospace"
-        fontSize="17"
-        letterSpacing="3"
+        fontSize="30"
+        fontWeight="600"
+        letterSpacing="4"
       >
-        {project.category.toUpperCase()}
+        {String(index + 1).padStart(2, '0')}
       </text>
     </svg>
   );
@@ -86,29 +76,37 @@ export default function ProjectsSection() {
       <div className="preview-wrap">
         <p className="preview-label text-[#f2b33d]">03 — Selected work</p>
         <h2 className="preview-h2 mt-7">
-          Things I&apos;ve <span className="text-[#f2b33d]">made.</span>
+          Things I&apos;ve{' '}
+          <span className="text-[#f2b33d]">made.</span>
         </h2>
         <p className="mt-8 max-w-2xl text-[17px] leading-[1.75] text-[#a8a49b]">
           A selection of products, tools and experiments built across different platforms and
           problems.
         </p>
 
-        <div className="mt-12 flex flex-wrap gap-2.5" aria-label="Filter projects by category">
+        <div
+          className="mt-12 flex flex-nowrap gap-2.5 overflow-x-auto pb-2 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden min-[761px]:flex-wrap min-[761px]:overflow-visible min-[761px]:pb-0"
+          aria-label="Filter projects by category"
+        >
           {categories.map((category) => {
             const isActive = category === activeCategory;
+            const categoryCount =
+              category === 'All'
+                ? projects.length
+                : projects.filter((project) => project.category === category).length;
             return (
               <button
                 key={category}
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setActiveCategory(category)}
-                className={`rounded-full border px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.13em] transition-colors ${
+                className={`inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full border px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.13em] transition-colors ${
                   isActive
                     ? 'border-[#f2b33d] bg-[#f2b33d] text-[#141412]'
                     : 'border-white/[0.13] bg-transparent text-[#a8a49b] hover:border-[#f2b33d] hover:text-[#f2b33d]'
                 }`}
               >
-                {category}
+                {`${category} · ${categoryCount}`}
               </button>
             );
           })}
@@ -136,7 +134,7 @@ export default function ProjectsSection() {
                   </span>
                   <span className="absolute right-4 top-4 flex max-w-[48%] items-center gap-2 truncate rounded-full border border-white/15 bg-black/55 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.11em] text-[#f4f2ec] backdrop-blur-md">
                     <span
-                      className={`h-2 w-2 rounded-full ${isArchived ? 'bg-[#6f6c64]' : 'bg-[#7bc47f]'}`}
+                      className={`h-2 w-2 rounded-full ${isArchived ? 'bg-[#8a867e]' : 'bg-[#7bc47f]'}`}
                       aria-hidden="true"
                     />
                     {String(projectIndex + 1).padStart(2, '0')} · {project.status}
@@ -164,17 +162,40 @@ export default function ProjectsSection() {
                     ))}
                   </ul>
 
-                  {project.slug === 'atuthin' && (
+                  {project.slug === 'atuthin' ? (
                     <a
                       href="https://www.atuthin.com/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-[#f2b33d] px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#141412] transition-colors hover:bg-[#f4f2ec]"
+                      aria-label="Live view of AtuThin (opens in a new tab)"
+                      className="mt-6 inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full bg-[#f2b33d] px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#141412] transition-colors hover:bg-[#f4f2ec]"
                     >
                       Live view
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </a>
-                  )}
+                  ) : project.liveDemo ? (
+                    <a
+                      href={project.liveDemo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Live view of ${project.title} (opens in a new tab)`}
+                      className="mt-6 inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full border border-white/[0.25] px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#f4f2ec] transition-colors hover:border-[#f2b33d] hover:text-[#f2b33d]"
+                    >
+                      Live view
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  ) : project.source ? (
+                    <a
+                      href={project.source}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Source code for ${project.title} (opens in a new tab)`}
+                      className="mt-6 inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full border border-white/[0.25] px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#f4f2ec] transition-colors hover:border-[#f2b33d] hover:text-[#f2b33d]"
+                    >
+                      Source
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  ) : null}
                 </div>
               </article>
             );
@@ -182,17 +203,27 @@ export default function ProjectsSection() {
         </div>
 
         <div className="mt-12 flex flex-col items-center gap-6">
-          <p className="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#6f6c64]" aria-live="polite">
-            SHOWING {visibleProjects.length} OF {filteredProjects.length} PROJECTS
+          <p className="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#8a867e]" aria-live="polite">
+            {`SHOWING ${visibleProjects.length} OF ${filteredProjects.length} PROJECTS`}
           </p>
           {activeCategory === 'All' && !expanded && (
             <button
               type="button"
               onClick={() => setExpanded(true)}
               aria-label="Load more projects"
-              className="border border-white/[0.13] px-7 py-4 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#f4f2ec] transition-colors hover:border-[#f2b33d] hover:text-[#f2b33d]"
+              className="min-h-[44px] w-full border border-white/[0.13] px-7 py-4 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#f4f2ec] transition-colors hover:border-[#f2b33d] hover:text-[#f2b33d] min-[761px]:w-auto"
             >
               Load more projects
+            </button>
+          )}
+          {activeCategory === 'All' && expanded && (
+            <button
+              type="button"
+              onClick={() => setExpanded(false)}
+              aria-label="Show fewer projects"
+              className="min-h-[44px] w-full border border-white/[0.13] px-7 py-4 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#f4f2ec] transition-colors hover:border-[#f2b33d] hover:text-[#f2b33d] min-[761px]:w-auto"
+            >
+              Show less
             </button>
           )}
         </div>

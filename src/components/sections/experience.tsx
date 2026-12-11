@@ -72,7 +72,8 @@ export default function ExperienceSection() {
       <div className="preview-wrap">
         <p className="preview-label text-[#e8262d]">05 — Experience</p>
         <h2 className="preview-h2 mt-7">
-          Building since <span className="text-[#f2b33d]">2014.</span>
+          Building since{' '}
+          <span className="text-[#f2b33d]">2014.</span>
         </h2>
 
         <div className="mt-16 border-t border-white/[0.13]">
@@ -85,7 +86,7 @@ export default function ExperienceSection() {
                 <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-[#a8a49b]">
                   {experience.period}
                 </p>
-                <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#6f6c64]">
+                <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#8a867e]">
                   {experience.type}
                 </p>
               </div>

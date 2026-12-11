@@ -210,7 +210,7 @@ export default function MMCareerAIPage() {
                 >
                   <stat.icon className="mx-auto mb-2 h-6 w-6 text-[#f2b33d]" />
                   <div className="font-heading text-2xl font-bold tracking-[-0.02em] text-[#f4f2ec]">{stat.value}</div>
-                  <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#6f6c64]">{stat.label}</div>
+                  <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#8a867e]">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -367,7 +367,7 @@ export default function MMCareerAIPage() {
                               }}
                             ></div>
                           </div>
-                          <span className="font-mono text-[11px] tracking-[0.12em] text-[#6f6c64]">{tech.level}%</span>
+                          <span className="font-mono text-[11px] tracking-[0.12em] text-[#8a867e]">{tech.level}%</span>
                         </div>
                       ))}
                     </div>

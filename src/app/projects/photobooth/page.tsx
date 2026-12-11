@@ -393,7 +393,7 @@ export default function PhotoBoothPage() {
                 >
                   <stat.icon className="mx-auto mb-2 h-6 w-6 text-[#f2b33d]" />
                   <div className="font-heading text-2xl font-bold tracking-[-0.02em] text-[#f4f2ec]">{stat.value}</div>
-                  <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#6f6c64]">{stat.label}</div>
+                  <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#8a867e]">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -554,11 +554,11 @@ export default function PhotoBoothPage() {
                         <div key={index} className="flex items-center justify-between gap-4 rounded-[14px] border border-white/[0.13] bg-white/[0.04] p-3">
                           <div className="flex items-center gap-3">
                             <div className="w-2 h-2 bg-[#e8262d] rounded-full"></div>
-                            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6f6c64]">{tech.category}</span>
+                            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#8a867e]">{tech.category}</span>
                           </div>
                           <div className="text-right">
                             <Badge variant="outline" className="rounded-full border border-white/[0.13] bg-transparent px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[#a8a49b]">{tech.technology}</Badge>
-                            <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[#6f6c64]">{tech.purpose}</p>
+                            <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[#8a867e]">{tech.purpose}</p>
                           </div>
                         </div>
                       ))}

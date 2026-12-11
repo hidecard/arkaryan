@@ -4,6 +4,8 @@ import { ThemeProvider } from "@/components/theme-provider";
 import StructuredData from "@/components/structured-data";
 import { metadata } from "./metadata";
 
+export { metadata };
+
 export default function RootLayout({
   children,
 }: Readonly<{

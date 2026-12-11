@@ -119,7 +119,9 @@ export default function SkillsSection() {
       <div className="preview-wrap">
         <p className="preview-label text-[#e8262d]">06 — Technical skills</p>
         <h2 className="preview-h2 mt-7">
-          Tools I <span className="text-[#f2b33d]">work</span> with.
+          Tools I{' '}
+          <span className="text-[#f2b33d]">work</span>{' '}
+          with.
         </h2>
         <p className="mt-8 max-w-2xl text-[17px] leading-[1.75] text-[#a8a49b]">
           Programming, systems, security, mobile and teaching — grouped by discipline so you can
@@ -140,7 +142,7 @@ export default function SkillsSection() {
               </h3>
               <p className="mt-3 text-[15px] leading-[1.65] text-[#a8a49b]">{group.description}</p>
               <ul className="mt-7 flex flex-wrap gap-2" aria-label={`${group.title} skills`}>
-                {group.skills.map((skill) => (
+                {[...new Set(group.skills)].map((skill) => (
                   <li
                     key={skill}
                     className="max-w-full break-words rounded-full border border-white/[0.13] px-3 py-1.5 font-mono text-[10px] font-medium uppercase leading-relaxed tracking-[0.08em] text-[#a8a49b]"

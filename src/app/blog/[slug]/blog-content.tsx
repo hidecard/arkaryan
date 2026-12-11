@@ -118,8 +118,30 @@ export default function BlogContent({ slug }: BlogContentProps) {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#141412] py-12 font-body text-[#f4f2ec]">
-        <div className="h-12 w-12 animate-spin rounded-full border-b-2 border-[#e8262d]"></div>
+      <div className="min-h-screen overflow-x-clip bg-[#141412] font-body text-[#f4f2ec]">
+        <Navigation />
+        <div className="pt-4">
+          <div className="mx-auto w-full max-w-4xl px-[clamp(20px,5vw,64px)] py-12">
+            <p className="preview-label mb-5 text-[#e8262d]">Writing</p>
+            <div
+              className="overflow-hidden rounded-[18px] border border-white/[0.13] bg-[#1d1d1a]"
+              aria-busy="true"
+              aria-label="Loading blog post"
+              role="status"
+            >
+              <div className="h-64 animate-pulse bg-white/[0.06] md:h-96" aria-hidden="true" />
+              <div className="space-y-4 p-6 md:p-8" aria-hidden="true">
+                <div className="h-6 w-24 animate-pulse rounded-full bg-white/[0.06]" />
+                <div className="h-10 w-full animate-pulse rounded bg-white/[0.06]" />
+                <div className="h-10 w-2/3 animate-pulse rounded bg-white/[0.06]" />
+                <div className="h-4 w-1/3 animate-pulse rounded bg-white/[0.06]" />
+                <div className="h-4 w-full animate-pulse rounded bg-white/[0.06]" />
+                <div className="h-4 w-full animate-pulse rounded bg-white/[0.06]" />
+                <div className="h-4 w-5/6 animate-pulse rounded bg-white/[0.06]" />
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     );
   }
@@ -136,7 +158,7 @@ export default function BlogContent({ slug }: BlogContentProps) {
             </p>
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#e8262d] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#c4141a]"
+              className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full bg-[#e8262d] px-7 py-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b33d] focus-visible:ring-offset-4 focus-visible:ring-offset-[#141412] font-mono text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#c4141a]"
             >
               Browse All Posts
             </Link>
@@ -155,8 +177,8 @@ export default function BlogContent({ slug }: BlogContentProps) {
         {/* Back Button */}
         <div className="mb-8">
           <Link
-            href="/"
-            className="mb-4 inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#a8a49b] transition-colors hover:text-[#f2b33d]"
+            href="/blog"
+            className="mb-4 inline-flex min-h-[44px] items-center gap-2 font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b33d] focus-visible:ring-offset-4 focus-visible:ring-offset-[#141412] text-[11px] font-semibold uppercase tracking-[0.18em] text-[#a8a49b] transition-colors hover:text-[#f2b33d]"
           >
             <ArrowLeft className="h-4 w-4 text-[#e8262d]" />
             Back to Blog
@@ -202,19 +224,25 @@ export default function BlogContent({ slug }: BlogContentProps) {
                 {post.title}
               </h1>
               
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-[#6f6c64]">
-                <div className="flex items-center space-x-2">
-                  <User className="h-4 w-4" />
-                  <span>{post.author}</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Calendar className="h-4 w-4" />
-                  <span>{post.date}</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Clock className="h-4 w-4" />
-                  <span>{post.readTime}</span>
-                </div>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-[#8a867e]">
+                {post.author?.trim() && (
+                  <div className="flex items-center space-x-2">
+                    <User className="h-4 w-4" />
+                    <span>{post.author}</span>
+                  </div>
+                )}
+                {post.date?.trim() && (
+                  <div className="flex items-center space-x-2">
+                    <Calendar className="h-4 w-4" />
+                    <span>{post.date}</span>
+                  </div>
+                )}
+                {post.readTime?.trim() && (
+                  <div className="flex items-center space-x-2">
+                    <Clock className="h-4 w-4" />
+                    <span>{post.readTime}</span>
+                  </div>
+                )}
                 <div className="flex items-center space-x-2">
                   <Eye className="h-4 w-4" />
                   <span>{viewCount.toLocaleString()} views</span>
@@ -278,7 +306,7 @@ export default function BlogContent({ slug }: BlogContentProps) {
             <h2 className="mb-6 font-heading text-2xl font-extrabold tracking-[-0.02em] text-[#f4f2ec] md:text-3xl">Related Posts</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {relatedPosts.map((relatedPost) => (
-                <Card key={relatedPost.id} className="overflow-hidden rounded-[18px] border-white/[0.13] bg-[#1d1d1a] py-0 text-[#f4f2ec] shadow-none transition-colors duration-300 hover:border-[#f2b33d]/50">
+                <Card key={relatedPost.id} className="group relative overflow-hidden rounded-[18px] border-white/[0.13] bg-[#1d1d1a] py-0 text-[#f4f2ec] shadow-none transition-colors duration-300 hover:border-[#f2b33d]/50">
                   {relatedPost.image_url && (
                     <div className="h-48 relative overflow-hidden">
                       <img 
@@ -299,8 +327,14 @@ export default function BlogContent({ slug }: BlogContentProps) {
                         </Badge>
                       )}
                     </div>
-                    <CardTitle className="line-clamp-2 font-heading text-xl font-bold tracking-[-0.02em] text-[#f4f2ec]">
-                      {relatedPost.title}
+                    <CardTitle className="line-clamp-2 font-heading text-xl font-bold tracking-[-0.02em] text-[#f4f2ec] transition-colors group-hover:text-[#f2b33d]">
+                      <Link
+                        href={`/blog/${relatedPost.id}`}
+                        aria-label={`Read: ${relatedPost.title}`}
+                        className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-[#f2b33d]"
+                      >
+                        {relatedPost.title}
+                      </Link>
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="pb-6">
@@ -308,10 +342,10 @@ export default function BlogContent({ slug }: BlogContentProps) {
                       {relatedPost.excerpt}
                     </CardDescription>
                     <div className="flex items-center justify-between">
-                      <Link href={`/blog/${relatedPost.id}`} className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/[0.13] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f4f2ec] transition-colors hover:border-[#f2b33d] hover:text-[#f2b33d]">
+                      <span className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border border-white/[0.13] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f4f2ec] transition-colors group-hover:border-[#f2b33d] group-hover:text-[#f2b33d]" aria-hidden="true">
                         Read More
                         <ExternalLink className="h-4 w-4 text-[#e8262d]" />
-                      </Link>
+                      </span>
                     </div>
                   </CardContent>
                 </Card>

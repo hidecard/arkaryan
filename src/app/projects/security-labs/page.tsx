@@ -342,7 +342,7 @@ export default function SecurityLabsPage() {
                 >
                   <stat.icon className="mx-auto mb-2 h-6 w-6 text-[#f2b33d]" />
                   <div className="font-heading text-2xl font-bold text-[#f4f2ec]">{stat.value}</div>
-                  <div className="text-xs text-[#6f6c64]">{stat.label}</div>
+                  <div className="text-xs text-[#8a867e]">{stat.label}</div>
                 </div>
               ))}
             </div>

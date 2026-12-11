@@ -10,7 +10,8 @@ export default function AboutSection() {
       <div className="preview-wrap">
         <p className="preview-label text-[#e8262d]">02 — About</p>
         <h2 className="preview-h2 mt-7 max-w-5xl">
-          Ideas are only useful when they become <span className="text-[#f2b33d]">real.</span>
+          Ideas are only useful when they become{' '}
+          <span className="text-[#f2b33d]">real.</span>
         </h2>
 
         <div className="mt-12 grid gap-8 text-[17px] leading-[1.75] text-[#a8a49b] min-[1021px]:grid-cols-2 min-[1021px]:gap-16">
@@ -36,7 +37,7 @@ export default function AboutSection() {
               <dt className="font-heading text-[clamp(30px,4vw,48px)] font-extrabold leading-none tracking-[-0.035em]">
                 {fact.value}
               </dt>
-              <dd className="mt-3 font-mono text-[11px] font-medium uppercase leading-relaxed tracking-[0.16em] text-[#6f6c64]">
+              <dd className="mt-3 font-mono text-[11px] font-medium uppercase leading-relaxed tracking-[0.16em] text-[#8a867e]">
                 {fact.label}
               </dd>
             </div>

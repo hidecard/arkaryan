@@ -326,7 +326,7 @@ export default function KGEnglishPage() {
                 >
                   <stat.icon className="h-6 w-6 mx-auto mb-2 text-[#7bc47f]" />
                   <div className="font-heading text-2xl font-extrabold text-[#f4f2ec]">{stat.value}</div>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6f6c64]">{stat.label}</div>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#8a867e]">{stat.label}</div>
                 </div>
               ))}
             </div>

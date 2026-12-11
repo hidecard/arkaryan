@@ -52,6 +52,16 @@ export default async function ProjectDetailPage({
         ? paragraph.slice(project.title.length + 1).trim()
         : paragraph
     )
+    .filter(Boolean)
+    // Live/Source buttons already carry these links, so drop the raw
+    // "Live: <url>" / "Source: <url>" label lines from the body copy.
+    .map((paragraph) =>
+      paragraph
+        .split('\n')
+        .filter((line) => !/^\s*(Live|Source):/.test(line))
+        .join('\n')
+        .trim()
+    )
     .filter(Boolean);
 
   return (
@@ -62,7 +72,7 @@ export default async function ProjectDetailPage({
           <AnimatedSection>
             <Link
               href="/selected-work"
-              className="mb-10 inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#a8a49b] transition-colors hover:text-[#f2b33d]"
+              className="mb-10 inline-flex min-h-[44px] items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#a8a49b] transition-colors hover:text-[#f2b33d]"
             >
               <ArrowLeft className="h-4 w-4 text-[#e8262d]" aria-hidden="true" />
               Back to selected work
@@ -93,19 +103,19 @@ export default async function ProjectDetailPage({
                   href={project.liveDemo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 rounded-full bg-[#e8262d] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#c4141a]"
+                  className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full bg-[#e8262d] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#c4141a]"
                 >
                   <Play className="h-4 w-4" aria-hidden="true" />
-                  View Live Demo
+                  Live View
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 </a>
               )}
-              {project.source && (
+              {project.source && project.slug !== 'atuthin' && (
                 <a
                   href={project.source}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.13] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#f4f2ec] transition-colors hover:border-[#f2b33d] hover:text-[#f2b33d]"
+                  className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-white/[0.13] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#f4f2ec] transition-colors hover:border-[#f2b33d] hover:text-[#f2b33d]"
                 >
                   <Github className="h-4 w-4" aria-hidden="true" />
                   View Source
@@ -179,19 +189,19 @@ export default async function ProjectDetailPage({
                 </h2>
                 <dl className="grid gap-6 sm:grid-cols-3">
                   <div>
-                    <dt className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6f6c64]">
+                    <dt className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8a867e]">
                       Role
                     </dt>
                     <dd className="font-medium text-[#f4f2ec]">{project.role}</dd>
                   </div>
                   <div>
-                    <dt className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6f6c64]">
+                    <dt className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8a867e]">
                       Period
                     </dt>
                     <dd className="font-medium text-[#f4f2ec]">{project.period}</dd>
                   </div>
                   <div>
-                    <dt className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6f6c64]">
+                    <dt className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8a867e]">
                       Status
                     </dt>
                     <dd className="font-medium text-[#f4f2ec]">{project.status}</dd>

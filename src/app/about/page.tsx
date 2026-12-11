@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Navigation from '@/components/navigation';
 import SiteFooter from '@/components/site-footer';
+import NextSectionCta from '@/components/next-section-cta';
 import AboutSection from '@/components/sections/about';
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default function AboutPage() {
       <Navigation />
       <main>
         <AboutSection />
+        <NextSectionCta title="Selected work" href="/selected-work" />
       </main>
       <SiteFooter />
     </div>

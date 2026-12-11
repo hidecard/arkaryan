@@ -5,12 +5,14 @@ import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 
 const menuItems = [
+  { number: '01', href: '/', label: 'Intro' },
   { number: '02', href: '/about', label: 'About' },
   { number: '03', href: '/selected-work', label: 'Selected work' },
   { number: '04', href: '/services', label: 'Services' },
   { number: '05', href: '/experience', label: 'Experience' },
   { number: '06', href: '/skills', label: 'Skills' },
   { number: '07', href: '/contact', label: 'Contact' },
+  { number: '08', href: '/blog', label: 'Blog' },
 ];
 
 function YangonClock() {
@@ -126,17 +128,17 @@ export default function Navigation() {
           </div>
 
           <nav
-            className="preview-wrap flex min-h-[calc(100dvh-76px)] flex-col justify-center py-12"
+            className="preview-wrap flex min-h-[calc(100dvh-76px)] flex-col justify-center py-8 min-[761px]:py-12"
             aria-label="Site sections"
           >
-            <p className="preview-label mb-8 text-[#e8262d]">Menu</p>
+            <p className="preview-label mb-6 text-[#e8262d] min-[761px]:mb-8">Menu</p>
             <ul className="divide-y divide-white/[0.13] border-y border-white/[0.13]">
               {menuItems.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     onClick={closeMenu}
-                    className="group flex w-full items-baseline gap-5 py-4 text-left sm:gap-8 sm:py-5"
+                    className="group flex min-h-[44px] w-full items-baseline gap-5 py-3 text-left sm:gap-8 min-[761px]:py-5"
                   >
                     <span className="font-mono text-sm font-semibold tracking-[0.18em] text-[#e8262d]">
                       {item.number}
@@ -148,7 +150,7 @@ export default function Navigation() {
                 </li>
               ))}
             </ul>
-            <p className="mt-8 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#6f6c64]">
+            <p className="mt-8 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#8a867e]">
               Arkar Yan — Yangon, Myanmar
             </p>
           </nav>
