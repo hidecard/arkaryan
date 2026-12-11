@@ -7,7 +7,7 @@ import { getDetailPath, projects } from '@/data/projects';
 
 /**
  * End-of-detail strip rendered below every /projects/* page, above the
- * footer. For the 15 projects in @/data/projects it links onward to the
+ * footer. For the 16 projects in @/data/projects it links onward to the
  * next project (wrapping from the last back to the first); legacy static
  * slugs (photobooth, yha-ai, …) get the contact CTA only.
  */

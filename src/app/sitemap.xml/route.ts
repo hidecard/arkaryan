@@ -19,6 +19,7 @@ export async function GET() {
   // Project routes based on directory structure
   const projects = [
     'atuthin',
+    'db-quick-browser',
     'zap-lang',
     'cortexenv',
     'wecare',

@@ -39,6 +39,38 @@ Role: Founder & Creator. Status: Active.
 Live: https://www.atuthin.com/`
   },
 {
+    title: 'DB Quick-Browser',
+    slug: 'db-quick-browser',
+    description: 'A fast, safe local database browser for SQLite, MySQL and PostgreSQL — schema explorer, paginated data grid, multi-tab SQL runner and three-layer read-only protection, shipped as Windows, Linux and macOS installers.',
+    technologies: ['Go', 'Wails', 'React', 'TypeScript', 'SQLite', 'MySQL', 'PostgreSQL'],
+    category: 'Developer tools',
+    status: 'Open source',
+    role: 'Creator',
+    period: '2026–Present',
+    featured: true,
+    liveDemo: 'https://github.com/hidecard/db-quick-browser/releases/tag/v0.3.0',
+    source: 'https://github.com/hidecard/db-quick-browser',
+    features: [
+      'Schema explorer with lazy-loaded tables, columns, indexes and foreign keys, plus foreign-key quick jump and referenced-by lookup.',
+      'Paginated data grid with sort, structured filters and quick search; safe inline editing with SQL preview, a single transaction and affected-row verification.',
+      'Multi-tab SQL scratchpad with CodeMirror editor, schema autocomplete, statement splitting, query cancellation, saved queries and history.',
+      'Three-layer read-only mode (UI lock, backend rejection and database session lock) so production databases cannot be changed by accident.',
+      'Passwords in the OS keyring, connection URL paste, SSH tunnel, CSV import and streaming CSV/JSON/SQL export.',
+      'ERD view, schema compare with migration SQL preview, code generation for Laravel, Go and TypeScript, backup/dump and a Ctrl+K command palette.',
+      'Released for Windows (installer and portable .exe), Linux (.deb) and macOS (.dmg) through GitHub Actions.'
+    ],
+    detailedDescription: `DB Quick-Browser
+A fast, safe local database browser for SQLite, MySQL and PostgreSQL — built for daily use, opening quickly and making it hard to change the wrong database by accident.
+
+The approach: A Go backend behind a dialect interface keeps SQLite, MySQL and PostgreSQL differences in one place, while the React and TypeScript frontend talks to it through typed Wails bindings. Identifiers are whitelisted against the schema and quoted per dialect, values are always bound parameters, and every mutation is previewed as SQL before it runs in a transaction.
+
+Safety first: Read-only profiles are locked at three layers — the UI, the backend and the database session itself. Passwords live in the OS keyring, never in the app database, and destructive statements need explicit confirmation.
+
+Role: Creator, 2026–Present. Status: Open source, v0.3.0 released for Windows, Linux and macOS.
+Live: https://github.com/hidecard/db-quick-browser/releases/tag/v0.3.0
+Source: https://github.com/hidecard/db-quick-browser`
+  },
+{
     title: 'ZAP Lang',
     slug: 'zap-lang',
     description: 'A fast, expressive programming language and developer tool with a Rust runtime, dynamic typing and a self-hosting compiler toolchain.',
