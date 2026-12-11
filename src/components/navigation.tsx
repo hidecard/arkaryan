@@ -37,7 +37,7 @@ export default function Navigation({
     
     // Handle scroll detection for active section
     const handleScroll = () => {
-      const sections = ['home', 'about', 'skills', 'projects', 'blog', 'contact', 'learning-paths', 'services', 'experience', 'education', 'achievements'];
+      const sections = ['home', 'about', 'skills', 'projects', 'blog', 'contact', 'services', 'experience', 'education', 'achievements'];
       const currentSection = sections.find(section => {
         const element = document.getElementById(section);
         if (element) {

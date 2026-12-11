@@ -8,47 +8,49 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Award, Code, Settings, Briefcase, Calendar } from 'lucide-react';
 
-// Experience data
+// Experience data — synced to the live site (arkaryan.net) 2026-12-11.
+// Live lists bullets per role; the repo renders the `technologies` array,
+// so the live bullets are stored there (see DIFF.md).
 const experiences = [
   {
     title: 'Programming Instructor & Project Manager',
     company: 'YHA Computer',
-    period: '2024 – Present',
+    period: '2024 — Present',
     type: 'Full-time',
-    description: 'Leading high-impact development projects and supervising student-led initiatives. Instructing advanced courses in Full-stack Web Development and Mobile App Frameworks.',
-    technologies: ['Next.js', 'Express.js', 'React.js', 'Node.js', 'MongoDB', 'Web Design', 'Flutter & Dart', 'Python', 'C# Programming', 'Laravel & Vue'],
-  },
-  {
-    title: 'Cybersecurity Consultant & Digital Literacy Advocate',
-    company: 'Myanmar Cyber Ghost',
-    period: '2024 – Present',
-    type: 'Founder',
-    description: 'Founded platform to share knowledge on Cybercrime and technical security trends. Specialized in Vulnerability Assessment and providing protection strategies.',
-    technologies: ['Vulnerability Assessment', 'Network Security', 'Incident Response', 'Digital Literacy Advocacy'],
-  },
-  {
-    title: 'Founder & CEO',
-    company: 'k Square',
-    period: '2022 – Present',
-    type: 'Founder',
-    description: 'Directing software firm specializing in custom enterprise solutions and modern SaaS architecture. Spearheading technical strategy and client relations.',
-    technologies: ['SaaS Architecture', 'Project Management', 'Business Strategy', 'Team Leadership', 'Full-Stack Development'],
-  },
-  {
-    title: 'Independent Software Developer & Media Consultant',
-    company: 'Freelance',
-    period: '2017 – 2024',
-    type: 'Freelance',
-    description: 'Delivered high-quality freelance software solutions for local and international clients. Mentored hundreds of students through online batches.',
-    technologies: ['Full-Stack Development', 'Mobile Development', 'Graphic Design', 'Motion Video Editing', 'Page Administration'],
+    description: 'Leading development projects and teaching full-stack web and mobile frameworks to students and junior developers.',
+    technologies: ['Full-stack web and mobile instruction', 'Student project delivery and mentoring', 'Development project leadership'],
   },
   {
     title: 'Founder',
     company: 'Power Agriculture Myanmar',
-    period: '2023 – Present',
+    period: '2022 — 2024',
     type: 'Founder',
-    description: 'Established proprietary brand for agricultural products, managing end-to-end supply chain and branding.',
-    technologies: ['Brand Management', 'Supply Chain', 'Agricultural Technology', 'Business Development'],
+    description: 'Established an agricultural brand and managed the supply chain, label design, and distribution of agricultural nutrient and pest control products.',
+    technologies: ['Founded Power Agriculture brand', 'Managed agricultural product supply chain', 'Designed custom packaging and distribution networks'],
+  },
+  {
+    title: 'Cybersecurity Consultant',
+    company: 'Myanmar Cyber Ghost',
+    period: '2020 — Present',
+    type: 'Consulting',
+    description: 'Sharing practical security knowledge and providing protection strategies for individuals and organizations.',
+    technologies: ['Security audits for local businesses', 'Cybersecurity curriculum design', 'Incident response guidance'],
+  },
+  {
+    title: 'Founder & CEO',
+    company: 'k Square',
+    period: '2019 — Present',
+    type: 'Founder',
+    description: 'Directing a software firm focused on custom enterprise solutions and SaaS architecture.',
+    technologies: ['Founded k Square software firm', 'Custom enterprise SaaS deliveries', 'Team leadership and client relations'],
+  },
+  {
+    title: 'Independent Software Developer',
+    company: 'Freelance',
+    period: '2014 — Present',
+    type: 'Freelance',
+    description: 'Building and delivering software products and client solutions since 2014, alongside teaching and mentoring.',
+    technologies: ['Building digital products independently since 2014', 'Selected product and client work', 'Teaching and mentoring experience'],
   },
 ];
 
@@ -58,7 +60,7 @@ export default function ExperienceSection() {
       <div className="max-w-6xl mx-auto px-6">
         <AnimatedSection>
           <div className="mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Work Experience</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Building since 2014.</h2>
             <p className="text-lg text-gray-600 dark:text-gray-400">
               My professional journey and achievements
             </p>

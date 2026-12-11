@@ -82,14 +82,14 @@ export default function HomeSection({ scrollToSection }: HomeSectionProps) {
             <div className="order-2 space-y-6 text-center lg:order-1 lg:col-span-3 lg:text-left xl:space-y-8">
               <AnimatedSection delay={300}>
                 <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl font-bold leading-tight text-gray-900 dark:text-white">
-                  Hi, I'm<br />
+                  Hi, I am<br />
                   <span>Arkar Yan</span>
                 </h1>
               </AnimatedSection>
               
               <AnimatedSection delay={500}>
                 <p className="text-gray-600 dark:text-gray-400 text-base sm:text-lg max-w-md mx-auto lg:mx-0">
-                  Software Engineer | Project Manager | Instructor | Founder
+                  Full-Stack & AI Product Engineer
                 </p>
               </AnimatedSection>
               
@@ -106,7 +106,7 @@ export default function HomeSection({ scrollToSection }: HomeSectionProps) {
                     onClick={() => scrollToSection('projects')}
                     className="border-gray-300 text-gray-900 hover:bg-gray-100 dark:border-gray-700 dark:text-white dark:hover:bg-gray-800 px-6 sm:px-8 py-6 rounded-lg font-medium transition-all bg-transparent"
                   >
-                    View portfolio
+                    Explore my work
                   </Button>
                 </div>
               </AnimatedSection>
@@ -130,14 +130,14 @@ export default function HomeSection({ scrollToSection }: HomeSectionProps) {
             <div className="order-3 space-y-6 text-center lg:col-span-3 lg:text-left xl:space-y-8">
               <AnimatedSection delay={400}>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-4xl xl:text-5xl font-bold text-gray-900 dark:text-white">
-                  200+<br />
-                  Projects Delivered
+                  Built for<br />
+                  useful ideas.
                 </h2>
               </AnimatedSection>
               
               <AnimatedSection delay={600}>
                 <p className="text-gray-600 dark:text-gray-400 text-base sm:text-lg max-w-md mx-auto lg:mx-0">
-                  Visionary Software Architect and Educator with 10+ years of experience. Successfully led 200+ projects, from enterprise SaaS to community-driven AI solutions. Creator of YBS AI, MM Match, Solo VPN, KG English, DWMBlurGlass, OneKit, MM Career AI, and more. Founder of k Square and Myanmar Cyber Ghost.
+                  Based in Yangon, Myanmar.
                 </p>
               </AnimatedSection>
               

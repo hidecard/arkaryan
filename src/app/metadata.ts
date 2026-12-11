@@ -2,11 +2,11 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: {
-    default: "Arkar Yan - Full Stack Developer | Software Architect",
+    default: "Arkar Yan | Full-Stack & AI Product Engineer in Yangon, Myanmar",
     template: "%s | Arkar Yan",
   },
-  description: "Visionary Software Architect and Educator with 10+ years experience. Successfully led 200+ projects, from enterprise SaaS to community-driven AI solutions. Creator of YBS AI, MM Match, Solo VPN, KG English, DWMBlurGlass, OneKit, MM Career AI, and many more open-source projects.",
-  keywords: ["Arkar Yan", "Software Engineer", "Full Stack Developer", "Project Manager", "Instructor", "Founder", "Software Architect", "MERN", "Laravel", "Flutter", "Cybersecurity", "SaaS", "Next.js", "React.js", "Node.js", "PHP", "Web Development", "Mobile Development", "k Square", "Myanmar Cyber Ghost", "TypeScript", "Tailwind CSS", "YBS AI", "MM Match", "Solo VPN", "KG English", "DWMBlurGlass", "OneKit", "AI Solutions", "Yangon Myanmar"],
+  description: "I'm Arkar Yan — a product engineer based in Yangon, Myanmar. I build practical web and mobile products, developer tools and AI-powered features. My work is shaped by teaching: I break problems down until the solution is clear, then build it to last.",
+  keywords: ["Arkar Yan", "Full-Stack & AI Product Engineer", "Product Engineer", "Software Engineer", "Yangon Myanmar", "ZAP Lang", "CortexEnv", "YBS AI", "WeCare", "SmartZay", "MM Match", "MM Career AI", "Security Labs", "CSS-Labs", "OneKit", "Solo VPN", "KG English", "Zap VS Code Ext", "Code Notes Manager", "AtuThin", "TypeScript", "Rust", "Flutter", "Laravel", "Next.js", "React.js", "Gemini AI", "k Square", "Myanmar Cyber Ghost", "Power Agriculture Myanmar", "YHA Computer"],
   authors: [{ name: "Arkar Yan" }],
   creator: "Arkar Yan",
   publisher: "Arkar Yan",
@@ -25,8 +25,8 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Arkar Yan - Full Stack Developer & Software Architect",
-    description: "Arkar Yan is a full-stack developer, software architect, and educator based in Yangon, Myanmar. Creator of YBS AI, MM Match, Solo VPN, KG English, DWMBlurGlass, OneKit, and many more projects.",
+    title: "Arkar Yan | Full-Stack & AI Product Engineer in Yangon, Myanmar",
+    description: "Arkar Yan is a product engineer based in Yangon, Myanmar. I build practical web and mobile products, developer tools and AI-powered features.",
     type: "website",
     url: "https://arkaryan.net/",
     siteName: "Arkar Yan - Portfolio",
@@ -36,14 +36,14 @@ export const metadata: Metadata = {
         url: "/profile.jpg",
         width: 1200,
         height: 630,
-        alt: "Arkar Yan - Full Stack Developer & Software Architect",
+        alt: "Arkar Yan | Full-Stack & AI Product Engineer in Yangon, Myanmar",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arkar Yan - Full Stack Developer & Software Architect",
-    description: "Arkar Yan is a full-stack developer, software architect, and educator based in Yangon, Myanmar. Creator of YBS AI, MM Match, Solo VPN, KG English, DWMBlurGlass, OneKit, and many more projects.",
+    title: "Arkar Yan | Full-Stack & AI Product Engineer in Yangon, Myanmar",
+    description: "Arkar Yan is a product engineer based in Yangon, Myanmar. I build practical web and mobile products, developer tools and AI-powered features.",
     images: ["/profile.jpg"],
     creator: "@hidecard1",
     site: "@hidecard1",

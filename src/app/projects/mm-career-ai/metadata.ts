@@ -1,15 +1,15 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "MyanCareer AI - AI Career Guidance Platform",
-  description: "MyanCareer AI is an AI-powered career guidance platform designed specifically for Myanmar's young professionals and job seekers. Features AI career assessment, roadmap generation, and resume building. Developed by Arkar Yan.",
-  keywords: ["MyanCareer AI", "Career Guidance", "AI", "Myanmar", "Job Seeker", "Resume Builder", "Arkar Yan"],
+  title: "MM Career AI — Project Case Study | Arkar Yan",
+  description: "Career exploration can be difficult when people have skills and interests but lack a clear way to compare possible roles, identify skill gaps, or decide what to learn next. The project focuses on making that guidance accessible in Burmese.",
+  keywords: ["MM Career AI", "Career Guidance", "AI", "Myanmar", "Job Seeker", "Resume Builder", "Arkar Yan"],
   authors: [{ name: "Arkar Yan" }],
   creator: "Arkar Yan",
   publisher: "Arkar Yan",
   openGraph: {
-    title: "MyanCareer AI - AI Career Guidance Platform",
-    description: "AI-powered career guidance platform for Myanmar's young professionals. Personalized assessments, roadmaps, and resume builder.",
+    title: "MM Career AI — Project Case Study | Arkar Yan",
+    description: "Career exploration can be difficult when people have skills and interests but lack a clear way to compare possible roles, identify skill gaps, or decide what to learn next. The project focuses on making that guidance accessible in Burmese.",
     url: "https://arkaryan.net/projects/mm-career-ai",
     siteName: "Arkar Yan - Portfolio",
     type: "website",
@@ -18,14 +18,14 @@ export const metadata: Metadata = {
         url: "https://arkaryan.net/profile.jpg", // Replace with actual project image if available
         width: 1200,
         height: 630,
-        alt: "MyanCareer AI",
+        alt: "MM Career AI",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "MyanCareer AI - AI Career Guidance Platform",
-    description: "AI-powered career guidance platform for Myanmar's young professionals.",
+    title: "MM Career AI — Project Case Study | Arkar Yan",
+    description: "Career exploration can be difficult when people have skills and interests but lack a clear way to compare possible roles, identify skill gaps, or decide what to learn next.",
     images: ["https://arkaryan.net/profile.jpg"],
   },
 };

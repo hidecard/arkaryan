@@ -10,9 +10,9 @@ export default function AboutSection() {
       <div className="max-w-6xl mx-auto px-6">
         <AnimatedSection>
           <div className="mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">About me</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Ideas are only useful when they become real.</h2>
             <p className="text-lg text-gray-600 dark:text-gray-400">
-              Learn more about my background and expertise
+              A product engineer based in Yangon, Myanmar
             </p>
           </div>
         </AnimatedSection>
@@ -23,26 +23,21 @@ export default function AboutSection() {
               <div>
                 <h3 className="text-2xl font-semibold mb-4">Arkar Yan</h3>
                 <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
-                  I'm a passionate full-stack developer with extensive experience in building modern web and mobile applications. 
-                  My expertise spans across frontend technologies like React.js and Next.js, backend systems with Node.js and PHP, 
-                  and mobile development using Flutter. I've created notable projects including YBS AI (Intelligent Public Transport), 
-                  MM Match (Tinder-style Dating Bot), Solo VPN, KG English, DWMBlurGlass, OneKit JavaScript Library, 
-                  MM Career AI, and many more.
+                  I&apos;m Arkar Yan — a product engineer based in Yangon, Myanmar. I build practical web and mobile products, AI features, and developer tools with a focus on useful, dependable software.
                 </p>
                 <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                  I have a strong foundation in system administration, version control, and modern development practices. 
-                  I enjoy creating efficient, scalable solutions and staying up-to-date with the latest technology trends.
+                  My work is shaped by teaching: I break problems down until the solution is clear, then build it to last.
                 </p>
               </div>
               
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-white dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700 hover:shadow-lg transition-all duration-300 hover:scale-105">
-                  <div className="text-2xl font-bold text-gray-900 dark:text-white">10+</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">Years Experience</div>
+                  <div className="text-2xl font-bold text-gray-900 dark:text-white">2014</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Building independently since</div>
                 </div>
                 <div className="bg-white dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700 hover:shadow-lg transition-all duration-300 hover:scale-105">
-                  <div className="text-2xl font-bold text-gray-900 dark:text-white">200+</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">Projects Completed</div>
+                  <div className="text-2xl font-bold text-gray-900 dark:text-white">Yangon</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Myanmar</div>
                 </div>
               </div>
             </div>
@@ -62,11 +57,11 @@ export default function AboutSection() {
                   </div>
                   <div className="flex items-center gap-3 hover:bg-gray-50 dark:hover:bg-gray-700 p-2 rounded transition-colors">
                     <Phone className="h-4 w-4 text-gray-500" />
-                    <span className="text-sm">09758430371</span>
+                    <span className="text-sm">+95 975 843 0371</span>
                   </div>
                   <div className="flex items-center gap-3 hover:bg-gray-50 dark:hover:bg-gray-700 p-2 rounded transition-colors">
                     <LocationIcon className="h-4 w-4 text-gray-500" />
-                    <span className="text-sm">Kamaryut Township, Yangon</span>
+                    <span className="text-sm">Yangon, Myanmar</span>
                   </div>
                 </div>
               </div>

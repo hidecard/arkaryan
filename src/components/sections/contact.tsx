@@ -14,7 +14,7 @@ export default function ContactSection() {
       <div className="max-w-4xl mx-auto px-6">
         <AnimatedSection>
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Get in Touch</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Have a good idea?</h2>
             <p className="text-lg text-gray-600 dark:text-gray-400">
               I'm always interested in hearing about new opportunities
             </p>
@@ -40,7 +40,7 @@ export default function ContactSection() {
                   <Phone className="h-6 w-6 text-gray-600 dark:text-gray-400 group-hover:text-green-500" />
                 </div>
                 <h3 className="font-medium mb-2">Phone</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">09758430371</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">+95 975 843 0371</p>
                 <Button variant="outline" size="sm" className="hover:bg-green-50 dark:hover:bg-green-900/20 hover:border-green-500 transition-colors" asChild>
                   <a href="tel:+959758430371">Call me</a>
                 </Button>
@@ -75,7 +75,7 @@ export default function ContactSection() {
                   <LocationIcon className="h-6 w-6 text-gray-600 dark:text-gray-400 group-hover:text-purple-500" />
                 </div>
                 <h3 className="font-medium mb-2">Location</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Yangon</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Yangon, Myanmar</p>
                 <Button variant="outline" size="sm" className="hover:bg-purple-50 dark:hover:bg-purple-900/20 hover:border-purple-500 transition-colors" asChild>
                   <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer">View map</a>
                 </Button>
@@ -92,7 +92,7 @@ export default function ContactSection() {
                   className="w-full sm:w-auto bg-gray-900 dark:bg-white text-white dark:text-gray-900 hover:bg-gray-800 dark:hover:bg-gray-100 hover:scale-105 transition-all duration-300 group"
                   asChild
                 >
-                  <a href="mailto:arkaryan.info@gmail.com" className="flex items-center justify-center">
+                  <a href="mailto:info@arkaryan.net" className="flex items-center justify-center">
                     <Mail className="mr-2 h-4 w-4 group-hover:animate-bounce" />
                     Send message
                   </a>

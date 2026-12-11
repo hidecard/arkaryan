@@ -14,9 +14,9 @@ export default function ServicesSection() {
       <div className="max-w-6xl mx-auto px-6">
         <AnimatedSection>
           <div className="mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Services</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">From first idea to finished product.</h2>
             <p className="text-lg text-gray-600 dark:text-gray-400">
-              What I can do for your business
+              I work across strategy, design and engineering to make digital work feel simple and human.
             </p>
           </div>
         </AnimatedSection>
@@ -29,23 +29,23 @@ export default function ServicesSection() {
                 <Code className="h-8 w-8 text-blue-600 dark:text-blue-400" />
               </div>
               <h3 className="text-xl font-semibold mb-4 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                Web Development
+                Product engineering
               </h3>
               <p className="text-gray-600 dark:text-gray-400 mb-6">
-                Custom web applications built with modern frameworks and best practices. From simple landing pages to complex enterprise solutions.
+                From a clear brief to a dependable, responsive product that is ready to ship.
               </p>
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">Responsive Design</span>
+                  <span className="text-sm">Full product lifecycle — discovery, design, build and launch</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">Performance Optimization</span>
+                  <span className="text-sm">Responsive web and mobile frontends</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">SEO Friendly</span>
+                  <span className="text-sm">API design, databases and production deployment</span>
                 </div>
               </div>
             </div>
@@ -55,26 +55,26 @@ export default function ServicesSection() {
           <AnimatedCard delay={400}>
             <div className="bg-white dark:bg-gray-800 p-8 rounded-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300 hover:scale-105 group">
               <div className="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 group-hover:bg-green-200 dark:group-hover:bg-green-800/40">
-                <Database className="h-8 w-8 text-green-600 dark:text-green-400" />
+                <Smartphone className="h-8 w-8 text-green-600 dark:text-green-400" />
               </div>
               <h3 className="text-xl font-semibold mb-4 group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">
-                Backend Development
+                Web &amp; mobile apps
               </h3>
               <p className="text-gray-600 dark:text-gray-400 mb-6">
-                Robust server-side solutions with scalable architecture, API development, and database management for reliable applications.
+                Thoughtful interfaces and strong technical foundations across web, Flutter and native Android.
               </p>
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">RESTful APIs</span>
+                  <span className="text-sm">Custom web applications (React, Laravel, Inertia.js)</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">Database Design</span>
+                  <span className="text-sm">Flutter cross-platform mobile apps</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">Cloud Deployment</span>
+                  <span className="text-sm">Native Android (Java, OpenVPN)</span>
                 </div>
               </div>
             </div>
@@ -84,26 +84,26 @@ export default function ServicesSection() {
           <AnimatedCard delay={600}>
             <div className="bg-white dark:bg-gray-800 p-8 rounded-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300 hover:scale-105 group">
               <div className="w-16 h-16 bg-purple-100 dark:bg-purple-900/30 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 group-hover:bg-purple-200 dark:group-hover:bg-purple-800/40">
-                <Smartphone className="h-8 w-8 text-purple-600 dark:text-purple-400" />
+                <Database className="h-8 w-8 text-purple-600 dark:text-purple-400" />
               </div>
               <h3 className="text-xl font-semibold mb-4 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
-                Mobile Development
+                AI &amp; automation
               </h3>
               <p className="text-gray-600 dark:text-gray-400 mb-6">
-                Cross-platform mobile applications for iOS and Android with native performance and seamless user experience.
+                Useful AI features and workflows that solve a real problem instead of adding noise.
               </p>
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">Flutter Apps</span>
+                  <span className="text-sm">Gemini AI integrations and assistants</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">React Native</span>
+                  <span className="text-sm">AI-generated code sandboxing (Wasmtime)</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">App Store Deployment</span>
+                  <span className="text-sm">Routing, recommendation and voice-alert features</span>
                 </div>
               </div>
             </div>
@@ -113,84 +113,26 @@ export default function ServicesSection() {
           <AnimatedCard delay={800}>
             <div className="bg-white dark:bg-gray-800 p-8 rounded-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300 hover:scale-105 group">
               <div className="w-16 h-16 bg-orange-100 dark:bg-orange-900/30 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 group-hover:bg-orange-200 dark:group-hover:bg-orange-800/40">
-                <Settings className="h-8 w-8 text-orange-600 dark:text-orange-400" />
+                <Award className="h-8 w-8 text-orange-600 dark:text-orange-400" />
               </div>
               <h3 className="text-xl font-semibold mb-4 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
-                Cyber Security
+                Teaching &amp; mentoring
               </h3>
               <p className="text-gray-600 dark:text-gray-400 mb-6">
-                Comprehensive security solutions including vulnerability assessments, penetration testing, and security implementation.
+                Practical guidance for people learning to build, debug and think like developers.
               </p>
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">Security Audits</span>
+                  <span className="text-sm">Full-stack web &amp; mobile bootcamps</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">Penetration Testing</span>
+                  <span className="text-sm">1-on-1 code reviews and debugging</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">Security Training</span>
-                </div>
-              </div>
-            </div>
-          </AnimatedCard>
-
-          {/* Service 5 */}
-          <AnimatedCard delay={1000}>
-            <div className="bg-white dark:bg-gray-800 p-8 rounded-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300 hover:scale-105 group">
-              <div className="w-16 h-16 bg-pink-100 dark:bg-pink-900/30 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 group-hover:bg-pink-200 dark:group-hover:bg-pink-800/40">
-                <Award className="h-8 w-8 text-pink-600 dark:text-pink-400" />
-              </div>
-              <h3 className="text-xl font-semibold mb-4 group-hover:text-pink-600 dark:group-hover:text-pink-400 transition-colors">
-                Graphic Design
-              </h3>
-              <p className="text-gray-600 dark:text-gray-400 mb-6">
-                Professional graphic design services including branding, marketing materials, and visual identity development.
-              </p>
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">Logo Design</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">Marketing Materials</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">Brand Identity</span>
-                </div>
-              </div>
-            </div>
-          </AnimatedCard>
-
-          {/* Service 6 */}
-          <AnimatedCard delay={1200}>
-            <div className="bg-white dark:bg-gray-800 p-8 rounded-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300 hover:scale-105 group">
-              <div className="w-16 h-16 bg-cyan-100 dark:bg-cyan-900/30 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 group-hover:bg-cyan-200 dark:group-hover:bg-cyan-800/40">
-                <Code className="h-8 w-8 text-cyan-600 dark:text-cyan-400" />
-              </div>
-              <h3 className="text-xl font-semibold mb-4 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
-                Programming Education
-              </h3>
-              <p className="text-gray-600 dark:text-gray-400 mb-6">
-                Comprehensive programming education and mentoring for beginners to advanced developers looking to enhance their skills.
-              </p>
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">Custom Curriculum</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">One-on-One Mentoring</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span className="text-sm">Project-Based Learning</span>
+                  <span className="text-sm">Cybersecurity fundamentals labs</span>
                 </div>
               </div>
             </div>

@@ -62,110 +62,133 @@ const SkillBadge = ({ name, level }: { name: string; level: 'expert' | 'advanced
   );
 };
 
-// Skills data organized for Bento Grid
+// Skills data organized for Bento Grid — synced to the live site
+// (arkaryan.net) 2026-12-11. Live groups skills by discipline with no
+// proficiency levels; levels below are kept from the repo where the skill
+// already existed, and default to 'intermediate' for new skills (see DIFF.md).
 const skillClusters = {
-  frontend: {
-    title: 'Frontend Stack',
-    icon: Globe,
-    color: 'from-blue-500 to-cyan-500',
-    skills: [
-      { name: 'Next.js', level: 'expert' as const },
-      { name: 'React.js', level: 'expert' as const },
-      { name: 'TypeScript', level: 'expert' as const },
-      { name: 'Vue.js', level: 'advanced' as const },
-      { name: 'Tailwind CSS', level: 'expert' as const },
-      { name: 'HTML/CSS', level: 'expert' as const },
-    ],
-    description: ''
-  },
-  backend: {
-    title: 'Backend Stack',
-    icon: Server,
-    color: 'from-green-500 to-emerald-600',
-    skills: [
-      { name: 'Node.js', level: 'expert' as const },
-      { name: 'Express.js', level: 'expert' as const },
-      { name: 'Laravel', level: 'advanced' as const },
-      { name: 'Django', level: 'intermediate' as const },
-      { name: 'PostgreSQL', level: 'advanced' as const },
-      { name: 'MongoDB', level: 'expert' as const },
-      { name: 'Redis', level: 'advanced' as const },
-    ],
-    description: 'Server-side technologies & database management'
-  },
-  languages: {
-    title: 'Languages',
+  core: {
+    title: 'Programming Languages & Core Tech',
     icon: Code,
     color: 'from-purple-500 to-pink-500',
     skills: [
       { name: 'JavaScript', level: 'expert' as const },
       { name: 'TypeScript', level: 'expert' as const },
-      { name: 'Python', level: 'advanced' as const },
       { name: 'PHP', level: 'expert' as const },
-      { name: 'Java', level: 'advanced' as const },
+      { name: 'Python', level: 'advanced' as const },
       { name: 'C#', level: 'advanced' as const },
-      { name: 'Dart', level: 'advanced' as const },
       { name: 'Rust', level: 'intermediate' as const },
+      { name: 'Dart', level: 'advanced' as const },
+      { name: 'Java', level: 'advanced' as const },
+      { name: 'ZAP', level: 'intermediate' as const },
+      { name: 'SQL / Query Languages', level: 'intermediate' as const },
+      { name: 'Next.js', level: 'expert' as const },
+      { name: 'React.js', level: 'expert' as const },
+      { name: 'Vue.js', level: 'advanced' as const },
+      { name: 'Node.js', level: 'expert' as const },
+      { name: 'Express.js', level: 'expert' as const },
+      { name: 'Laravel', level: 'advanced' as const },
+      { name: 'Inertia.js', level: 'intermediate' as const },
+      { name: 'Flutter & Dart', level: 'expert' as const },
+      { name: 'Bootstrap', level: 'intermediate' as const },
+      { name: 'Tailwind CSS', level: 'expert' as const },
+      { name: 'OneKit (Custom JS Library)', level: 'intermediate' as const },
+      { name: 'MongoDB', level: 'expert' as const },
+      { name: 'MySQL', level: 'advanced' as const },
+      { name: 'Turso LibSQL', level: 'intermediate' as const },
+      { name: 'Supabase', level: 'intermediate' as const },
+      { name: 'Firebase', level: 'intermediate' as const },
+      { name: 'Prisma', level: 'intermediate' as const },
+      { name: 'Drizzle ORM', level: 'intermediate' as const },
+      { name: 'SQLite', level: 'intermediate' as const },
     ],
-    description: 'Programming languages proficiency'
+    description: 'Languages and frameworks I build with daily.'
   },
-  mobile: {
-    title: 'Mobile Dev',
-    icon: Smartphone,
-    color: 'from-orange-500 to-red-500',
+  devops: {
+    title: 'System Administration, DevOps & Tools',
+    icon: Server,
+    color: 'from-cyan-500 to-blue-600',
     skills: [
-      { name: 'Flutter', level: 'expert' as const },
-      { name: 'React Native', level: 'advanced' as const },
-      { name: 'Android (Java)', level: 'advanced' as const },
+      { name: 'Linux (Ubuntu, Parrot OS Security Edition)', level: 'advanced' as const },
+      { name: 'Windows (UEFI boot, Advanced configuration)', level: 'intermediate' as const },
+      { name: 'Bash / Shell Scripting (bash, sh)', level: 'intermediate' as const },
+      { name: 'System automation and server deployment scripts', level: 'intermediate' as const },
+      { name: 'AWS', level: 'advanced' as const },
+      { name: 'Vercel', level: 'intermediate' as const },
+      { name: 'Hostinger', level: 'intermediate' as const },
+      { name: 'Cloudflare Workers', level: 'intermediate' as const },
+      { name: 'Git & Advanced Branching Workflows', level: 'advanced' as const },
+      { name: 'GitHub', level: 'advanced' as const },
+      { name: 'pnpm / npm', level: 'intermediate' as const },
+      { name: 'Docker', level: 'advanced' as const },
+      { name: 'GitHub Actions (Automated testing & building)', level: 'advanced' as const },
+      { name: 'Automated npm Package Publishing (onekit-js)', level: 'intermediate' as const },
+      { name: 'VS Code Marketplace Extensions Deployment', level: 'intermediate' as const },
+      { name: 'Vercel Continuous Deployment (CD)', level: 'intermediate' as const },
     ],
-    description: 'Cross-platform & native mobile development'
+    description: 'Servers, cloud edge and the tools that ship code.'
   },
   security: {
-    title: 'Cybersecurity',
+    title: 'Cybersecurity & Ethical Hacking',
     icon: Shield,
     color: 'from-red-500 to-rose-600',
     skills: [
-      { name: 'Vulnerability Assessment', level: 'advanced' as const },
-      { name: 'Network Security', level: 'advanced' as const },
-      { name: 'Incident Response', level: 'advanced' as const },
-      { name: 'Penetration Testing', level: 'intermediate' as const },
+      { name: 'Burp Suite', level: 'intermediate' as const },
+      { name: 'Nmap', level: 'intermediate' as const },
+      { name: 'Proxychains', level: 'intermediate' as const },
+      { name: 'UFW', level: 'intermediate' as const },
+      { name: 'Wireshark', level: 'intermediate' as const },
+      { name: 'Wasmtime (WASM Sandbox isolation)', level: 'intermediate' as const },
+      { name: 'Network Engineering', level: 'advanced' as const },
+      { name: 'CCNA', level: 'intermediate' as const },
+      { name: 'Linux System Administration', level: 'advanced' as const },
+      { name: 'Vulnerability Research', level: 'advanced' as const },
     ],
-    description: 'Security practices & threat mitigation'
+    description: 'Defensive security, sandboxing and vulnerability research.'
   },
-  data: {
-    title: 'Data & AI',
-    icon: LineChart,
-    color: 'from-violet-500 to-fuchsia-500',
+  mobile: {
+    title: 'Mobile & Cross-Platform Development',
+    icon: Smartphone,
+    color: 'from-orange-500 to-red-500',
     skills: [
-      { name: 'Python Data Stack', level: 'advanced' as const },
-      { name: 'TensorFlow', level: 'intermediate' as const },
-      { name: 'Power BI', level: 'advanced' as const },
+      { name: 'Flutter (Android/iOS)', level: 'expert' as const },
+      { name: 'Native Android (Java)', level: 'advanced' as const },
+      { name: 'NFC Card Reading (APDU ISO 7816 protocols)', level: 'intermediate' as const },
+      { name: 'POS Integration', level: 'intermediate' as const },
+      { name: 'Push notifications (Pusher)', level: 'intermediate' as const },
     ],
-    description: 'Data science, analytics & ML'
+    description: 'Native and cross-platform mobile with hardware integration.'
   },
-  design: {
-    title: 'Design Tools',
+  teaching: {
+    title: 'Teaching, Management & Content Creation',
     icon: Palette,
     color: 'from-pink-500 to-rose-500',
     skills: [
+      { name: 'Full-stack Web & Mobile Development teaching', level: 'intermediate' as const },
+      { name: 'Curriculum design', level: 'intermediate' as const },
+      { name: 'Student mentoring (YHA Computer & Freelance)', level: 'intermediate' as const },
       { name: 'Figma', level: 'advanced' as const },
-      { name: 'Adobe Creative Suite', level: 'advanced' as const },
-      { name: 'Motion Graphics', level: 'advanced' as const },
-      { name: 'UI/UX Design', level: 'expert' as const },
+      { name: 'Adobe XD', level: 'intermediate' as const },
+      { name: 'Graphic Design', level: 'advanced' as const },
+      { name: 'Motion Video Editing', level: 'advanced' as const },
+      { name: 'Social Media Page Management', level: 'intermediate' as const },
+      { name: 'Technical Writing — "Flutter: From Basic to Advance"', level: 'intermediate' as const },
+      { name: 'VS Code Extensions Development', level: 'intermediate' as const },
     ],
-    description: 'Design tools & creative workflows'
+    description: 'Mentoring, curriculum design and technical publishing.'
   },
-  infrastructure: {
-    title: 'Infrastructure',
-    icon: Cpu,
-    color: 'from-cyan-500 to-blue-600',
+  business: {
+    title: 'Business Ventures, Supply Chain & Architecture',
+    icon: LineChart,
+    color: 'from-violet-500 to-fuchsia-500',
     skills: [
-      { name: 'Docker', level: 'advanced' as const },
-      { name: 'AWS/GCP', level: 'advanced' as const },
-      { name: 'Linux Admin', level: 'advanced' as const },
-      { name: 'CI/CD', level: 'advanced' as const },
+      { name: 'Agricultural Product Branding & Label Design', level: 'intermediate' as const },
+      { name: 'Supply Chain & Distribution Management', level: 'intermediate' as const },
+      { name: 'Agricultural Nutrient & Pest Control Packaging', level: 'intermediate' as const },
+      { name: 'Burmese (Native)', level: 'intermediate' as const },
+      { name: 'English', level: 'intermediate' as const },
     ],
-    description: 'DevOps, cloud & system administration'
+    description: 'Agricultural branding, supply chain management and software architecture.'
   }
 };
 
@@ -179,11 +202,10 @@ export default function SkillsSection() {
           <div className="mb-12 text-center">
            
             <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-              Technical Skills
+              Tools I work with.
             </h2>
             <p className="font-body text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              A comprehensive overview of my technical capabilities across multiple domains, 
-              organized by expertise level.
+              Programming, systems, security, mobile and teaching — grouped by discipline so you can see what fits your project.
             </p>
           </div>
         </AnimatedSection>
@@ -266,7 +288,7 @@ export default function SkillsSection() {
               { label: 'Technologies', value: '45+' },
               { label: 'Expert Level', value: '12' },
               { label: 'Years Coding', value: '10+' },
-              { label: 'Domains', value: '8' },
+              { label: 'Domains', value: '6' },
             ].map((stat) => (
               <div key={stat.label} className="text-center p-3 sm:p-4 rounded-xl bg-gray-50 dark:bg-gray-800/50 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-300">
                 <div className="font-heading text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">{stat.value}</div>
