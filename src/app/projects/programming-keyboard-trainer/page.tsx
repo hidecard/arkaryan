@@ -40,8 +40,8 @@ const AnimatedSection = ({ children, className = "", delay = 0 }: { children: Re
     <div
       ref={ref}
       className={`transition-all duration-1000 ease-out ${className} ${
-        isIntersecting 
-          ? 'opacity-100 translate-y-0' 
+        isIntersecting
+          ? 'opacity-100 translate-y-0'
           : 'opacity-0 translate-y-10'
       }`}
       style={{ transitionDelay: `${delay}ms` }}
@@ -59,8 +59,8 @@ const AnimatedCard = ({ children, className = "", delay = 0 }: { children: React
     <div
       ref={ref}
       className={`transition-all duration-700 ease-out ${className} ${
-        isIntersecting 
-          ? 'opacity-100 scale-100' 
+        isIntersecting
+          ? 'opacity-100 scale-100'
           : 'opacity-0 scale-95'
       }`}
       style={{ transitionDelay: `${delay}ms` }}
@@ -309,80 +309,74 @@ export default function ProgrammingKeyboardTrainerPage() {
   if (!mounted) return null;
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+    <div className="min-h-screen bg-[#141412] font-body text-[#f4f2ec]">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-green-50 via-white to-blue-50 dark:from-green-900/20 dark:via-gray-900 dark:to-blue-900/20">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 left-10 w-72 h-72 bg-green-200 dark:bg-green-900 rounded-full mix-blend-multiply filter blur-xl animate-pulse"></div>
-          <div className="absolute top-40 right-10 w-72 h-72 bg-blue-200 dark:bg-blue-900 rounded-full mix-blend-multiply filter blur-xl animate-pulse animation-delay-2000"></div>
-          <div className="absolute -bottom-8 left-20 w-72 h-72 bg-teal-200 dark:bg-teal-900 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse animation-delay-4000"></div>
-        </div>
-        
-        <div className="relative max-w-6xl mx-auto px-6 py-20">
+      <section className="border-b border-white/[0.13]">
+
+        <div className="preview-wrap py-[clamp(48px,7vw,88px)]">
           <AnimatedSection>
             <div className="mb-8">
-              <Link href="/#projects">
-                <Button variant="ghost" className="mb-6 hover:bg-gray-100 dark:hover:bg-gray-800">
-                  <ArrowLeft className="mr-2 h-4 w-4" />
-                  Back to Projects
-                </Button>
+              <Link href="/selected-work" className="mb-10 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#a8a49b] transition-colors hover:text-[#f2b33d]">
+                <ArrowLeft className="h-4 w-4" />
+                Back to Projects
               </Link>
-              
-              <div className="flex flex-wrap items-center gap-4 mb-6">
-                <Badge className="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 px-3 py-1">
+
+              <p className="preview-label mb-6 text-[#e8262d]">Project — Flutter Desktop</p>
+              <div className="mb-8 flex flex-wrap items-center gap-2.5">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#7bc47f]">
                   Flutter Desktop
                 </Badge>
-                <Badge className="bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 px-3 py-1">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2b33d]">
                   Educational Tool
                 </Badge>
-                <Badge className="bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 px-3 py-1">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2b33d]">
                   Typing Practice
                 </Badge>
-                <Badge className="bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 px-3 py-1">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2b33d]">
                   Contact Required
                 </Badge>
               </div>
-              
-              <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent">
+
+              <h1 className="mb-6 font-heading text-[clamp(44px,7vw,96px)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#f4f2ec]">
                 Programming Keyboard Trainer
               </h1>
-              
-              <p className="text-xl text-gray-600 dark:text-gray-400 mb-8 max-w-3xl leading-relaxed">
+
+              <p className="mb-8 max-w-3xl text-xl leading-relaxed text-[#a8a49b]">
                 A Flutter Windows Desktop Application that helps beginners practice typing and learn HTML, CSS, and JavaScript syntax.
               </p>
-              <p className="text-lg text-gray-600 dark:text-gray-400 mb-8 max-w-3xl leading-relaxed">
-                This educational tool features syntax highlighting, real-time metrics, and a modern Material Design interface. 
+              <p className="mb-8 max-w-3xl text-lg leading-relaxed text-[#a8a49b]">
+                This educational tool features syntax highlighting, real-time metrics, and a modern Material Design interface.
                 Perfect for beginners learning programming syntax through interactive typing practice with comprehensive code examples.
               </p>
-              
+
               <div className="flex flex-wrap gap-4 mb-8">
-                <Button 
-                  size="lg" 
-                  className="bg-green-600 hover:bg-green-700 text-white"
+                <Button
+                  size="lg"
+                  className="rounded-full bg-[#e8262d] font-mono text-xs uppercase tracking-[0.12em] text-white hover:bg-[#c4141a]"
                   disabled
                 >
                   <Keyboard className="h-4 w-4 mr-2" />
                   No Demo Available
                 </Button>
-                <Badge variant="outline" className="text-orange-600 dark:text-orange-400 border-orange-600 dark:border-orange-400">
+                <Badge variant="outline" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2b33d]">
                   Contact for Demo
                 </Badge>
               </div>
             </div>
           </AnimatedSection>
-          
+
           {/* Stats Section */}
           <AnimatedSection delay={200}>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
               {stats.map((stat, index) => (
-                <div 
+                <div
                   key={stat.label}
-                  className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm p-4 rounded-lg border border-gray-200 dark:border-gray-700 text-center hover:scale-105 transition-transform duration-300"
+                  className="rounded-[18px] border border-white/[0.13] bg-[#1d1d1a] p-4 text-center transition-colors duration-300 hover:border-[#f2b33d]/60"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  <stat.icon className="h-6 w-6 mx-auto mb-2 text-green-600 dark:text-green-400" />
-                  <div className="text-2xl font-bold text-gray-900 dark:text-white">{stat.value}</div>
-                  <div className="text-xs text-gray-600 dark:text-gray-400">{stat.label}</div>
+                  <stat.icon className="mx-auto mb-2 h-6 w-6 text-[#f2b33d]" />
+                  <div className="font-heading text-2xl font-bold text-[#f4f2ec]">{stat.value}</div>
+                  <div className="text-xs text-[#6f6c64]">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -391,17 +385,17 @@ export default function ProgrammingKeyboardTrainerPage() {
       </section>
 
       {/* Navigation Tabs */}
-      <section className="sticky top-0 z-40 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="flex space-x-4 sm:space-x-8 overflow-x-auto py-4">
+      <section className="sticky top-[76px] z-40 border-b border-white/[0.13] bg-[#141412]/90 backdrop-blur">
+        <div className="preview-wrap">
+          <div className="flex gap-4 overflow-x-auto pr-6 pt-4 sm:gap-8">
             {['overview', 'features', 'snippets', 'installation', 'troubleshooting'].map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`capitalize font-medium transition-all duration-300 border-b-2 pb-2 whitespace-nowrap ${
+                className={`whitespace-nowrap border-b-2 pb-3 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors sm:text-xs ${
                   activeTab === tab
-                    ? 'text-green-600 dark:text-green-400 border-green-600 dark:border-green-400'
-                    : 'text-gray-600 dark:text-gray-400 border-transparent hover:text-gray-900 dark:hover:text-white'
+                    ? 'border-[#f2b33d] text-[#f2b33d]'
+                    : 'border-transparent text-[#a8a49b] hover:text-[#f4f2ec]'
                 }`}
               >
                 {tab}
@@ -412,45 +406,45 @@ export default function ProgrammingKeyboardTrainerPage() {
       </section>
 
       {/* Tab Content */}
-      <section className="py-20">
-        <div className="max-w-6xl mx-auto px-6">
+      <section className="py-[clamp(48px,7vw,88px)]">
+        <div className="preview-wrap">
           {/* Overview Tab */}
           {activeTab === 'overview' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <Card>
+                <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
                   <CardHeader>
-                    <CardTitle className="text-2xl mb-4">Project Overview</CardTitle>
+                    <CardTitle className="font-heading text-[#f4f2ec] text-2xl mb-4">Project Overview</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                      Programming Keyboard Trainer is a comprehensive Flutter desktop application designed specifically for beginners learning programming syntax. 
-                      The application provides an interactive environment where users can practice typing HTML, CSS, and JavaScript code with real-time feedback 
+                    <p className="text-[#a8a49b] leading-relaxed">
+                      Programming Keyboard Trainer is a comprehensive Flutter desktop application designed specifically for beginners learning programming syntax.
+                      The application provides an interactive environment where users can practice typing HTML, CSS, and JavaScript code with real-time feedback
                       and performance metrics.
                     </p>
-                    <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                      Built with Flutter for cross-platform compatibility, the app features a modern Material Design interface with dark/light theme support, 
-                      syntax highlighting for code snippets, and comprehensive typing analytics. The split-screen layout allows users to see target code 
+                    <p className="text-[#a8a49b] leading-relaxed">
+                      Built with Flutter for cross-platform compatibility, the app features a modern Material Design interface with dark/light theme support,
+                      syntax highlighting for code snippets, and comprehensive typing analytics. The split-screen layout allows users to see target code
                       while typing, with real-time WPM and accuracy tracking to monitor progress.
                     </p>
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
                   <CardHeader>
-                    <CardTitle className="text-2xl mb-4">🚀 Key Features</CardTitle>
+                    <CardTitle className="font-heading text-[#f4f2ec] text-2xl mb-4">🚀 Key Features</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-6">
                       {features.slice(0, 3).map((feature, index) => (
                         <div key={index} className="flex items-start gap-4">
-                          <div className="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center flex-shrink-0">
-                            <feature.icon className="h-6 w-6 text-green-600 dark:text-green-400" />
+                          <div className="w-12 h-12 border border-white/[0.13] bg-white/[0.04] rounded-[18px] flex items-center justify-center flex-shrink-0">
+                            <feature.icon className="h-6 w-6 text-[#7bc47f]" />
                           </div>
                           <div>
-                            <h3 className="font-semibold mb-2">{feature.title}</h3>
-                            <p className="text-gray-600 dark:text-gray-400 mb-2">{feature.description}</p>
-                            <ul className="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+                            <h3 className="font-heading text-[#f4f2ec] font-semibold mb-2">{feature.title}</h3>
+                            <p className="text-[#a8a49b] mb-2">{feature.description}</p>
+                            <ul className="space-y-1 text-sm text-[#a8a49b]">
                               {feature.details.slice(0, 3).map((detail, detailIndex) => (
                                 <li key={detailIndex}>• {detail}</li>
                               ))}
@@ -469,24 +463,24 @@ export default function ProgrammingKeyboardTrainerPage() {
           {activeTab === 'features' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="text-3xl font-bold mb-8">Complete Feature Set</h2>
+                <h2 className="mb-8 font-heading text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#f4f2ec]">Complete Feature Set</h2>
                 <div className="grid md:grid-cols-2 gap-8">
                   {features.map((feature, index) => (
                     <AnimatedCard key={index} delay={index * 100}>
-                      <Card className="h-full hover:shadow-lg transition-all duration-300">
+                      <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none h-full hover:border-[#f2b33d]/60 transition-all duration-300">
                         <CardHeader>
-                          <div className="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center mb-4">
-                            <feature.icon className="h-6 w-6 text-green-600 dark:text-green-400" />
+                          <div className="w-12 h-12 border border-white/[0.13] bg-white/[0.04] rounded-[18px] flex items-center justify-center mb-4">
+                            <feature.icon className="h-6 w-6 text-[#7bc47f]" />
                           </div>
-                          <CardTitle className="text-xl">{feature.title}</CardTitle>
-                          <CardDescription>{feature.description}</CardDescription>
+                          <CardTitle className="font-heading text-[#f4f2ec] text-xl">{feature.title}</CardTitle>
+                          <CardDescription className="text-[#a8a49b]">{feature.description}</CardDescription>
                         </CardHeader>
                         <CardContent>
                           <ul className="space-y-2">
                             {feature.details.map((detail, detailIndex) => (
                               <li key={detailIndex} className="flex items-start gap-2 text-sm">
-                                <div className="w-1.5 h-1.5 bg-green-600 rounded-full mt-2 flex-shrink-0"></div>
-                                <span className="text-gray-600 dark:text-gray-400">{detail}</span>
+                                <div className="w-1.5 h-1.5 bg-[#7bc47f] rounded-full mt-2 flex-shrink-0"></div>
+                                <span className="text-[#a8a49b]">{detail}</span>
                               </li>
                             ))}
                           </ul>
@@ -503,25 +497,25 @@ export default function ProgrammingKeyboardTrainerPage() {
           {activeTab === 'snippets' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="text-3xl font-bold mb-8">Code Snippets Library</h2>
+                <h2 className="mb-8 font-heading text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#f4f2ec]">Code Snippets Library</h2>
                 <div className="space-y-6">
                   {codeSnippets.map((snippet, index) => (
                     <AnimatedCard key={index} delay={index * 100}>
-                      <Card>
+                      <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
                         <CardContent className="pt-6">
                           <div className="flex items-start gap-4">
-                            <div className="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center flex-shrink-0">
-                              <snippet.icon className="h-6 w-6 text-green-600 dark:text-green-400" />
+                            <div className="w-12 h-12 border border-white/[0.13] bg-white/[0.04] rounded-[18px] flex items-center justify-center flex-shrink-0">
+                              <snippet.icon className="h-6 w-6 text-[#7bc47f]" />
                             </div>
                             <div className="flex-grow">
-                              <h3 className="font-semibold text-lg mb-2">{snippet.language} Snippets</h3>
-                              <p className="text-gray-600 dark:text-gray-400 mb-3">{snippet.description}</p>
+                              <h3 className="font-heading text-[#f4f2ec] font-semibold text-lg mb-2">{snippet.language} Snippets</h3>
+                              <p className="text-[#a8a49b] mb-3">{snippet.description}</p>
                               <div className="space-y-2">
                                 <h4 className="font-medium text-sm">Included Examples:</h4>
                                 <div className="grid md:grid-cols-2 gap-2">
                                   {snippet.examples.map((example, exampleIndex) => (
-                                    <div key={exampleIndex} className="flex items-center gap-2 p-2 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                                      <CheckCircle className="h-4 w-4 text-green-500" />
+                                    <div key={exampleIndex} className="flex items-center gap-2 rounded-[18px] border border-white/[0.13] bg-white/[0.04] p-2">
+                                      <CheckCircle className="h-4 w-4 text-[#7bc47f]" />
                                       <span className="text-sm">{example}</span>
                                     </div>
                                   ))}
@@ -542,17 +536,17 @@ export default function ProgrammingKeyboardTrainerPage() {
           {activeTab === 'installation' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="text-3xl font-bold mb-8">Installation & Setup</h2>
-                
-                <Card>
+                <h2 className="mb-8 font-heading text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#f4f2ec]">Installation & Setup</h2>
+
+                <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
                   <CardHeader>
-                    <CardTitle className="text-xl mb-4">📋 Prerequisites</CardTitle>
+                    <CardTitle className="font-heading text-[#f4f2ec] text-xl mb-4">📋 Prerequisites</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="grid md:grid-cols-2 gap-4">
                       <div className="space-y-3">
                         <h4 className="font-medium">Required Software</h4>
-                        <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                        <ul className="space-y-2 text-sm text-[#a8a49b]">
                           <li>• Flutter SDK (3.8.1 or higher)</li>
                           <li>• Dart SDK</li>
                           <li>• Visual Studio (for Windows Desktop)</li>
@@ -562,7 +556,7 @@ export default function ProgrammingKeyboardTrainerPage() {
                       </div>
                       <div className="space-y-3">
                         <h4 className="font-medium">Platform Requirements</h4>
-                        <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                        <ul className="space-y-2 text-sm text-[#a8a49b]">
                           <li>• Windows 10/11 (Desktop)</li>
                           <li>• Modern web browser (Web)</li>
                           <li>• Android 5.0+ (Mobile)</li>
@@ -574,23 +568,23 @@ export default function ProgrammingKeyboardTrainerPage() {
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
                   <CardHeader>
-                    <CardTitle className="text-xl mb-4">🛠️ Installation Steps</CardTitle>
+                    <CardTitle className="font-heading text-[#f4f2ec] text-xl mb-4">🛠️ Installation Steps</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-6">
                       {installationSteps.map((step, index) => (
                         <div key={index} className="flex items-start gap-4">
-                          <div className="w-8 h-8 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <span className="text-green-600 dark:text-green-400 font-bold text-xs">{index + 1}</span>
+                          <div className="w-8 h-8 border border-white/[0.13] bg-white/[0.04] rounded-[18px] flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span className="text-[#7bc47f] font-bold text-xs">{index + 1}</span>
                           </div>
                           <div className="flex-grow">
                             <h4 className="font-medium mb-1">{step.step}</h4>
-                            <div className="bg-gray-100 dark:bg-gray-800 p-2 rounded font-mono text-sm mb-2">
+                            <div className="border border-white/[0.13] bg-[#101010] p-2 rounded font-mono text-sm mb-2">
                               {step.command}
                             </div>
-                            <p className="text-sm text-gray-600 dark:text-gray-400">{step.description}</p>
+                            <p className="text-sm text-[#a8a49b]">{step.description}</p>
                           </div>
                         </div>
                       ))}
@@ -598,19 +592,19 @@ export default function ProgrammingKeyboardTrainerPage() {
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
                   <CardHeader>
-                    <CardTitle className="text-xl mb-4">📦 Dependencies</CardTitle>
+                    <CardTitle className="font-heading text-[#f4f2ec] text-xl mb-4">📦 Dependencies</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-4">
                       {techStack.slice(6).map((dep, index) => (
-                        <div key={index} className="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                        <div key={index} className="flex items-center justify-between rounded-[18px] border border-white/[0.13] bg-white/[0.04] p-3">
                           <div className="flex items-center gap-3">
-                            <div className="w-2 h-2 bg-green-600 rounded-full"></div>
-                            <span className="font-medium text-gray-600 dark:text-gray-400">{dep.category}</span>
+                            <div className="w-2 h-2 bg-[#7bc47f] rounded-full"></div>
+                            <span className="font-medium text-[#a8a49b]">{dep.category}</span>
                           </div>
-                          <Badge variant="secondary">{dep.technology}</Badge>
+                          <Badge variant="secondary" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#a8a49b]">{dep.technology}</Badge>
                         </div>
                       ))}
                     </div>
@@ -624,26 +618,26 @@ export default function ProgrammingKeyboardTrainerPage() {
           {activeTab === 'troubleshooting' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="text-3xl font-bold mb-8">🔧 Troubleshooting & Support</h2>
-                
+                <h2 className="mb-8 font-heading text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#f4f2ec]">🔧 Troubleshooting & Support</h2>
+
                 <div className="space-y-6">
                   {troubleshooting.map((item, index) => (
                     <AnimatedCard key={index} delay={index * 100}>
-                      <Card>
+                      <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
                         <CardContent className="pt-6">
                           <div className="flex items-start gap-4">
-                            <div className="w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-lg flex items-center justify-center flex-shrink-0">
-                              <AlertTriangle className="h-6 w-6 text-orange-600 dark:text-orange-400" />
+                            <div className="w-12 h-12 border border-white/[0.13] bg-white/[0.04] rounded-[18px] flex items-center justify-center flex-shrink-0">
+                              <AlertTriangle className="h-6 w-6 text-[#f2b33d]" />
                             </div>
                             <div className="flex-grow">
-                              <h3 className="font-semibold text-lg mb-2">{item.issue}</h3>
-                              <p className="text-gray-600 dark:text-gray-400 mb-3">{item.solution}</p>
+                              <h3 className="font-heading text-[#f4f2ec] font-semibold text-lg mb-2">{item.issue}</h3>
+                              <p className="text-[#a8a49b] mb-3">{item.solution}</p>
                               <div className="space-y-2">
                                 <h4 className="font-medium text-sm">Steps to Resolve:</h4>
                                 <ul className="space-y-1">
                                   {item.details.map((detail, detailIndex) => (
-                                    <li key={detailIndex} className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
-                                      <ChevronRight className="h-3 w-3 text-orange-500" />
+                                    <li key={detailIndex} className="flex items-center gap-2 text-sm text-[#a8a49b]">
+                                      <ChevronRight className="h-3 w-3 text-[#f2b33d]" />
                                       <span>{detail}</span>
                                     </li>
                                   ))}
@@ -657,15 +651,15 @@ export default function ProgrammingKeyboardTrainerPage() {
                   ))}
                 </div>
 
-                <Card>
+                <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
                   <CardHeader>
-                    <CardTitle className="text-xl mb-4">🚀 Future Enhancements</CardTitle>
+                    <CardTitle className="font-heading text-[#f4f2ec] text-xl mb-4">🚀 Future Enhancements</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="grid md:grid-cols-2 gap-4">
                       {futureEnhancements.map((enhancement, index) => (
-                        <div key={index} className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                          <Sparkles className="h-5 w-5 text-blue-500" />
+                        <div key={index} className="flex items-center gap-3 rounded-[18px] border border-white/[0.13] bg-white/[0.04] p-3">
+                          <Sparkles className="h-5 w-5 text-[#f2b33d]" />
                           <span className="text-sm">{enhancement}</span>
                         </div>
                       ))}
@@ -673,19 +667,19 @@ export default function ProgrammingKeyboardTrainerPage() {
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
                   <CardHeader>
-                    <CardTitle className="text-xl mb-4">📞 Contact Information</CardTitle>
+                    <CardTitle className="font-heading text-[#f4f2ec] text-xl mb-4">📞 Contact Information</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-4">
-                      <p className="text-gray-600 dark:text-gray-400">
-                        Currently, there is no public demo version available. If you're interested in trying the Programming Keyboard Trainer 
+                      <p className="text-[#a8a49b]">
+                        Currently, there is no public demo version available. If you're interested in trying the Programming Keyboard Trainer
                         or would like more information about the application, please contact the developer directly.
                       </p>
-                      <div className="flex items-center gap-3 p-4 bg-orange-50 dark:bg-orange-900/20 rounded-lg border border-orange-200 dark:border-orange-800">
-                        <Mail className="h-5 w-5 text-orange-600 dark:text-orange-400" />
-                        <span className="text-orange-700 dark:text-orange-300">Contact for demo access and inquiries</span>
+                      <div className="flex items-center gap-3 p-4 border border-white/[0.13] bg-white/[0.04] rounded-[18px]">
+                        <Mail className="h-5 w-5 text-[#f2b33d]" />
+                        <span className="text-[#f2b33d]">Contact for demo access and inquiries</span>
                       </div>
                     </div>
                   </CardContent>
@@ -696,24 +690,6 @@ export default function ProgrammingKeyboardTrainerPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-gray-200 dark:border-gray-800 py-12">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-            <div className="flex items-center space-x-2">
-              <div className="w-6 h-6 bg-green-600 rounded-lg flex items-center justify-center">
-                <Keyboard className="h-4 w-4 text-white" />
-              </div>
-              <span className="font-medium">Programming Keyboard Trainer</span>
-            </div>
-            <div className="flex items-center space-x-6">
-              <Badge variant="outline" className="text-orange-600 dark:text-orange-400 border-orange-600 dark:border-orange-400">
-                Contact for Demo
-              </Badge>
-            </div>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

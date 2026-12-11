@@ -40,8 +40,8 @@ const AnimatedSection = ({ children, className = "", delay = 0 }: { children: Re
     <div
       ref={ref}
       className={`transition-all duration-1000 ease-out ${className} ${
-        isIntersecting 
-          ? 'opacity-100 translate-y-0' 
+        isIntersecting
+          ? 'opacity-100 translate-y-0'
           : 'opacity-0 translate-y-10'
       }`}
       style={{ transitionDelay: `${delay}ms` }}
@@ -59,8 +59,8 @@ const AnimatedCard = ({ children, className = "", delay = 0 }: { children: React
     <div
       ref={ref}
       className={`transition-all duration-700 ease-out ${className} ${
-        isIntersecting 
-          ? 'opacity-100 scale-100' 
+        isIntersecting
+          ? 'opacity-100 scale-100'
           : 'opacity-0 scale-95'
       }`}
       style={{ transitionDelay: `${delay}ms` }}
@@ -210,55 +210,49 @@ export default function YBSAIDetailPage() {
   if (!mounted) return null;
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+    <div className="min-h-screen bg-[#141412] font-body text-[#f4f2ec]">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-blue-900/20 dark:via-gray-900 dark:to-purple-900/20">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 left-10 w-72 h-72 bg-blue-200 dark:bg-blue-900 rounded-full mix-blend-multiply filter blur-xl animate-pulse"></div>
-          <div className="absolute top-40 right-10 w-72 h-72 bg-purple-200 dark:bg-purple-900 rounded-full mix-blend-multiply filter blur-xl animate-pulse animation-delay-2000"></div>
-          <div className="absolute -bottom-8 left-20 w-72 h-72 bg-pink-200 dark:bg-pink-900 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse animation-delay-4000"></div>
-        </div>
-        
-        <div className="relative max-w-6xl mx-auto px-6 py-20">
+      <section className="border-b border-white/[0.13]">
+
+        <div className="preview-wrap py-[clamp(48px,7vw,88px)]">
           <AnimatedSection>
             <div className="mb-8">
-              <Link href="/#projects">
-                <Button variant="ghost" className="mb-6 hover:bg-gray-100 dark:hover:bg-gray-800">
-                  <ArrowLeft className="mr-2 h-4 w-4" />
-                  Back to Projects
-                </Button>
+              <Link href="/selected-work" className="mb-10 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#a8a49b] transition-colors hover:text-[#f2b33d]">
+                <ArrowLeft className="h-4 w-4" />
+                Back to Projects
               </Link>
-              
-              <div className="flex flex-wrap items-center gap-4 mb-6">
-                <Badge className="bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 px-3 py-1">
+
+              <p className="preview-label mb-6 text-[#e8262d]">Project — AI Project</p>
+              <div className="mb-8 flex flex-wrap items-center gap-2.5">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2b33d]">
                   AI Project
                 </Badge>
-                <Badge className="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 px-3 py-1">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#7bc47f]">
                   Live Demo Available
                 </Badge>
-                <Badge className="bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 px-3 py-1">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2b33d]">
                   Open Source
                 </Badge>
               </div>
-              
-              <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                Yangon YBS Guide 
+
+              <h1 className="mb-6 font-heading text-[clamp(44px,7vw,96px)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#f4f2ec]">
+                Yangon YBS Guide
               </h1>
-              
-              <p className="text-xl text-gray-600 dark:text-gray-400 mb-8 max-w-3xl leading-relaxed">
-                A comprehensive bus route guide application for Yangon, Myanmar, featuring interactive maps, 
+
+              <p className="mb-8 max-w-3xl text-xl leading-relaxed text-[#a8a49b]">
+                A comprehensive bus route guide application for Yangon, Myanmar, featuring interactive maps,
                 an AI-powered route assistant, and offline functionality.
               </p>
-              
+
               <div className="flex flex-wrap gap-4 mb-8">
-                <Button 
-                  size="lg" 
-                  className="bg-blue-600 hover:bg-blue-700 text-white"
+                <Button
+                  size="lg"
+                  className="rounded-full bg-[#e8262d] font-mono text-xs uppercase tracking-[0.12em] text-white hover:bg-[#c4141a]"
                   asChild
                 >
-                  <a 
-                    href="https://ybs-mm-v2.vercel.app/" 
-                    target="_blank" 
+                  <a
+                    href="https://ybs-mm-v2.vercel.app/"
+                    target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2"
                   >
@@ -270,19 +264,19 @@ export default function YBSAIDetailPage() {
               </div>
             </div>
           </AnimatedSection>
-          
+
           {/* Stats Section */}
           <AnimatedSection delay={200}>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
               {stats.map((stat, index) => (
-                <div 
+                <div
                   key={stat.label}
-                  className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm p-4 rounded-lg border border-gray-200 dark:border-gray-700 text-center hover:scale-105 transition-transform duration-300"
+                  className="rounded-[18px] border border-white/[0.13] bg-[#1d1d1a] p-4 text-center transition-colors duration-300 hover:border-[#f2b33d]/60"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  <stat.icon className="h-6 w-6 mx-auto mb-2 text-blue-600 dark:text-blue-400" />
-                  <div className="text-2xl font-bold text-gray-900 dark:text-white">{stat.value}</div>
-                  <div className="text-xs text-gray-600 dark:text-gray-400">{stat.label}</div>
+                  <stat.icon className="mx-auto mb-2 h-6 w-6 text-[#f2b33d]" />
+                  <div className="font-heading text-2xl font-bold text-[#f4f2ec]">{stat.value}</div>
+                  <div className="text-xs text-[#6f6c64]">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -291,17 +285,17 @@ export default function YBSAIDetailPage() {
       </section>
 
       {/* Navigation Tabs */}
-      <section className="sticky top-0 z-40 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="flex space-x-4 sm:space-x-8 overflow-x-auto py-4">
+      <section className="sticky top-[76px] z-40 border-b border-white/[0.13] bg-[#141412]/90 backdrop-blur">
+        <div className="preview-wrap">
+          <div className="flex gap-4 overflow-x-auto pr-6 pt-4 sm:gap-8">
             {['overview', 'features', 'technology', 'usage', 'architecture'].map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`capitalize font-medium transition-all duration-300 border-b-2 pb-2 whitespace-nowrap ${
+                className={`whitespace-nowrap border-b-2 pb-3 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors sm:text-xs ${
                   activeTab === tab
-                    ? 'text-blue-600 dark:text-blue-400 border-blue-600 dark:border-blue-400'
-                    : 'text-gray-600 dark:text-gray-400 border-transparent hover:text-gray-900 dark:hover:text-white'
+                    ? 'border-[#f2b33d] text-[#f2b33d]'
+                    : 'border-transparent text-[#a8a49b] hover:text-[#f4f2ec]'
                 }`}
               >
                 {tab}
@@ -312,45 +306,45 @@ export default function YBSAIDetailPage() {
       </section>
 
       {/* Tab Content */}
-      <section className="py-20">
-        <div className="max-w-6xl mx-auto px-6">
+      <section className="py-[clamp(48px,7vw,88px)]">
+        <div className="preview-wrap">
           {/* Overview Tab */}
           {activeTab === 'overview' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <Card>
+                <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
                   <CardHeader>
-                    <CardTitle className="text-2xl mb-4">Project Overview</CardTitle>
+                    <CardTitle className="font-heading text-[#f4f2ec] text-2xl mb-4">Project Overview</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                      Yangon YBS Guide is a comprehensive bus route guide application designed specifically for Yangon, Myanmar's public transportation system. 
-                      The application combines interactive mapping technology with AI-powered natural language processing to provide users with 
+                    <p className="text-[#a8a49b] leading-relaxed">
+                      Yangon YBS Guide is a comprehensive bus route guide application designed specifically for Yangon, Myanmar's public transportation system.
+                      The application combines interactive mapping technology with AI-powered natural language processing to provide users with
                       intuitive route planning and navigation assistance.
                     </p>
-                    <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                      Built with a focus on accessibility and offline functionality, the application serves as an essential tool for both 
-                      locals and visitors navigating Yangon's complex bus network. The AI assistant understands both Myanmar (Burmese) 
+                    <p className="text-[#a8a49b] leading-relaxed">
+                      Built with a focus on accessibility and offline functionality, the application serves as an essential tool for both
+                      locals and visitors navigating Yangon's complex bus network. The AI assistant understands both Myanmar (Burmese)
                       and English, making it accessible to a wide range of users.
                     </p>
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
                   <CardHeader>
-                    <CardTitle className="text-2xl mb-4">🌟 Key Features</CardTitle>
+                    <CardTitle className="font-heading text-[#f4f2ec] text-2xl mb-4">🌟 Key Features</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-6">
                       {features.map((feature, index) => (
                         <div key={index} className="flex items-start gap-4">
-                          <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center flex-shrink-0">
+                          <div className="w-12 h-12 border border-white/[0.13] bg-white/[0.04] rounded-[18px] flex items-center justify-center flex-shrink-0">
                             <feature.icon className="h-6 w-6" />
                           </div>
                           <div>
-                            <h3 className="font-semibold mb-2">{feature.title}</h3>
-                            <p className="text-gray-600 dark:text-gray-400 mb-2">{feature.description}</p>
-                            <ul className="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+                            <h3 className="font-heading text-[#f4f2ec] font-semibold mb-2">{feature.title}</h3>
+                            <p className="text-[#a8a49b] mb-2">{feature.description}</p>
+                            <ul className="space-y-1 text-sm text-[#a8a49b]">
                               {feature.details.map((detail, detailIndex) => (
                                 <li key={detailIndex}>• {detail}</li>
                               ))}
@@ -369,24 +363,24 @@ export default function YBSAIDetailPage() {
           {activeTab === 'features' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="text-3xl font-bold mb-8">Detailed Features</h2>
+                <h2 className="mb-8 font-heading text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#f4f2ec]">Detailed Features</h2>
                 <div className="grid md:grid-cols-2 gap-8">
                   {features.map((feature, index) => (
                     <AnimatedCard key={index} delay={index * 100}>
-                      <Card className="h-full hover:shadow-lg transition-all duration-300">
+                      <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none h-full hover:border-[#f2b33d]/60 transition-all duration-300">
                         <CardHeader>
-                          <div className={`w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mb-4`}>
-                            <feature.icon className="h-6 w-6 text-blue-600 dark:text-blue-400" />
+                          <div className={`w-12 h-12 border border-white/[0.13] bg-white/[0.04] rounded-[18px] flex items-center justify-center mb-4`}>
+                            <feature.icon className="h-6 w-6 text-[#f2b33d]" />
                           </div>
-                          <CardTitle className="text-xl">{feature.title}</CardTitle>
-                          <CardDescription>{feature.description}</CardDescription>
+                          <CardTitle className="font-heading text-[#f4f2ec] text-xl">{feature.title}</CardTitle>
+                          <CardDescription className="text-[#a8a49b]">{feature.description}</CardDescription>
                         </CardHeader>
                         <CardContent>
                           <ul className="space-y-2">
                             {feature.details.map((detail, detailIndex) => (
                               <li key={detailIndex} className="flex items-start gap-2 text-sm">
-                                <div className="w-1.5 h-1.5 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
-                                <span className="text-gray-600 dark:text-gray-400">{detail}</span>
+                                <div className="w-1.5 h-1.5 bg-[#e8262d] rounded-full mt-2 flex-shrink-0"></div>
+                                <span className="text-[#a8a49b]">{detail}</span>
                               </li>
                             ))}
                           </ul>
@@ -403,32 +397,32 @@ export default function YBSAIDetailPage() {
           {activeTab === 'technology' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="text-3xl font-bold mb-8">🚀 Tech Stack</h2>
-                <Card>
+                <h2 className="mb-8 font-heading text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#f4f2ec]">🚀 Tech Stack</h2>
+                <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
                   <CardContent className="pt-6">
                     <div className="space-y-4">
                       {techStack.map((item, index) => (
-                        <div key={index} className="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                        <div key={index} className="flex items-center justify-between rounded-[18px] border border-white/[0.13] bg-white/[0.04] p-3">
                           <div className="flex items-center gap-3">
-                            <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
-                            <span className="font-medium text-gray-600 dark:text-gray-400">{item.category}</span>
+                            <div className="w-2 h-2 bg-[#e8262d] rounded-full"></div>
+                            <span className="font-medium text-[#a8a49b]">{item.category}</span>
                           </div>
-                          <Badge variant="secondary">{item.technology}</Badge>
+                          <Badge variant="secondary" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#a8a49b]">{item.technology}</Badge>
                         </div>
                       ))}
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
                   <CardHeader>
-                    <CardTitle className="text-2xl mb-4">Technical Highlights</CardTitle>
+                    <CardTitle className="font-heading text-[#f4f2ec] text-2xl mb-4">Technical Highlights</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="grid md:grid-cols-2 gap-6">
                       <div className="space-y-3">
                         <h4 className="font-medium">Frontend Architecture</h4>
-                        <ul className="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+                        <ul className="space-y-1 text-sm text-[#a8a49b]">
                           <li>• React 19 with TypeScript for type safety</li>
                           <li>• Vite 6 for fast development and building</li>
                           <li>• Tailwind CSS for responsive styling</li>
@@ -437,7 +431,7 @@ export default function YBSAIDetailPage() {
                       </div>
                       <div className="space-y-3">
                         <h4 className="font-medium">Data & AI</h4>
-                        <ul className="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+                        <ul className="space-y-1 text-sm text-[#a8a49b]">
                           <li>• Dexie.js wrapper for IndexedDB</li>
                           <li>• Local NLP extractor for Myanmar text</li>
                           <li>• BFS graph traversal for route finding</li>
@@ -455,24 +449,24 @@ export default function YBSAIDetailPage() {
           {activeTab === 'usage' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="text-3xl font-bold mb-8">📖 Usage Guide</h2>
-                
-                <Card>
+                <h2 className="mb-8 font-heading text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#f4f2ec]">📖 Usage Guide</h2>
+
+                <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
                   <CardHeader>
-                    <CardTitle className="text-2xl mb-4">Finding Routes</CardTitle>
+                    <CardTitle className="font-heading text-[#f4f2ec] text-2xl mb-4">Finding Routes</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-8">
                       {usageGuide.map((method, index) => (
                         <div key={index}>
-                          <h3 className="text-xl font-semibold mb-4">Method {index + 1}: {method.method}</h3>
+                          <h3 className="font-heading text-[#f4f2ec] text-xl font-semibold mb-4">Method {index + 1}: {method.method}</h3>
                           <div className="space-y-3 ml-4">
                             {method.steps.map((step, stepIndex) => (
                               <div key={stepIndex} className="flex items-start gap-3">
-                                <div className="w-6 h-6 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                                  <span className="text-xs text-blue-600 dark:text-blue-400 font-bold">{stepIndex + 1}</span>
+                                <div className="w-6 h-6 border border-white/[0.13] bg-white/[0.04] rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                  <span className="text-xs text-[#f2b33d] font-bold">{stepIndex + 1}</span>
                                 </div>
-                                <p className="text-gray-600 dark:text-gray-400">{step}</p>
+                                <p className="text-[#a8a49b]">{step}</p>
                               </div>
                             ))}
                           </div>
@@ -482,15 +476,15 @@ export default function YBSAIDetailPage() {
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
                   <CardHeader>
-                    <CardTitle className="text-2xl mb-4">Exploring Bus Routes</CardTitle>
+                    <CardTitle className="font-heading text-[#f4f2ec] text-2xl mb-4">Exploring Bus Routes</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-6">
                       <div>
-                        <h3 className="text-xl font-semibold mb-3">Route Directory</h3>
-                        <ul className="space-y-2 text-gray-600 dark:text-gray-400 ml-4">
+                        <h3 className="font-heading text-[#f4f2ec] text-xl font-semibold mb-3">Route Directory</h3>
+                        <ul className="space-y-2 text-[#a8a49b] ml-4">
                           <li>• Visit Routes page</li>
                           <li>• Browse/search all 100+ available bus routes</li>
                           <li>• Click any route to see complete stop list with visual timeline</li>
@@ -498,20 +492,20 @@ export default function YBSAIDetailPage() {
                           <li>• Interactive stop links for navigation</li>
                         </ul>
                       </div>
-                      
+
                       <div>
-                        <h3 className="text-xl font-semibold mb-3">Stop Information</h3>
-                        <ul className="space-y-2 text-gray-600 dark:text-gray-400 ml-4">
+                        <h3 className="font-heading text-[#f4f2ec] text-xl font-semibold mb-3">Stop Information</h3>
+                        <ul className="space-y-2 text-[#a8a49b] ml-4">
                           <li>• Go to Stops page</li>
                           <li>• Browse or search 1000+ stops by name or township</li>
                           <li>• Click stops to see location on embedded map</li>
                           <li>• View all passing routes and township information</li>
                         </ul>
                       </div>
-                      
+
                       <div>
-                        <h3 className="text-xl font-semibold mb-3">Saving Favorites</h3>
-                        <ul className="space-y-2 text-gray-600 dark:text-gray-400 ml-4">
+                        <h3 className="font-heading text-[#f4f2ec] text-xl font-semibold mb-3">Saving Favorites</h3>
+                        <ul className="space-y-2 text-[#a8a49b] ml-4">
                           <li>• Click the star icon on any route card to save it</li>
                           <li>• Favorites are persisted in localStorage</li>
                           <li>• Access saved routes quickly for frequent travel</li>
@@ -528,22 +522,22 @@ export default function YBSAIDetailPage() {
           {activeTab === 'architecture' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="text-3xl font-bold mb-8">🏗️ Project Structure</h2>
-                <Card>
+                <h2 className="mb-8 font-heading text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#f4f2ec]">🏗️ Project Structure</h2>
+                <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
                   <CardHeader>
-                    <CardTitle className="text-2xl mb-4">File Organization</CardTitle>
+                    <CardTitle className="font-heading text-[#f4f2ec] text-2xl mb-4">File Organization</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg font-mono text-sm overflow-x-auto">
+                    <div className="border border-white/[0.13] bg-[#101010] p-4 rounded-[18px] font-mono text-sm overflow-x-auto">
                       <pre>{projectStructure}</pre>
                     </div>
                   </CardContent>
                 </Card>
 
                 <div className="grid md:grid-cols-2 gap-6">
-                  <Card>
+                  <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
                     <CardHeader>
-                      <CardTitle className="text-xl mb-4">Key Components</CardTitle>
+                      <CardTitle className="font-heading text-[#f4f2ec] text-xl mb-4">Key Components</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <ul className="space-y-2 text-sm">
@@ -556,9 +550,9 @@ export default function YBSAIDetailPage() {
                     </CardContent>
                   </Card>
 
-                  <Card>
+                  <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
                     <CardHeader>
-                      <CardTitle className="text-xl mb-4">Data Management</CardTitle>
+                      <CardTitle className="font-heading text-[#f4f2ec] text-xl mb-4">Data Management</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <ul className="space-y-2 text-sm">
@@ -577,30 +571,6 @@ export default function YBSAIDetailPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-gray-200 dark:border-gray-800 py-12">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-            <div className="flex items-center space-x-2">
-              <div className="w-6 h-6 bg-blue-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xs">YBS</span>
-              </div>
-              <span className="font-medium">Yangon YBS Guide</span>
-            </div>
-            <div className="flex items-center space-x-6">
-              <a 
-                href="https://ybs-mm-v2.vercel.app/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-              >
-                <ExternalLink className="h-4 w-4" />
-                Live Demo
-              </a>
-            </div>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

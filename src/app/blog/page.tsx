@@ -3,8 +3,6 @@
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Calendar, Clock, User, ArrowRight, ExternalLink, Search, Eye } from 'lucide-react';
 import Link from 'next/link';
 import Navigation from '@/components/navigation';
@@ -128,16 +126,17 @@ export default function BlogPage() {
   }, [blogs, searchTerm, selectedCategory]);
 
   return (
-    <div id="blog" className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      <Navigation activeSection="blog" />
+    <div id="blog" className="min-h-screen overflow-x-clip bg-[#141412] font-body text-[#f4f2ec]">
+      <Navigation />
       <div className="pt-4">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="preview-wrap py-12">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+          <p className="preview-label mb-5 text-[#e8262d]">Writing</p>
+          <h1 className="mb-4 font-heading text-[clamp(44px,7vw,84px)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#f4f2ec]">
             Blog
           </h1>
-          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+          <p className="mx-auto max-w-3xl text-lg leading-relaxed text-[#a8a49b]">
             Insights, tutorials, and educational content from my journey in tech
           </p>
         </div>
@@ -146,43 +145,42 @@ export default function BlogPage() {
         <div className="mb-8 space-y-4">
           {/* Search Bar */}
           <div className="relative max-w-2xl mx-auto">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-            <Input
+            <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#e8262d]" />
+            <input
               type="text"
               placeholder="Search blog posts..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 w-full"
+              className="h-12 w-full rounded-full border border-white/[0.13] bg-[#1d1d1a] pl-11 font-mono text-sm text-[#f4f2ec] outline-none transition-colors placeholder:text-[#6f6c64] focus:border-[#f2b33d]"
             />
           </div>
 
           {/* Category Tags */}
           <div className="flex flex-wrap justify-center gap-2">
             {categories.map((category) => (
-              <Button
+              <button
                 key={category}
-                variant={selectedCategory === category ? "default" : "outline"}
-                size="sm"
+                type="button"
                 onClick={() => setSelectedCategory(category)}
-                className={`transition-colors ${
+                className={`rounded-full border px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
                   selectedCategory === category
-                    ? "bg-blue-600 hover:bg-blue-700 text-white"
-                    : "hover:bg-gray-100 dark:hover:bg-gray-800"
+                    ? "border-transparent bg-[#e8262d] text-white hover:bg-[#c4141a]"
+                    : "border-white/[0.13] bg-transparent text-[#a8a49b] hover:border-[#f2b33d] hover:text-[#f2b33d]"
                 }`}
               >
                 {category}
-              </Button>
+              </button>
             ))}
           </div>
         </div>
 
         {loading ? (
           <div className="flex justify-center items-center py-20">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+            <div className="h-12 w-12 animate-spin rounded-full border-b-2 border-[#e8262d]"></div>
           </div>
         ) : filteredBlogs.length === 0 ? (
           <div className="text-center py-20">
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-[#a8a49b]">
               {searchTerm || selectedCategory 
                 ? 'No blog posts found matching your criteria.' 
                 : 'No blog posts available at the moment.'}
@@ -191,37 +189,36 @@ export default function BlogPage() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
             {filteredBlogs.map((post) => (
-              <Card key={post.id} className="hover:shadow-lg transition-shadow duration-300">
+              <Card key={post.id} className="overflow-hidden rounded-[18px] border-white/[0.13] bg-[#1d1d1a] py-0 text-[#f4f2ec] shadow-none transition-colors duration-300 hover:border-[#f2b33d]/50">
                 {post.image_url && (
                   <div className="h-48 md:h-64 relative overflow-hidden">
                     <img 
                       src={post.image_url} 
                       alt={post.title}
-                      className="w-full h-full object-contain bg-gray-100 dark:bg-gray-800"
+                      className="h-full w-full bg-[#1d1d1a] object-contain"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
                   </div>
                 )}
-                <CardHeader>
+                <CardHeader className="pt-6">
                   <div className="flex items-start justify-between">
-                    <Badge variant="secondary" className="mb-2">
+                    <Badge variant="outline" className="mb-2 rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f2b33d]">
                       {post.category}
                     </Badge>
                     {post.featured && (
-                      <Badge variant="default" className="ml-2">
+                      <Badge variant="default" className="ml-2 rounded-full border-transparent bg-[#e8262d] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
                         Featured
                       </Badge>
                     )}
                   </div>
-                  <CardTitle className="text-xl font-semibold line-clamp-2">
+                  <CardTitle className="line-clamp-2 font-heading text-xl font-bold tracking-[-0.02em] text-[#f4f2ec]">
                     {post.title}
                   </CardTitle>
                 </CardHeader>
-                <CardContent>
-                  <CardDescription className="line-clamp-3 mb-4">
+                <CardContent className="pb-6">
+                  <CardDescription className="mb-4 line-clamp-3 leading-relaxed text-[#a8a49b]">
                     {post.excerpt || post.content?.substring(0, 150) + '...'}
                   </CardDescription>
-                  <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
+                  <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-[#6f6c64]">
                     <div className="flex items-center space-x-4">
                       {post.author && (
                         <div className="flex items-center space-x-1">
@@ -248,14 +245,9 @@ export default function BlogPage() {
                         </div>
                       )}
                     </div>
-                    <Link href={`/blog/${post.id}`}>
-                      <Button 
-                        variant="outline" 
-                        size="sm"
-                      >
-                        Read More
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                      </Button>
+                    <Link href={`/blog/${post.id}`} className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/[0.13] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f4f2ec] transition-colors hover:border-[#f2b33d] hover:text-[#f2b33d]">
+                      Read More
+                      <ArrowRight className="h-4 w-4 text-[#e8262d]" />
                     </Link>
                   </div>
                 </CardContent>

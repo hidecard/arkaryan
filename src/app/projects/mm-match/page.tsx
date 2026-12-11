@@ -296,56 +296,51 @@ export default function MMMatchPage() {
   if (!mounted) return null;
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+    <div className="min-h-screen bg-[#141412] font-body text-[#f4f2ec]">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-pink-50 via-white to-purple-50 dark:from-pink-900/20 dark:via-gray-900 dark:to-purple-900/20">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 left-10 w-72 h-72 bg-pink-200 dark:bg-pink-900 rounded-full mix-blend-multiply filter blur-xl animate-pulse"></div>
-          <div className="absolute top-40 right-10 w-72 h-72 bg-purple-200 dark:bg-purple-900 rounded-full mix-blend-multiply filter blur-xl animate-pulse animation-delay-2000"></div>
-          <div className="absolute -bottom-8 left-20 w-72 h-72 bg-red-200 dark:bg-red-900 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse animation-delay-4000"></div>
-        </div>
-        
-        <div className="relative max-w-6xl mx-auto px-6 py-20">
+      <section className="border-b border-white/[0.13] bg-[#141412]">
+        <div className="preview-wrap py-[clamp(48px,7vw,88px)]">
           <AnimatedSection>
             <div className="mb-8">
-              <Link href="/#projects">
-                <Button variant="ghost" className="mb-6 hover:bg-gray-100 dark:hover:bg-gray-800">
+              <Link href="/selected-work">
+                <Button variant="ghost" className="mb-8 h-auto rounded-none bg-transparent px-0 font-mono text-[11px] uppercase tracking-[0.14em] text-[#a8a49b] hover:bg-transparent hover:text-[#f2b33d]">
                   <ArrowLeft className="mr-2 h-4 w-4" />
                   Back to Projects
                 </Button>
               </Link>
               
-              <div className="flex flex-wrap items-center gap-4 mb-6">
-                <Badge className="bg-pink-100 dark:bg-pink-900/30 text-pink-700 dark:text-pink-300 px-3 py-1">
+              <p className="preview-label mb-5 text-[#e8262d]">Project — Telegram Bot</p>
+              <div className="flex flex-wrap items-center gap-2 mb-8">
+                <Badge variant="outline" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#f2b33d]">
                   Telegram Bot
                 </Badge>
-                <Badge className="bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 px-3 py-1">
+                <Badge variant="outline" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#f2b33d]">
                   Dating Platform
                 </Badge>
-                <Badge className="bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 px-3 py-1">
+                <Badge variant="outline" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#f2b33d]">
                   Live Bot
                 </Badge>
-                <Badge className="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 px-3 py-1">
+                <Badge variant="outline" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7bc47f]">
                   Scalable
                 </Badge>
               </div>
               
-              <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
+              <h1 className="mb-6 max-w-4xl break-words font-heading text-[clamp(44px,7vw,96px)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#f4f2ec]">
                 MM Match - Tinder-style Dating Bot
               </h1>
               
-              <p className="text-xl text-gray-600 dark:text-gray-400 mb-8 max-w-3xl leading-relaxed">
+              <p className="mb-6 max-w-3xl text-[17px] leading-[1.75] text-[#a8a49b] sm:text-xl">
                 A complete Telegram dating bot with swipe functionality, built with Vercel and Turso for scalable performance supporting up to 100,000 users.
               </p>
-              <p className="text-lg text-gray-600 dark:text-gray-400 mb-8 max-w-3xl leading-relaxed">
+              <p className="mb-8 max-w-3xl text-base leading-[1.75] text-[#a8a49b] sm:text-lg">
                 🤖 <strong>Bot Information:</strong> MM Match (@mmcupid_bot) - Tinder-style dating bot with comprehensive features including step-by-step registration, 
                 gender-based matching, real-time notifications, and scalable architecture designed for high-volume usage.
               </p>
               
-              <div className="flex flex-wrap gap-4 mb-8">
+              <div className="mb-10 flex flex-wrap items-center gap-4">
                 <Button 
                   size="lg" 
-                  className="bg-pink-600 hover:bg-pink-700 text-white"
+                  className="h-auto rounded-full bg-[#e8262d] px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.12em] text-white hover:bg-[#c4141a]"
                   asChild
                 >
                   <a 
@@ -359,7 +354,7 @@ export default function MMMatchPage() {
                     <ExternalLink className="h-4 w-4" />
                   </a>
                 </Button>
-                <Badge variant="outline" className="text-green-600 dark:text-green-400 border-green-600 dark:border-green-400">
+                <Badge variant="outline" className="rounded-full border border-white/[0.13] bg-transparent px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7bc47f]">
                   @mmcupid_bot
                 </Badge>
               </div>
@@ -368,16 +363,16 @@ export default function MMMatchPage() {
           
           {/* Stats Section */}
           <AnimatedSection delay={200}>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-6">
               {stats.map((stat, index) => (
                 <div 
                   key={stat.label}
-                  className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm p-4 rounded-lg border border-gray-200 dark:border-gray-700 text-center hover:scale-105 transition-transform duration-300"
+                  className="rounded-[18px] border border-white/[0.13] bg-[#1d1d1a] p-4 text-center transition-colors hover:border-[#f2b33d]"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  <stat.icon className="h-6 w-6 mx-auto mb-2 text-pink-600 dark:text-pink-400" />
-                  <div className="text-2xl font-bold text-gray-900 dark:text-white">{stat.value}</div>
-                  <div className="text-xs text-gray-600 dark:text-gray-400">{stat.label}</div>
+                  <stat.icon className="mx-auto mb-2 h-6 w-6 text-[#f2b33d]" />
+                  <div className="font-heading text-2xl font-bold tracking-[-0.02em] text-[#f4f2ec]">{stat.value}</div>
+                  <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#6f6c64]">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -386,17 +381,17 @@ export default function MMMatchPage() {
       </section>
 
       {/* Navigation Tabs */}
-      <section className="sticky top-0 z-40 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="flex space-x-4 sm:space-x-8 overflow-x-auto py-4">
+      <section className="sticky top-[76px] z-40 border-b border-white/[0.13] bg-[#141412]/90 backdrop-blur">
+        <div className="preview-wrap">
+          <div className="flex gap-4 overflow-x-auto pr-6 pt-4 sm:gap-8">
             {['overview', 'features', 'technology', 'commands', 'security'].map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`capitalize font-medium transition-all duration-300 border-b-2 pb-2 whitespace-nowrap ${
+                className={`whitespace-nowrap border-b-2 pb-3 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors sm:text-xs ${
                   activeTab === tab
-                    ? 'text-pink-600 dark:text-pink-400 border-pink-600 dark:border-pink-400'
-                    : 'text-gray-600 dark:text-gray-400 border-transparent hover:text-gray-900 dark:hover:text-white'
+                    ? 'border-[#f2b33d] text-[#f2b33d]'
+                    : 'border-transparent text-[#a8a49b] hover:text-[#f4f2ec]'
                 }`}
               >
                 {tab}
@@ -407,23 +402,23 @@ export default function MMMatchPage() {
       </section>
 
       {/* Tab Content */}
-      <section className="py-20">
-        <div className="max-w-6xl mx-auto px-6">
+      <section className="bg-[#141412] py-[clamp(48px,7vw,88px)]">
+        <div className="preview-wrap">
           {/* Overview Tab */}
           {activeTab === 'overview' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <Card>
+                <Card className="rounded-[18px] border border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
                   <CardHeader>
-                    <CardTitle className="text-2xl mb-4">Project Overview</CardTitle>
+                    <CardTitle className="mb-4 font-heading text-2xl font-bold tracking-[-0.02em] text-[#f4f2ec]">Project Overview</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+                    <p className="text-[#a8a49b] leading-relaxed">
                       MM Match is a comprehensive Telegram dating bot that brings Tinder-style swipe functionality to the Telegram platform. 
                       Built with modern serverless architecture and edge database technology, the bot is designed to scale up to 100,000 users 
                       while maintaining excellent performance and zero storage costs for images.
                     </p>
-                    <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+                    <p className="text-[#a8a49b] leading-relaxed">
                       The bot features a complete user journey from registration to matching, with intelligent gender-based filtering, 
                       real-time notifications, and a user-friendly interface that leverages Telegram's native capabilities. 
                       The architecture ensures high availability, low latency, and cost-effective scaling for large user bases.
@@ -431,21 +426,21 @@ export default function MMMatchPage() {
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="rounded-[18px] border border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
                   <CardHeader>
-                    <CardTitle className="text-2xl mb-4">🎯 Key Features</CardTitle>
+                    <CardTitle className="mb-4 font-heading text-2xl font-bold tracking-[-0.02em] text-[#f4f2ec]">🎯 Key Features</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-6">
                       {features.slice(0, 4).map((feature, index) => (
                         <div key={index} className="flex items-start gap-4">
-                          <div className="w-12 h-12 bg-pink-100 dark:bg-pink-900/30 rounded-lg flex items-center justify-center flex-shrink-0">
-                            <feature.icon className="h-6 w-6 text-pink-600 dark:text-pink-400" />
+                          <div className="w-12 h-12 border border-white/[0.13] bg-white/[0.04] rounded-[14px] flex items-center justify-center flex-shrink-0">
+                            <feature.icon className="h-6 w-6 text-[#f2b33d]" />
                           </div>
                           <div>
-                            <h3 className="font-semibold mb-2">{feature.title}</h3>
-                            <p className="text-gray-600 dark:text-gray-400 mb-2">{feature.description}</p>
-                            <ul className="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+                            <h3 className="mb-2 font-heading font-bold text-[#f4f2ec]">{feature.title}</h3>
+                            <p className="text-[#a8a49b] mb-2">{feature.description}</p>
+                            <ul className="space-y-1 text-sm text-[#a8a49b]">
                               {feature.details.slice(0, 3).map((detail, detailIndex) => (
                                 <li key={detailIndex}>• {detail}</li>
                               ))}
@@ -464,24 +459,24 @@ export default function MMMatchPage() {
           {activeTab === 'features' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="text-3xl font-bold mb-8">Detailed Features</h2>
-                <div className="grid md:grid-cols-2 gap-8">
+                <h2 className="mb-8 font-heading text-[clamp(30px,4.5vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#f4f2ec]">Detailed Features</h2>
+                <div className="grid gap-5 md:grid-cols-2">
                   {features.map((feature, index) => (
                     <AnimatedCard key={index} delay={index * 100}>
-                      <Card className="h-full hover:shadow-lg transition-all duration-300">
+                      <Card className="h-full rounded-[18px] border border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none transition-colors hover:border-[#f2b33d]">
                         <CardHeader>
-                          <div className="w-12 h-12 bg-pink-100 dark:bg-pink-900/30 rounded-lg flex items-center justify-center mb-4">
-                            <feature.icon className="h-6 w-6 text-pink-600 dark:text-pink-400" />
+                          <div className="w-12 h-12 border border-white/[0.13] bg-white/[0.04] rounded-[14px] flex items-center justify-center mb-4">
+                            <feature.icon className="h-6 w-6 text-[#f2b33d]" />
                           </div>
-                          <CardTitle className="text-xl">{feature.title}</CardTitle>
-                          <CardDescription>{feature.description}</CardDescription>
+                          <CardTitle className="font-heading text-xl font-bold tracking-[-0.02em] text-[#f4f2ec]">{feature.title}</CardTitle>
+                          <CardDescription className="leading-relaxed text-[#a8a49b]">{feature.description}</CardDescription>
                         </CardHeader>
                         <CardContent>
                           <ul className="space-y-2">
                             {feature.details.map((detail, detailIndex) => (
-                              <li key={detailIndex} className="flex items-start gap-2 text-sm">
-                                <div className="w-1.5 h-1.5 bg-pink-600 rounded-full mt-2 flex-shrink-0"></div>
-                                <span className="text-gray-600 dark:text-gray-400">{detail}</span>
+                              <li key={detailIndex} className="flex items-start gap-2 text-sm leading-relaxed text-[#a8a49b]">
+                                <div className="w-1.5 h-1.5 bg-[#e8262d] rounded-full mt-2 flex-shrink-0"></div>
+                                <span className="text-[#a8a49b]">{detail}</span>
                               </li>
                             ))}
                           </ul>
@@ -498,17 +493,17 @@ export default function MMMatchPage() {
           {activeTab === 'technology' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="text-3xl font-bold mb-8">🛠️ Tech Stack</h2>
-                <Card>
+                <h2 className="mb-8 font-heading text-[clamp(30px,4.5vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#f4f2ec]">🛠️ Tech Stack</h2>
+                <Card className="rounded-[18px] border border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
                   <CardContent className="pt-6">
                     <div className="space-y-4">
                       {techStack.map((item, index) => (
-                        <div key={index} className="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                        <div key={index} className="flex items-center justify-between gap-4 rounded-[14px] border border-white/[0.13] bg-white/[0.04] p-3">
                           <div className="flex items-center gap-3">
-                            <div className="w-2 h-2 bg-pink-600 rounded-full"></div>
-                            <span className="font-medium text-gray-600 dark:text-gray-400">{item.category}</span>
+                            <div className="w-2 h-2 bg-[#e8262d] rounded-full"></div>
+                            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6f6c64]">{item.category}</span>
                           </div>
-                          <Badge variant="secondary">{item.technology}</Badge>
+                          <Badge variant="outline" className="rounded-full border border-white/[0.13] bg-transparent px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[#a8a49b]">{item.technology}</Badge>
                         </div>
                       ))}
                     </div>
@@ -516,12 +511,12 @@ export default function MMMatchPage() {
                 </Card>
 
                 <div className="grid md:grid-cols-2 gap-6">
-                  <Card>
+                  <Card className="rounded-[18px] border border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
                     <CardHeader>
-                      <CardTitle className="text-xl mb-4">Backend Architecture</CardTitle>
+                      <CardTitle className="mb-4 font-heading text-xl font-bold tracking-[-0.02em] text-[#f4f2ec]">Backend Architecture</CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <ul className="space-y-2 text-sm">
+                      <ul className="space-y-2 text-sm leading-relaxed text-[#a8a49b]">
                         <li>• Node.js runtime environment</li>
                         <li>• Telegraf Telegram bot framework</li>
                         <li>• Modern JavaScript ES modules</li>
@@ -530,12 +525,12 @@ export default function MMMatchPage() {
                     </CardContent>
                   </Card>
 
-                  <Card>
+                  <Card className="rounded-[18px] border border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
                     <CardHeader>
-                      <CardTitle className="text-xl mb-4">Database & Deployment</CardTitle>
+                      <CardTitle className="mb-4 font-heading text-xl font-bold tracking-[-0.02em] text-[#f4f2ec]">Database & Deployment</CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <ul className="space-y-2 text-sm">
+                      <ul className="space-y-2 text-sm leading-relaxed text-[#a8a49b]">
                         <li>• Turso edge database (SQLite-compatible)</li>
                         <li>• LibSQL official database driver</li>
                         <li>• Global CDN distribution</li>
@@ -552,22 +547,22 @@ export default function MMMatchPage() {
           {activeTab === 'commands' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="text-3xl font-bold mb-8">🎯 Bot Commands Reference</h2>
+                <h2 className="mb-8 font-heading text-[clamp(30px,4.5vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#f4f2ec]">🎯 Bot Commands Reference</h2>
                 <div className="space-y-4">
                   {commands.map((cmd, index) => (
                     <AnimatedCard key={index} delay={index * 100}>
-                      <Card>
+                      <Card className="rounded-[18px] border border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
                         <CardContent className="pt-6">
                           <div className="flex items-start gap-4">
-                            <div className="w-12 h-12 bg-pink-100 dark:bg-pink-900/30 rounded-lg flex items-center justify-center flex-shrink-0">
-                              <cmd.icon className="h-6 w-6 text-pink-600 dark:text-pink-400" />
+                            <div className="w-12 h-12 border border-white/[0.13] bg-white/[0.04] rounded-[14px] flex items-center justify-center flex-shrink-0">
+                              <cmd.icon className="h-6 w-6 text-[#f2b33d]" />
                             </div>
-                            <div className="flex-grow">
+                            <div className="min-w-0 flex-1">
                               <div className="flex items-center gap-3 mb-2">
-                                <Badge variant="outline" className="font-mono">{cmd.command}</Badge>
-                                <Badge variant="secondary">{cmd.usage}</Badge>
+                                <Badge variant="outline" className="rounded-[8px] border border-white/[0.13] bg-[#101010] px-2.5 py-1 font-mono text-[11px] text-[#f2b33d]">{cmd.command}</Badge>
+                                <Badge variant="outline" className="rounded-full border border-white/[0.13] bg-transparent px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[#a8a49b]">{cmd.usage}</Badge>
                               </div>
-                              <p className="text-gray-600 dark:text-gray-400">{cmd.description}</p>
+                              <p className="text-[#a8a49b]">{cmd.description}</p>
                             </div>
                           </div>
                         </CardContent>
@@ -576,15 +571,15 @@ export default function MMMatchPage() {
                   ))}
                 </div>
 
-                <Card>
+                <Card className="rounded-[18px] border border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
                   <CardHeader>
-                    <CardTitle className="text-2xl mb-4">📱 User Interface & Experience</CardTitle>
+                    <CardTitle className="mb-4 font-heading text-2xl font-bold tracking-[-0.02em] text-[#f4f2ec]">📱 User Interface & Experience</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-6">
                       <div>
-                        <h3 className="text-xl font-semibold mb-3">Welcome Screen</h3>
-                        <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg font-mono text-sm">
+                        <h3 className="mb-3 font-heading text-xl font-bold text-[#f4f2ec]">Welcome Screen</h3>
+                        <div className="overflow-x-auto rounded-[14px] border border-white/[0.13] bg-[#101010] p-4 font-mono text-[13px] leading-relaxed text-[#f4f2ec]">
                           🎉 MM Match မှ ကြိုဆိုပါတယ်!<br/>
                           💕 Tinder-style Dating Bot<br/>
                           အရင်းအမြစ်လွယ်ကူတဲ့ ရည်းစားရှာဖွေရေး ဘော့
@@ -592,8 +587,8 @@ export default function MMMatchPage() {
                       </div>
                       
                       <div>
-                        <h3 className="text-xl font-semibold mb-3">Registration Process</h3>
-                        <div className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                        <h3 className="mb-3 font-heading text-xl font-bold text-[#f4f2ec]">Registration Process</h3>
+                        <div className="space-y-2 text-sm text-[#a8a49b]">
                           <div>📋 မှတ်ပုံတင်လုပ်ရန် အဆင့်များ:</div>
                           <div>1️⃣ နာမည် (Nickname)</div>
                           <div>2️⃣ အသက် (Age)</div>
@@ -615,19 +610,19 @@ export default function MMMatchPage() {
           {activeTab === 'security' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="text-3xl font-bold mb-8">🔒 Security Features</h2>
+                <h2 className="mb-8 font-heading text-[clamp(30px,4.5vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#f4f2ec]">🔒 Security Features</h2>
                 <div className="grid md:grid-cols-2 gap-6">
                   {securityFeatures.map((feature, index) => (
                     <AnimatedCard key={index} delay={index * 100}>
-                      <Card>
+                      <Card className="rounded-[18px] border border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
                         <CardContent className="pt-6">
                           <div className="flex items-start gap-4">
-                            <div className="w-12 h-12 bg-pink-100 dark:bg-pink-900/30 rounded-lg flex items-center justify-center flex-shrink-0">
-                              <feature.icon className="h-6 w-6 text-pink-600 dark:text-pink-400" />
+                            <div className="w-12 h-12 border border-white/[0.13] bg-white/[0.04] rounded-[14px] flex items-center justify-center flex-shrink-0">
+                              <feature.icon className="h-6 w-6 text-[#f2b33d]" />
                             </div>
                             <div>
-                              <h3 className="font-semibold mb-2">{feature.title}</h3>
-                              <p className="text-gray-600 dark:text-gray-400 text-sm">{feature.description}</p>
+                              <h3 className="mb-2 font-heading font-bold text-[#f4f2ec]">{feature.title}</h3>
+                              <p className="text-[#a8a49b] text-sm">{feature.description}</p>
                             </div>
                           </div>
                         </CardContent>
@@ -636,15 +631,15 @@ export default function MMMatchPage() {
                   ))}
                 </div>
 
-                <Card>
+                <Card className="rounded-[18px] border border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
                   <CardHeader>
-                    <CardTitle className="text-2xl mb-4">🌟 Key Benefits</CardTitle>
+                    <CardTitle className="mb-4 font-heading text-2xl font-bold tracking-[-0.02em] text-[#f4f2ec]">🌟 Key Benefits</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="grid md:grid-cols-2 gap-6">
                       <div className="space-y-3">
-                        <h4 className="font-medium">For Users</h4>
-                        <ul className="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+                        <h4 className="font-heading font-bold text-[#f4f2ec]">For Users</h4>
+                        <ul className="space-y-1 text-sm text-[#a8a49b]">
                           <li>• Easy to Use: Simple button-based interface</li>
                           <li>• Safe & Secure: Privacy-focused matching</li>
                           <li>• Real-time: Instant notifications</li>
@@ -652,8 +647,8 @@ export default function MMMatchPage() {
                         </ul>
                       </div>
                       <div className="space-y-3">
-                        <h4 className="font-medium">For Developers</h4>
-                        <ul className="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+                        <h4 className="font-heading font-bold text-[#f4f2ec]">For Developers</h4>
+                        <ul className="space-y-1 text-sm text-[#a8a49b]">
                           <li>• Scalable: Handles 100,000+ users</li>
                           <li>• Low Cost: Minimal infrastructure costs</li>
                           <li>• Modern Tech: Latest JavaScript and serverless</li>
@@ -669,30 +664,6 @@ export default function MMMatchPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-gray-200 dark:border-gray-800 py-12">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-            <div className="flex items-center space-x-2">
-              <div className="w-6 h-6 bg-pink-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xs">MM</span>
-              </div>
-              <span className="font-medium">MM Match</span>
-            </div>
-            <div className="flex items-center space-x-6">
-              <a 
-                href="https://t.me/mmcupid_bot" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-pink-600 dark:hover:text-pink-400 transition-colors"
-              >
-                <Send className="h-4 w-4" />
-                Try Bot on Telegram
-              </a>
-            </div>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

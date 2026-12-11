@@ -7,6 +7,12 @@ export async function GET() {
   // Static routes
   const staticRoutes = [
     '',
+    '/about',
+    '/selected-work',
+    '/services',
+    '/experience',
+    '/skills',
+    '/contact',
     '/blog',
   ];
 
