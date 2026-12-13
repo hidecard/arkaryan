@@ -1,3 +1,7 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+
 const experiences = [
   {
     title: 'Programming Instructor & Project Manager',
@@ -67,51 +71,125 @@ const experiences = [
 ];
 
 export default function ExperienceSection() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const entryRefs = useRef<Array<HTMLElement | null>>([]);
+
+  useEffect(() => {
+    const entries = entryRefs.current.filter(
+      (entry): entry is HTMLElement => entry !== null,
+    );
+    if (entries.length === 0) return;
+
+    // Start with the entry closest to the middle of the viewport so an
+    // anchor jump or a short page never leaves everything dimmed.
+    const mid = window.innerHeight / 2;
+    let closest = 0;
+    let closestDistance = Number.POSITIVE_INFINITY;
+    entries.forEach((entry, index) => {
+      const rect = entry.getBoundingClientRect();
+      const distance = Math.abs(rect.top + rect.height / 2 - mid);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closest = index;
+      }
+    });
+    setActiveIndex(closest);
+
+    if (typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (observed) => {
+        observed.forEach((item) => {
+          if (item.isIntersecting) {
+            const index = entries.indexOf(item.target as HTMLElement);
+            if (index >= 0) setActiveIndex(index);
+          }
+        });
+      },
+      // A narrow band around the vertical middle of the viewport: an entry
+      // brightens as it passes through the centre of the screen.
+      { rootMargin: '-45% 0px -45% 0px', threshold: 0 },
+    );
+    entries.forEach((entry) => observer.observe(entry));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section id="experience" className="preview-section bg-[#141412] text-[#f4f2ec]">
-      <div className="preview-wrap">
-        <p className="preview-label text-[#e8262d]">05 — Experience</p>
-        <h2 className="preview-h2 mt-7">
-          Building since{' '}
-          <span className="text-[#f2b33d]">2014.</span>
+    <section
+      id="experience"
+      className="relative overflow-hidden bg-gradient-to-b from-[#050B1E] to-[#0A1633] font-sans text-[#F4F7FF]"
+    >
+      <div className="topo-dark pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+      <div className="relative mx-auto w-full max-w-[1240px] px-5 py-24 sm:px-8 md:py-32">
+        <p className="inline-flex items-center rounded-full border border-[#2563EB]/40 bg-[#2563EB]/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#A9C2FF]">
+          05 — Experience
+        </p>
+        <h2 className="mt-7 text-[clamp(40px,6vw,72px)] font-extrabold leading-[1.02] tracking-[-0.03em]">
+          Building since <span className="text-[#2563EB]">2014.</span>
         </h2>
 
-        <div className="mt-16 border-t border-white/[0.13]">
-          {experiences.map((experience) => (
-            <article
-              key={`${experience.company}-${experience.period}`}
-              className="grid gap-7 border-b border-white/[0.13] py-10 min-[1021px]:grid-cols-[220px_minmax(0,1fr)] min-[1021px]:gap-14 min-[1021px]:py-12"
-            >
-              <div>
-                <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-[#a8a49b]">
-                  {experience.period}
-                </p>
-                <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#8a867e]">
-                  {experience.type}
-                </p>
-              </div>
+        <div className="relative mt-16">
+          {/* Vertical rail */}
+          <div
+            className="absolute bottom-6 left-[19px] top-6 w-px bg-gradient-to-b from-[#2563EB]/70 via-white/10 to-white/[0.04] sm:left-[23px]"
+            aria-hidden="true"
+          />
+          <ol className="space-y-6">
+            {experiences.map((experience, index) => {
+              const isActive = index === activeIndex;
+              return (
+                <li key={`${experience.company}-${experience.period}`} className="relative pl-14 sm:pl-20">
+                  <span
+                    aria-hidden="true"
+                    className={`absolute left-0 top-7 flex h-10 w-10 items-center justify-center rounded-full border text-[13px] font-extrabold transition-all duration-500 motion-reduce:transition-none sm:h-12 sm:w-12 sm:text-sm ${
+                      isActive
+                        ? 'border-[#2563EB] bg-[#2563EB] text-white shadow-[0_0_28px_rgba(37,99,235,0.65)]'
+                        : 'border-white/15 bg-[#0A1633] text-[#9FB0CC]'
+                    }`}
+                  >
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
 
-              <div className="min-w-0">
-                <h3 className="font-heading text-[clamp(30px,4vw,50px)] font-extrabold leading-[1.02] tracking-[-0.04em]">
-                  {experience.title}
-                </h3>
-                <p className="mt-3 font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-[#f2b33d]">
-                  {experience.company}
-                </p>
-                <p className="mt-6 max-w-3xl text-[16px] leading-[1.75] text-[#a8a49b]">
-                  {experience.description}
-                </p>
-                <ul className="mt-6 grid gap-3 min-[761px]:grid-cols-3">
-                  {experience.bullets.map((bullet) => (
-                    <li key={bullet} className="flex gap-3 text-[14px] leading-[1.6] text-[#a8a49b]">
-                      <span className="mt-[0.55em] h-2 w-2 shrink-0 rounded-full bg-[#e8262d]" aria-hidden="true" />
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          ))}
+                  <article
+                    ref={(node) => {
+                      entryRefs.current[index] = node;
+                    }}
+                    className={`rounded-[24px] border bg-white/[0.03] p-6 transition-all duration-500 motion-reduce:transition-none sm:p-8 ${
+                      isActive
+                        ? 'border-[#2563EB]/50 opacity-100 shadow-[0_0_44px_rgba(37,99,235,0.28)]'
+                        : 'border-white/[0.08] opacity-[0.55]'
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="inline-flex items-center rounded-full bg-[#2563EB] px-3.5 py-1.5 text-[12px] font-bold tracking-wide text-white">
+                        {experience.period}
+                      </span>
+                      <span className="inline-flex items-center rounded-full border border-white/15 px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#9FB0CC]">
+                        {experience.type}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-5 text-[clamp(26px,3.6vw,42px)] font-extrabold leading-[1.08] tracking-[-0.025em]">
+                      {experience.title}
+                    </h3>
+                    <p className="mt-2.5 text-[13px] font-bold uppercase tracking-[0.16em] text-[#A9C2FF]">
+                      {experience.company}
+                    </p>
+                    <p className="mt-5 max-w-3xl text-[16px] leading-[1.75] text-[#9FB0CC]">
+                      {experience.description}
+                    </p>
+                    <ul className="mt-6 grid gap-3 min-[761px]:grid-cols-3">
+                      {experience.bullets.map((bullet) => (
+                        <li key={bullet} className="flex gap-3 text-[14px] leading-[1.6] text-[#9FB0CC]">
+                          <span className="mt-[0.55em] h-2 w-2 shrink-0 rounded-full bg-[#2563EB]" aria-hidden="true" />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </div>
     </section>

@@ -5,7 +5,7 @@ import ProjectEndStrip from '@/components/project-end-strip';
 
 export default function ProjectsLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#141412] font-body text-[#f4f2ec]">
+    <div className="min-h-screen overflow-x-clip bg-[#050B1E] font-sans text-[#F4F7FF]">
       <Navigation />
       <main>{children}</main>
       <ProjectEndStrip />

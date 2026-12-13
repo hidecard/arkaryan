@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#141412] font-body text-[#f4f2ec]">
+    <div className="min-h-screen overflow-x-clip bg-[#F7F9FC] font-sans text-[#0B1B3A]">
       <Navigation />
       <main>
         <ProjectsSection />

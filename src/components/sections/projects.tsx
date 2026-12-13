@@ -1,14 +1,23 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { getDetailPath, projects, type Project } from '@/data/projects';
 
-const hues = [4, 38, 174, 205, 142, 28, 330, 258, 190, 220, 48, 160, 210, 96, 350];
+/** Blue/navy gradient pairs cycled across the motif art. */
+const artGradients: Array<[string, string, string]> = [
+  ['#0A1633', '#123a8f', '#2563EB'],
+  ['#2563EB', '#0A1633', '#38BDF8'],
+  ['#050B1E', '#1D4ED8', '#60A5FA'],
+  ['#123a8f', '#050B1E', '#2563EB'],
+  ['#0A1633', '#2563EB', '#93C5FD'],
+];
 
 function ProjectArt({ project, index }: { project: Project; index: number }) {
-  const hue = hues[index % hues.length];
+  const [from, mid, to] = artGradients[index % artGradients.length];
   const gradientId = `project-art-${project.slug}`;
   const patternId = `project-grid-${project.slug}`;
 
@@ -22,32 +31,32 @@ function ProjectArt({ project, index }: { project: Project; index: number }) {
     >
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor={`hsl(${hue} 58% 24%)`} />
-          <stop offset="58%" stopColor="#1d1d1a" />
-          <stop offset="100%" stopColor={`hsl(${(hue + 42) % 360} 62% 18%)`} />
+          <stop offset="0%" stopColor={from} />
+          <stop offset="58%" stopColor={mid} />
+          <stop offset="100%" stopColor={to} />
         </linearGradient>
         <pattern id={patternId} width="42" height="42" patternUnits="userSpaceOnUse">
-          <path d="M42 0H0V42" fill="none" stroke="rgba(255,255,255,0.13)" strokeWidth="1" />
+          <path d="M42 0H0V42" fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="1" />
         </pattern>
       </defs>
       <rect width="640" height="376" fill={`url(#${gradientId})`} />
       <rect width="640" height="376" fill={`url(#${patternId})`} />
-      <circle cx="520" cy="72" r="118" fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
-      <circle cx="520" cy="72" r="72" fill="none" stroke={`hsl(${hue} 82% 62% / 0.55)`} strokeWidth="2" />
+      <circle cx="520" cy="72" r="118" fill="none" stroke="rgba(255,255,255,0.22)" strokeWidth="1" />
+      <circle cx="520" cy="72" r="72" fill="none" stroke="rgba(147,197,253,0.65)" strokeWidth="2" />
       <path
         d="M54 292 C170 214 250 330 366 246 S548 150 610 196"
         fill="none"
-        stroke={`hsl(${hue} 88% 66%)`}
+        stroke="#BFDBFE"
         strokeWidth="4"
         strokeLinecap="round"
       />
       <text
         x="42"
         y="330"
-        fill="rgba(244,242,236,0.72)"
-        fontFamily="'IBM Plex Mono', ui-monospace, monospace"
+        fill="rgba(244,247,255,0.78)"
+        fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
         fontSize="30"
-        fontWeight="600"
+        fontWeight="800"
         letterSpacing="4"
       >
         {String(index + 1).padStart(2, '0')}
@@ -57,71 +66,171 @@ function ProjectArt({ project, index }: { project: Project; index: number }) {
 }
 
 export default function ProjectsSection() {
+  const pathname = usePathname();
+  const isStandalone = pathname === '/selected-work';
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'start start'],
+  });
+  const headingScale = useTransform(scrollYProgress, [0, 1], [0.72, 1]);
+  const headingOpacity = useTransform(scrollYProgress, [0, 0.55, 1], [0.35, 1, 1]);
+
   const categories = useMemo(
     () => ['All', ...Array.from(new Set(projects.map((project) => project.category)))],
     [],
   );
-  const [activeCategory, setActiveCategory] = useState('All');
-  const [expanded, setExpanded] = useState(false);
+  const categoryCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    counts.set('All', projects.length);
+    projects.forEach((project) => {
+      counts.set(project.category, (counts.get(project.category) ?? 0) + 1);
+    });
+    return counts;
+  }, []);
 
-  const filteredProjects =
-    activeCategory === 'All'
-      ? projects
-      : projects.filter((project) => project.category === activeCategory);
-  const visibleProjects =
-    activeCategory === 'All' && !expanded ? filteredProjects.slice(0, 6) : filteredProjects;
+  const [activeCategory, setActiveCategory] = useState('All');
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
+
+  const filteredProjects = useMemo(
+    () =>
+      activeCategory === 'All'
+        ? projects
+        : projects.filter((project) => project.category === activeCategory),
+    [activeCategory],
+  );
+
+  const syncTrackState = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    const firstCard = track.querySelector<HTMLElement>('[data-project-card]');
+    const step = firstCard ? firstCard.offsetWidth + 20 : track.clientWidth;
+    const index =
+      step > 0 ? Math.round(track.scrollLeft / step) : 0;
+    setCurrentIndex(Math.max(0, Math.min(index, filteredProjects.length - 1)));
+    setProgress(maxScroll > 0 ? track.scrollLeft / maxScroll : 1);
+    setCanPrev(track.scrollLeft > 4);
+    setCanNext(track.scrollLeft < maxScroll - 4);
+  }, [filteredProjects.length]);
+
+  // Filtering resets the track, counter and progress bar.
+  useEffect(() => {
+    const track = trackRef.current;
+    if (track) track.scrollTo({ left: 0, behavior: 'auto' });
+    setCurrentIndex(0);
+    setProgress(0);
+    setCanPrev(false);
+    // Measure after the filtered cards have rendered.
+    const frame = requestAnimationFrame(syncTrackState);
+    return () => cancelAnimationFrame(frame);
+  }, [activeCategory, syncTrackState]);
+
+  const scrollByCard = (direction: 1 | -1) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const firstCard = track.querySelector<HTMLElement>('[data-project-card]');
+    const step = firstCard ? firstCard.offsetWidth + 20 : track.clientWidth;
+    track.scrollBy({
+      left: direction * step,
+      behavior: shouldReduceMotion ? 'auto' : 'smooth',
+    });
+  };
 
   return (
-    <section id="projects" className="preview-section overflow-hidden bg-[#141412] text-[#f4f2ec]">
-      <div className="preview-wrap">
-        <p className="preview-label text-[#f2b33d]">03 — Selected work</p>
-        <h2 className="preview-h2 mt-7">
-          Things I&apos;ve{' '}
-          <span className="text-[#f2b33d]">made.</span>
-        </h2>
-        <p className="mt-8 max-w-2xl text-[17px] leading-[1.75] text-[#a8a49b]">
+    <section
+      id="projects"
+      ref={sectionRef}
+      className={`relative overflow-x-clip bg-[#F7F9FC] font-sans text-[#0B1B3A] ${
+        isStandalone ? 'pb-24 pt-36 md:pb-32 md:pt-44' : 'py-24 md:py-32'
+      }`}
+    >
+      <div className="topo-light pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
+      <div className="relative mx-auto w-full max-w-[1240px] px-5 sm:px-8">
+        <p className="inline-flex items-center rounded-full border border-[#2563EB]/30 bg-[#2563EB]/[0.08] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#1D4ED8]">
+          03 — Selected work
+        </p>
+
+        {/* Giant zoom heading — decorative motion only, never intercepts input. */}
+        <motion.h2
+          aria-label="Selected work"
+          style={
+            shouldReduceMotion
+              ? undefined
+              : { scale: headingScale, opacity: headingOpacity, transformOrigin: '0% 50%' }
+          }
+          className="pointer-events-none mt-6 select-none text-[clamp(44px,10.5vw,148px)] font-extrabold uppercase leading-[0.92] tracking-[-0.035em]"
+        >
+          Selected <span className="text-[#2563EB]">Work</span>
+        </motion.h2>
+
+        <p className="mt-7 text-[clamp(24px,3.4vw,38px)] font-extrabold leading-tight tracking-[-0.025em]">
+          Things I&apos;ve <span className="text-[#2563EB]">made.</span>
+        </p>
+        <p className="mt-4 max-w-2xl text-[17px] leading-[1.75] text-[#5B6B82]">
           A selection of products, tools and experiments built across different platforms and
           problems.
         </p>
 
+        {/* Segmented category tabs */}
         <div
-          className="mt-12 flex flex-nowrap gap-2.5 overflow-x-auto pb-2 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden min-[761px]:flex-wrap min-[761px]:overflow-visible min-[761px]:pb-0"
+          className="mt-12 inline-flex max-w-full gap-1 overflow-x-auto rounded-full border border-[#E2E8F0] bg-white p-1.5 shadow-[0_10px_30px_rgba(11,27,58,0.07)] [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           aria-label="Filter projects by category"
         >
           {categories.map((category) => {
             const isActive = category === activeCategory;
-            const categoryCount =
-              category === 'All'
-                ? projects.length
-                : projects.filter((project) => project.category === category).length;
             return (
               <button
                 key={category}
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setActiveCategory(category)}
-                className={`inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full border px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.13em] transition-colors ${
+                className={`inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-[13px] font-bold transition-colors motion-reduce:transition-none ${
                   isActive
-                    ? 'border-[#f2b33d] bg-[#f2b33d] text-[#141412]'
-                    : 'border-white/[0.13] bg-transparent text-[#a8a49b] hover:border-[#f2b33d] hover:text-[#f2b33d]'
+                    ? 'bg-[#2563EB] text-white shadow-[0_8px_20px_rgba(37,99,235,0.35)]'
+                    : 'text-[#5B6B82] hover:bg-[#2563EB]/[0.08] hover:text-[#1D4ED8]'
                 }`}
               >
-                {`${category} · ${categoryCount}`}
+                {category}
+                <span
+                  className={`rounded-full px-2 py-0.5 text-[11px] font-extrabold ${
+                    isActive ? 'bg-white/20 text-white' : 'bg-[#2563EB]/[0.1] text-[#1D4ED8]'
+                  }`}
+                >
+                  {categoryCounts.get(category) ?? 0}
+                </span>
               </button>
             );
           })}
         </div>
 
-        <div className="mt-[22px] grid grid-cols-1 gap-[22px] min-[761px]:grid-cols-2 min-[1021px]:grid-cols-3">
-          {visibleProjects.map((project) => {
+        {/* Horizontal scroll-snap card track */}
+        <div
+          ref={trackRef}
+          onScroll={syncTrackState}
+          aria-label={`${activeCategory} projects`}
+          className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-4 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden motion-reduce:scroll-auto"
+        >
+          {filteredProjects.map((project) => {
             const projectIndex = projects.indexOf(project);
             const isArchived = project.status.toLowerCase() === 'archived';
+            const isAtuThin = project.slug === 'atuthin';
+            const liveUrl = isAtuThin ? 'https://www.atuthin.com/' : project.liveDemo;
+            // AtuThin is live-view only: never render a source/repo link for it.
+            const sourceUrl = isAtuThin ? undefined : project.source;
             return (
               <article
-                key={project.title}
-                className="flex min-w-0 flex-col overflow-hidden rounded-[18px] border border-white/[0.13] bg-[#1d1d1a]"
+                key={project.slug}
+                data-project-card
+                className="flex w-[85vw] max-w-[380px] shrink-0 snap-start flex-col overflow-hidden rounded-[24px] border border-[#E2E8F0] bg-white shadow-[0_18px_45px_rgba(11,27,58,0.09)] sm:w-[380px]"
               >
-                <div className="relative aspect-[16/9.4] overflow-hidden bg-[#1d1d1a]">
+                <div className="relative aspect-[16/10] shrink-0 overflow-hidden bg-[#0A1633]">
                   <Link
                     href={getDetailPath(project)}
                     aria-label={`View ${project.title} details`}
@@ -129,103 +238,131 @@ export default function ProjectsSection() {
                   >
                     <ProjectArt project={project} index={projectIndex} />
                   </Link>
-                  <span className="absolute left-4 top-4 max-w-[46%] truncate rounded-full border border-white/15 bg-black/55 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.13em] text-[#f4f2ec] backdrop-blur-md">
+                  <span className="absolute left-4 top-4 max-w-[46%] truncate rounded-full bg-white/85 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#0B1B3A] backdrop-blur-md">
                     {project.category}
                   </span>
-                  <span className="absolute right-4 top-4 flex max-w-[48%] items-center gap-2 truncate rounded-full border border-white/15 bg-black/55 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.11em] text-[#f4f2ec] backdrop-blur-md">
+                  <span className="absolute right-4 top-4 flex max-w-[50%] items-center gap-2 truncate rounded-full bg-white/85 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#0B1B3A] backdrop-blur-md">
                     <span
-                      className={`h-2 w-2 rounded-full ${isArchived ? 'bg-[#8a867e]' : 'bg-[#7bc47f]'}`}
+                      className={`h-2 w-2 shrink-0 rounded-full ${isArchived ? 'bg-[#5B6B82]' : 'bg-[#2563EB]'}`}
                       aria-hidden="true"
                     />
-                    {String(projectIndex + 1).padStart(2, '0')} · {project.status}
+                    <span className="truncate">
+                      {String(projectIndex + 1).padStart(2, '0')} · {project.status}
+                    </span>
                   </span>
                 </div>
 
                 <div className="flex flex-1 flex-col p-6">
-                  <h3 className="font-heading text-2xl font-bold leading-tight tracking-[-0.025em]">
-                    <Link href={getDetailPath(project)} className="transition-colors hover:text-[#f2b33d]">
+                  <h3 className="text-[24px] font-extrabold leading-tight tracking-[-0.02em]">
+                    <Link href={getDetailPath(project)} className="transition-colors hover:text-[#1D4ED8]">
                       {project.title}
                     </Link>
                   </h3>
-                  <p className="mt-3 flex-1 text-[15px] leading-[1.65] text-[#a8a49b]">
+                  <p className="mt-3 line-clamp-3 text-[15px] leading-[1.65] text-[#5B6B82]">
                     {project.description}
                   </p>
 
-                  <ul className="mt-6 flex flex-wrap gap-2" aria-label={`${project.title} technologies`}>
+                  <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${project.title} technologies`}>
                     {project.technologies.map((technology) => (
                       <li
                         key={technology}
-                        className="rounded-full border border-white/[0.13] px-3 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[#a8a49b]"
+                        className="rounded-full border border-[#2563EB]/20 bg-[#2563EB]/[0.07] px-3 py-1.5 text-[12px] font-semibold text-[#1D4ED8]"
                       >
                         {technology}
                       </li>
                     ))}
                   </ul>
 
-                  {project.slug === 'atuthin' ? (
-                    <a
-                      href="https://www.atuthin.com/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Live view of AtuThin (opens in a new tab)"
-                      className="mt-6 inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full bg-[#f2b33d] px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#141412] transition-colors hover:bg-[#f4f2ec]"
+                  <div className="mt-auto space-y-2.5 pt-7">
+                    {liveUrl ? (
+                      <a
+                        href={liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Live view of ${project.title} (opens in a new tab)`}
+                        className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#2563EB] px-5 py-3 text-[13px] font-extrabold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 motion-reduce:transition-none"
+                      >
+                        Live view
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </a>
+                    ) : null}
+                    {sourceUrl ? (
+                      <a
+                        href={sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Source code for ${project.title} (opens in a new tab)`}
+                        className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border-2 border-[#2563EB] bg-white px-5 py-3 text-[13px] font-extrabold uppercase tracking-[0.14em] text-[#1D4ED8] transition-colors hover:bg-[#2563EB]/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 motion-reduce:transition-none"
+                      >
+                        Source
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </a>
+                    ) : null}
+                    <Link
+                      href={getDetailPath(project)}
+                      aria-label={`Case study: ${project.title}`}
+                      className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#0A1633] px-5 py-3 text-[13px] font-extrabold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 motion-reduce:transition-none"
                     >
-                      Live view
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
-                  ) : project.liveDemo ? (
-                    <a
-                      href={project.liveDemo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Live view of ${project.title} (opens in a new tab)`}
-                      className="mt-6 inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full border border-white/[0.25] px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#f4f2ec] transition-colors hover:border-[#f2b33d] hover:text-[#f2b33d]"
-                    >
-                      Live view
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
-                  ) : project.source ? (
-                    <a
-                      href={project.source}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Source code for ${project.title} (opens in a new tab)`}
-                      className="mt-6 inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full border border-white/[0.25] px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#f4f2ec] transition-colors hover:border-[#f2b33d] hover:text-[#f2b33d]"
-                    >
-                      Source
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
-                  ) : null}
+                      Case study
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
               </article>
             );
           })}
         </div>
 
-        <div className="mt-12 flex flex-col items-center gap-6">
-          <p className="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#8a867e]" aria-live="polite">
-            {`SHOWING ${visibleProjects.length} OF ${filteredProjects.length} PROJECTS`}
+        {/* Counter, progress and arrows */}
+        <div className="mt-4 flex items-center gap-5">
+          <p
+            className="shrink-0 text-[13px] font-extrabold tracking-[0.14em] text-[#0B1B3A]"
+            aria-live="polite"
+          >
+            {String(Math.min(currentIndex + 1, filteredProjects.length)).padStart(2, '0')}
+            <span className="text-[#5B6B82]">
+              {' / '}
+              {String(filteredProjects.length).padStart(2, '0')}
+            </span>
           </p>
-          {activeCategory === 'All' && !expanded && (
+          <div
+            className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[#E2E8F0]"
+            role="progressbar"
+            aria-label="Project list scroll progress"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(progress * 100)}
+          >
+            <div
+              className="h-full rounded-full bg-[#2563EB] transition-[width] duration-200 motion-reduce:transition-none"
+              style={{
+                width: `${Math.max(
+                  filteredProjects.length > 0 ? 100 / filteredProjects.length : 100,
+                  progress * 100,
+                )}%`,
+              }}
+            />
+          </div>
+          <div className="flex shrink-0 gap-2.5">
             <button
               type="button"
-              onClick={() => setExpanded(true)}
-              aria-label="Load more projects"
-              className="min-h-[44px] w-full border border-white/[0.13] px-7 py-4 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#f4f2ec] transition-colors hover:border-[#f2b33d] hover:text-[#f2b33d] min-[761px]:w-auto"
+              onClick={() => scrollByCard(-1)}
+              disabled={!canPrev}
+              aria-label="Previous projects"
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-[#0B1B3A] shadow-[0_10px_25px_rgba(11,27,58,0.08)] transition-colors hover:border-[#2563EB] hover:text-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none"
             >
-              Load more projects
+              <ArrowLeft className="h-5 w-5" aria-hidden="true" />
             </button>
-          )}
-          {activeCategory === 'All' && expanded && (
             <button
               type="button"
-              onClick={() => setExpanded(false)}
-              aria-label="Show fewer projects"
-              className="min-h-[44px] w-full border border-white/[0.13] px-7 py-4 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#f4f2ec] transition-colors hover:border-[#f2b33d] hover:text-[#f2b33d] min-[761px]:w-auto"
+              onClick={() => scrollByCard(1)}
+              disabled={!canNext}
+              aria-label="Next projects"
+              className="flex h-12 w-12 items-center justify-center rounded-full bg-[#2563EB] text-white shadow-[0_10px_25px_rgba(37,99,235,0.35)] transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none"
             >
-              Show less
+              <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </button>
-          )}
+          </div>
         </div>
       </div>
     </section>

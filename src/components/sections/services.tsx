@@ -62,90 +62,98 @@ const services = [
 
 export default function ServicesSection() {
   return (
-    <section id="services" className="preview-section bg-[#141412] text-[#f4f2ec]">
-      <div className="preview-wrap">
-        <p className="preview-label text-[#e8262d]">04 — What I do</p>
+    <section
+      id="services"
+      className="relative overflow-hidden bg-gradient-to-b from-[#0A1633] to-[#050B1E] font-sans text-[#F4F7FF]"
+    >
+      <div className="topo-dark pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+      <div className="relative mx-auto w-full max-w-[1240px] px-5 py-24 sm:px-8 md:py-32">
+        <p className="inline-flex items-center rounded-full border border-[#2563EB]/40 bg-[#2563EB]/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#A9C2FF]">
+          04 — What I do
+        </p>
         <div className="mt-7 grid gap-8 min-[1021px]:grid-cols-[minmax(0,1fr)_minmax(280px,0.42fr)] min-[1021px]:items-end">
-          <h2 className="preview-h2">
-            From first idea to finished{' '}
-            <span className="text-[#f2b33d]">product.</span>
+          <h2 className="text-[clamp(40px,6vw,72px)] font-extrabold leading-[1.02] tracking-[-0.03em]">
+            From first idea to finished <span className="text-[#2563EB]">product.</span>
           </h2>
-          <p className="max-w-md text-[17px] leading-[1.75] text-[#a8a49b]">
+          <p className="max-w-md text-[17px] leading-[1.75] text-[#9FB0CC]">
             I work across strategy, design and engineering to make digital work feel simple and
             human.
           </p>
         </div>
 
-        <div className="mt-16 border-t border-white/[0.13]">
+        <div className="mt-16 grid grid-cols-1 gap-5 min-[1021px]:grid-cols-2">
           {services.map((service) => (
             <article
               key={service.number}
-              className="group grid gap-9 border-b border-white/[0.13] py-10 transition-colors hover:bg-[#1d1d1a] min-[761px]:-mx-4 min-[761px]:px-4 min-[1021px]:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] min-[1021px]:gap-16 min-[1021px]:py-12"
+              className="group flex min-w-0 flex-col rounded-[24px] border border-white/[0.08] bg-[#0A1633]/80 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.28)] transition-colors duration-300 hover:border-[#2563EB]/50 motion-reduce:transition-none sm:p-8"
             >
-              <div>
-                <p className="font-mono text-sm font-semibold tracking-[0.18em] text-[#e8262d]">
+              <div className="flex items-start justify-between gap-4">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#2563EB]/15 text-sm font-extrabold text-[#A9C2FF] ring-1 ring-inset ring-[#2563EB]/40">
                   {service.number}
-                </p>
-                <h3 className="mt-4 font-heading text-[clamp(32px,4vw,52px)] font-extrabold leading-none tracking-[-0.04em]">
-                  {service.title}
-                </h3>
-                <p className="mt-5 max-w-xl text-[16px] leading-[1.7] text-[#a8a49b]">
-                  {service.description}
-                </p>
-                <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-4 font-mono text-[11px] uppercase tracking-[0.14em]">
-                  <div>
-                    <dt className="text-[#8a867e]">For</dt>
-                    <dd className="mt-1.5 text-[#f4f2ec]">{service.audience}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-[#8a867e]">Timeline</dt>
-                    <dd className="mt-1.5 text-[#f4f2ec]">{service.duration}</dd>
-                  </div>
-                </dl>
+                </span>
+                <ArrowUpRight
+                  className="h-6 w-6 shrink-0 text-[#2563EB] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                  aria-hidden="true"
+                />
               </div>
 
-              <div className="flex gap-6">
-                <div className="min-w-0 flex-1">
-                  <ul className="space-y-4">
-                    {service.bullets.map((bullet) => (
-                      <li key={bullet} className="flex gap-3 text-[15px] leading-[1.65] text-[#a8a49b]">
-                        <span className="mt-[0.55em] h-2 w-2 shrink-0 rounded-full bg-[#f2b33d]" aria-hidden="true" />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <ul className="mt-7 flex flex-wrap gap-2" aria-label={`${service.title} focus areas`}>
-                    {service.tags.map((tag) => (
-                      <li
-                        key={tag}
-                        className="rounded-full border border-white/[0.13] px-3 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[#a8a49b]"
-                      >
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    href="/contact"
-                    aria-label={`Discuss ${service.title}`}
-                    className="mt-7 inline-flex min-h-[44px] items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f4f2ec] transition-colors hover:text-[#f2b33d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b33d] focus-visible:ring-offset-4 focus-visible:ring-offset-[#141412]"
-                  >
-                    Discuss
-                    <ArrowRight className="h-4 w-4 text-[#e8262d] transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                  </Link>
+              <h3 className="mt-6 text-[clamp(28px,3.4vw,40px)] font-extrabold leading-[1.05] tracking-[-0.025em]">
+                {service.title}
+              </h3>
+              <p className="mt-4 text-[16px] leading-[1.7] text-[#9FB0CC]">{service.description}</p>
+
+              <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
+                <div>
+                  <dt className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#9FB0CC]">For</dt>
+                  <dd className="mt-1.5 text-[14px] font-semibold text-[#F4F7FF]">{service.audience}</dd>
                 </div>
-                <ArrowUpRight className="h-7 w-7 shrink-0 text-[#e8262d] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden="true" />
+                <div>
+                  <dt className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#9FB0CC]">Timeline</dt>
+                  <dd className="mt-1.5 text-[14px] font-semibold text-[#F4F7FF]">{service.duration}</dd>
+                </div>
+              </dl>
+
+              <ul className="mt-7 space-y-3.5 border-t border-white/[0.08] pt-7">
+                {service.bullets.map((bullet) => (
+                  <li key={bullet} className="flex gap-3 text-[15px] leading-[1.65] text-[#9FB0CC]">
+                    <span className="mt-[0.55em] h-2 w-2 shrink-0 rounded-full bg-[#2563EB]" aria-hidden="true" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <ul className="mt-7 flex flex-wrap gap-2" aria-label={`${service.title} focus areas`}>
+                {service.tags.map((tag) => (
+                  <li
+                    key={tag}
+                    className="rounded-full border border-[#2563EB]/30 bg-[#2563EB]/10 px-3 py-1.5 text-[12px] font-semibold text-[#C7D7FF]"
+                  >
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-auto pt-8">
+                <Link
+                  href="/contact"
+                  aria-label={`Discuss ${service.title}`}
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#2563EB] px-6 py-3 text-[13px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A9C2FF] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050B1E] motion-reduce:transition-none"
+                >
+                  Discuss
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </div>
             </article>
           ))}
         </div>
 
-        <div className="mt-14 flex flex-wrap items-center justify-between gap-6 rounded-[18px] border border-white/[0.13] bg-[#1d1d1a] p-6 min-[761px]:p-8">
-          <h3 className="font-heading text-[clamp(28px,3.5vw,44px)] font-extrabold leading-none tracking-[-0.04em]">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-6 rounded-[24px] border border-[#2563EB]/40 bg-gradient-to-r from-[#2563EB]/25 via-[#0A1633] to-[#050B1E] p-6 sm:p-8">
+          <h3 className="text-[clamp(28px,3.5vw,44px)] font-extrabold leading-none tracking-[-0.03em]">
             Have a project in mind?
           </h3>
           <Link
             href="/contact"
-            className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full bg-[#e8262d] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#c4141a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b33d] focus-visible:ring-offset-4 focus-visible:ring-offset-[#1d1d1a]"
+            className="inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-[#2563EB] px-7 py-3.5 text-[13px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A9C2FF] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050B1E] motion-reduce:transition-none"
           >
             Get in touch
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

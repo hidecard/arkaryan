@@ -35,7 +35,7 @@ interface Course {
 
 function BlogCardSkeleton() {
   return (
-    <div className="overflow-hidden rounded-[18px] border border-white/[0.13] bg-[#1d1d1a]" aria-hidden="true">
+    <div className="overflow-hidden rounded-3xl border border-white/[0.13] bg-[#0A1633]" aria-hidden="true">
       <div className="h-48 animate-pulse bg-white/[0.06] md:h-64" />
       <div className="space-y-4 p-6">
         <div className="h-6 w-24 animate-pulse rounded-full bg-white/[0.06]" />
@@ -142,17 +142,17 @@ export default function BlogPage() {
   }, [blogs, searchTerm, selectedCategory]);
 
   return (
-    <div id="blog" className="min-h-screen overflow-x-clip bg-[#141412] font-body text-[#f4f2ec]">
+    <div id="blog" className="min-h-screen overflow-x-clip bg-[#050B1E] font-sans text-[#F4F7FF]">
       <Navigation />
-      <div className="pt-4">
+      <div className="pt-20">
         <div className="preview-wrap py-12">
         {/* Header */}
         <div className="text-center mb-12">
-          <p className="preview-label mb-5 text-[#e8262d]">Writing</p>
-          <h1 className="mb-4 font-heading text-[clamp(44px,7vw,84px)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#f4f2ec]">
+          <p className="preview-label mb-5 text-[#60A5FA]">Writing</p>
+          <h1 className="mb-4 font-sans text-[clamp(44px,7vw,84px)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#F4F7FF]">
             Blog
           </h1>
-          <p className="mx-auto max-w-3xl text-lg leading-relaxed text-[#a8a49b]">
+          <p className="mx-auto max-w-3xl text-lg leading-relaxed text-[#9FB0CC]">
             Insights, tutorials, and educational content from my journey in tech
           </p>
         </div>
@@ -161,13 +161,13 @@ export default function BlogPage() {
         <div className="mb-8 space-y-4">
           {/* Search Bar */}
           <div className="relative max-w-2xl mx-auto">
-            <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#e8262d]" />
+            <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#60A5FA]" />
             <input
               type="text"
               placeholder="Search blog posts..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="h-12 w-full rounded-full border border-white/[0.13] bg-[#1d1d1a] pl-11 font-mono text-sm text-[#f4f2ec] outline-none transition-colors placeholder:text-[#8a867e] focus:border-[#f2b33d]"
+              className="h-12 w-full rounded-full border border-white/[0.13] bg-[#0A1633] pl-11 font-sans text-sm text-[#F4F7FF] outline-none transition-colors placeholder:text-[#9FB0CC] focus:border-[#60A5FA]"
             />
           </div>
 
@@ -178,10 +178,10 @@ export default function BlogPage() {
                 key={category}
                 type="button"
                 onClick={() => setSelectedCategory(category)}
-                className={`min-h-[44px] rounded-full border px-4 py-2 font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b33d] focus-visible:ring-offset-4 focus-visible:ring-offset-[#141412]  text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                className={`min-h-[44px] rounded-full border px-4 py-2 font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050B1E]  text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
                   selectedCategory === category
-                    ? "border-transparent bg-[#e8262d] text-white hover:bg-[#c4141a]"
-                    : "border-white/[0.13] bg-transparent text-[#a8a49b] hover:border-[#f2b33d] hover:text-[#f2b33d]"
+                    ? "border-transparent bg-[#2563EB] text-white hover:bg-[#1D4ED8]"
+                    : "border-white/[0.13] bg-transparent text-[#9FB0CC] hover:border-[#60A5FA] hover:text-[#60A5FA]"
                 }`}
               >
                 {category}
@@ -203,7 +203,7 @@ export default function BlogPage() {
           </div>
         ) : filteredBlogs.length === 0 ? (
           <div className="text-center py-20">
-            <p className="text-[#a8a49b]">
+            <p className="text-[#9FB0CC]">
               {searchTerm || selectedCategory 
                 ? 'No blog posts found matching your criteria.' 
                 : 'No blog posts available at the moment.'}
@@ -212,42 +212,42 @@ export default function BlogPage() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
             {filteredBlogs.map((post) => (
-              <Card key={post.id} className="group relative overflow-hidden rounded-[18px] border-white/[0.13] bg-[#1d1d1a] py-0 text-[#f4f2ec] shadow-none transition-colors duration-300 hover:border-[#f2b33d]/50">
+              <Card key={post.id} className="group relative overflow-hidden rounded-3xl border-white/[0.13] bg-[#0A1633] py-0 text-[#F4F7FF] shadow-none transition-colors duration-300 hover:border-[#60A5FA]/50">
                 {post.image_url && (
                   <div className="h-48 md:h-64 relative overflow-hidden">
                     <img 
                       src={post.image_url} 
                       alt={post.title}
-                      className="h-full w-full bg-[#1d1d1a] object-contain"
+                      className="h-full w-full bg-[#0A1633] object-contain"
                     />
                   </div>
                 )}
                 <CardHeader className="pt-6">
                   <div className="flex items-start justify-between">
-                    <Badge variant="outline" className="mb-2 rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f2b33d]">
+                    <Badge variant="outline" className="mb-2 rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-[#60A5FA]">
                       {post.category}
                     </Badge>
                     {post.featured && (
-                      <Badge variant="default" className="ml-2 rounded-full border-transparent bg-[#e8262d] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
+                      <Badge variant="default" className="ml-2 rounded-full border-transparent bg-[#2563EB] px-3 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
                         Featured
                       </Badge>
                     )}
                   </div>
-                  <CardTitle className="line-clamp-2 font-heading text-xl font-bold tracking-[-0.02em] text-[#f4f2ec] transition-colors group-hover:text-[#f2b33d]">
+                  <CardTitle className="line-clamp-2 font-sans text-xl font-bold tracking-[-0.02em] text-[#F4F7FF] transition-colors group-hover:text-[#60A5FA]">
                     <Link
                       href={`/blog/${post.id}`}
                       aria-label={`Read: ${post.title}`}
-                      className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-[#f2b33d]"
+                      className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-[#60A5FA]"
                     >
                       {post.title}
                     </Link>
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="pb-6">
-                  <CardDescription className="mb-4 line-clamp-3 leading-relaxed text-[#a8a49b]">
+                  <CardDescription className="mb-4 line-clamp-3 leading-relaxed text-[#9FB0CC]">
                     {post.excerpt || post.content?.substring(0, 150) + '...'}
                   </CardDescription>
-                  <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-[#8a867e]">
+                  <div className="flex flex-wrap items-center justify-between gap-4 font-sans text-xs text-[#9FB0CC]">
                     <div className="flex items-center space-x-4">
                       {post.author?.trim() && (
                         <div className="flex items-center space-x-1">
@@ -274,9 +274,9 @@ export default function BlogPage() {
                         </div>
                       )}
                     </div>
-                    <span className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border border-white/[0.13] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f4f2ec] transition-colors group-hover:border-[#f2b33d] group-hover:text-[#f2b33d]" aria-hidden="true">
+                    <span className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border border-white/[0.13] px-4 py-2 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F4F7FF] transition-colors group-hover:border-[#60A5FA] group-hover:text-[#60A5FA]" aria-hidden="true">
                       Read More
-                      <ArrowRight className="h-4 w-4 text-[#e8262d]" />
+                      <ArrowRight className="h-4 w-4 text-[#60A5FA]" />
                     </span>
                   </div>
                 </CardContent>

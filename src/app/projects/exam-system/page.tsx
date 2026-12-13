@@ -224,45 +224,45 @@ export default function ExamSystemPage() {
   const [activeTab, setActiveTab] = useState('overview');
 
   return (
-    <div className="min-h-screen bg-[#141412] font-body text-[#f4f2ec]">
+    <div className="min-h-screen bg-[#050B1E] font-sans text-[#F4F7FF]">
       {/* Hero Section */}
-      <section className="border-b border-white/[0.13] bg-[#141412]">
+      <section className="border-b border-white/[0.13] bg-[#050B1E]">
         
-        <div className="preview-wrap py-[clamp(48px,7vw,88px)]">
+        <div className="preview-wrap pb-[clamp(48px,7vw,88px)] pt-28">
           <AnimatedSection>
             <div className="mb-8">
               <Link href="/selected-work">
-                <Button variant="ghost" className="mb-8 h-auto bg-transparent px-0 font-mono text-[11px] uppercase tracking-[0.14em] text-[#a8a49b] hover:bg-transparent hover:text-[#f2b33d]">
+                <Button variant="ghost" className="mb-8 h-auto bg-transparent px-0 font-sans text-[11px] uppercase tracking-[0.14em] text-[#9FB0CC] hover:bg-transparent hover:text-[#60A5FA]">
                   <ArrowLeft className="mr-2 h-4 w-4" />
                   Back to Projects
                 </Button>
               </Link>
               
               <div className="flex flex-wrap items-center gap-4 mb-6">
-                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2b33d]">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">
                   Educational Platform
                 </Badge>
-                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#7bc47f]">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">
                   Exam System
                 </Badge>
-                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2b33d]">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">
                   Secure Content
                 </Badge>
               </div>
               
-              <p className="preview-label mb-5 text-[#e8262d]">Project — Educational Platform</p>
-              <h1 className="mb-6 font-heading text-[clamp(44px,7vw,96px)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#f4f2ec]">
+              <p className="preview-label mb-5 text-[#60A5FA]">Project — Educational Platform</p>
+              <h1 className="mb-6 font-sans text-[clamp(44px,7vw,96px)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#F4F7FF]">
                 Secure Exam System — Educational Platform
               </h1>
               
-              <p className="text-xl text-[#a8a49b] mb-8 max-w-3xl leading-relaxed">
+              <p className="text-xl text-[#9FB0CC] mb-8 max-w-3xl leading-relaxed">
                 A robust and secure online examination platform with real-time question management and content protection.
               </p>
               
               <div className="flex flex-wrap gap-4 mb-8">
                 <Button 
                   size="lg" 
-                  className="rounded-full bg-[#e8262d] font-mono text-xs uppercase tracking-[0.12em] text-white hover:bg-[#c4141a]"
+                  className="rounded-full bg-[#2563EB] font-sans text-xs uppercase tracking-[0.12em] text-white hover:bg-[#1D4ED8]"
                   asChild
                 >
                   <a 
@@ -286,12 +286,12 @@ export default function ExamSystemPage() {
               {stats.map((stat, index) => (
                 <div 
                   key={stat.label}
-                  className="rounded-[18px] border border-white/[0.13] bg-[#1d1d1a] p-4 text-center transition-transform duration-300 hover:scale-105"
+                  className="rounded-3xl border border-white/[0.13] bg-[#0A1633] p-4 text-center transition-transform duration-300 hover:scale-105"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  <stat.icon className="h-6 w-6 mx-auto mb-2 text-[#f2b33d]" />
-                  <div className="font-heading text-2xl font-extrabold text-[#f4f2ec]">{stat.value}</div>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#8a867e]">{stat.label}</div>
+                  <stat.icon className="h-6 w-6 mx-auto mb-2 text-[#60A5FA]" />
+                  <div className="font-sans text-2xl font-extrabold text-[#F4F7FF]">{stat.value}</div>
+                  <div className="font-sans text-[11px] uppercase tracking-[0.12em] text-[#9FB0CC]">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -300,17 +300,17 @@ export default function ExamSystemPage() {
       </section>
 
       {/* Navigation Tabs */}
-      <section className="sticky top-[76px] z-40 border-b border-white/[0.13] bg-[#141412]/90 backdrop-blur">
+      <section className="sticky top-24 z-40 border-b border-white/[0.13] bg-[#050B1E]/90 backdrop-blur">
         <div className="preview-wrap">
           <div className="flex gap-4 overflow-x-auto pr-6 pt-4 sm:gap-8">
             {['overview', 'features', 'technology', 'architecture', 'security'].map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`whitespace-nowrap border-b-2 pb-3 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors sm:text-xs ${
+                className={`whitespace-nowrap border-b-2 pb-3 font-sans text-[11px] uppercase tracking-[0.14em] transition-colors sm:text-xs ${
                   activeTab === tab
-                    ? 'border-[#f2b33d] text-[#f2b33d]'
-                    : 'border-transparent text-[#a8a49b] hover:text-[#f4f2ec]'
+                    ? 'border-[#60A5FA] text-[#60A5FA]'
+                    : 'border-transparent text-[#9FB0CC] hover:text-[#F4F7FF]'
                 }`}
               >
                 {tab}
@@ -327,56 +327,56 @@ export default function ExamSystemPage() {
           {activeTab === 'overview' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <Card className="rounded-[18px] border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
+                <Card className="rounded-3xl border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] shadow-none">
                   <CardHeader>
-                    <CardTitle className="font-heading text-2xl mb-4 text-[#f4f2ec]">Project Overview</CardTitle>
+                    <CardTitle className="font-sans text-2xl mb-4 text-[#F4F7FF]">Project Overview</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <p className="text-[#a8a49b] leading-relaxed">
+                    <p className="text-[#9FB0CC] leading-relaxed">
                       The Secure Exam System is a specialized educational platform designed to deliver online examinations with high security and reliability. 
                       It integrates Google Sheets as a dynamic backend for question management and utilizes pdf.js for high-quality document rendering.
                     </p>
-                    <p className="text-[#a8a49b] leading-relaxed">
+                    <p className="text-[#9FB0CC] leading-relaxed">
                       The platform is specifically engineered to protect educational content by preventing unauthorized copying, printing, or distribution of exam materials.
                     </p>
                   </CardContent>
                 </Card>
 
-                <Card className="rounded-[18px] border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
+                <Card className="rounded-3xl border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] shadow-none">
                   <CardHeader>
-                    <CardTitle className="font-heading text-2xl mb-4 text-[#f4f2ec]">Key Objectives</CardTitle>
+                    <CardTitle className="font-sans text-2xl mb-4 text-[#F4F7FF]">Key Objectives</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="grid md:grid-cols-2 gap-6">
                       <div className="space-y-3">
                         <div className="flex items-start gap-3">
-                          <CheckCircle className="h-5 w-5 text-[#7bc47f] mt-0.5 flex-shrink-0" />
+                          <CheckCircle className="h-5 w-5 text-[#60A5FA] mt-0.5 flex-shrink-0" />
                           <div>
-                            <h4 className="font-heading text-[#f4f2ec] font-medium">Secure Content Delivery</h4>
-                            <p className="text-sm text-[#a8a49b]">Protect exam materials from unauthorized access and copying</p>
+                            <h4 className="font-sans text-[#F4F7FF] font-medium">Secure Content Delivery</h4>
+                            <p className="text-sm text-[#9FB0CC]">Protect exam materials from unauthorized access and copying</p>
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <CheckCircle className="h-5 w-5 text-[#7bc47f] mt-0.5 flex-shrink-0" />
+                          <CheckCircle className="h-5 w-5 text-[#60A5FA] mt-0.5 flex-shrink-0" />
                           <div>
-                            <h4 className="font-heading text-[#f4f2ec] font-medium">Dynamic Question Management</h4>
-                            <p className="text-sm text-[#a8a49b]">Easy updates via Google Sheets without code changes</p>
+                            <h4 className="font-sans text-[#F4F7FF] font-medium">Dynamic Question Management</h4>
+                            <p className="text-sm text-[#9FB0CC]">Easy updates via Google Sheets without code changes</p>
                           </div>
                         </div>
                       </div>
                       <div className="space-y-3">
                         <div className="flex items-start gap-3">
-                          <CheckCircle className="h-5 w-5 text-[#7bc47f] mt-0.5 flex-shrink-0" />
+                          <CheckCircle className="h-5 w-5 text-[#60A5FA] mt-0.5 flex-shrink-0" />
                           <div>
-                            <h4 className="font-heading text-[#f4f2ec] font-medium">High-Quality Rendering</h4>
-                            <p className="text-sm text-[#a8a49b]">Clear PDF rendering for complex exam documents</p>
+                            <h4 className="font-sans text-[#F4F7FF] font-medium">High-Quality Rendering</h4>
+                            <p className="text-sm text-[#9FB0CC]">Clear PDF rendering for complex exam documents</p>
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <CheckCircle className="h-5 w-5 text-[#7bc47f] mt-0.5 flex-shrink-0" />
+                          <CheckCircle className="h-5 w-5 text-[#60A5FA] mt-0.5 flex-shrink-0" />
                           <div>
-                            <h4 className="font-heading text-[#f4f2ec] font-medium">Mobile Accessibility</h4>
-                            <p className="text-sm text-[#a8a49b]">Fully responsive design for students on any device</p>
+                            <h4 className="font-sans text-[#F4F7FF] font-medium">Mobile Accessibility</h4>
+                            <p className="text-sm text-[#9FB0CC]">Fully responsive design for students on any device</p>
                           </div>
                         </div>
                       </div>
@@ -391,28 +391,28 @@ export default function ExamSystemPage() {
           {activeTab === 'features' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="mb-8 font-heading text-[clamp(32px,4vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#f4f2ec]">Core Features</h2>
+                <h2 className="mb-8 font-sans text-[clamp(32px,4vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#F4F7FF]">Core Features</h2>
                 <div className="grid md:grid-cols-2 gap-8">
                   {features.map((feature, index) => (
                     <AnimatedCard key={index} delay={index * 100}>
-                      <Card className="h-full rounded-[18px] border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none transition-colors hover:border-[#f2b33d]">
+                      <Card className="h-full rounded-3xl border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] shadow-none transition-colors hover:border-[#60A5FA]">
                         <CardHeader>
-                          <div className={`w-12 h-12 border border-white/[0.13] bg-[#1d1d1a]/[0.04] rounded-lg flex items-center justify-center mb-4`}>
-                            <feature.icon className="h-6 w-6 text-[#f2b33d]" />
+                          <div className={`w-12 h-12 border border-white/[0.13] bg-[#0A1633]/[0.04] rounded-lg flex items-center justify-center mb-4`}>
+                            <feature.icon className="h-6 w-6 text-[#60A5FA]" />
                           </div>
-                          <CardTitle className="font-heading text-xl text-[#f4f2ec]">{feature.title}</CardTitle>
-                          <CardDescription className="text-[#a8a49b]">{feature.description}</CardDescription>
+                          <CardTitle className="font-sans text-xl text-[#F4F7FF]">{feature.title}</CardTitle>
+                          <CardDescription className="text-[#9FB0CC]">{feature.description}</CardDescription>
                         </CardHeader>
                         <CardContent>
                           <ul className="space-y-2">
                             {feature.details.slice(0, 3).map((detail, detailIndex) => (
                               <li key={detailIndex} className="flex items-start gap-2 text-sm">
-                                <CheckCircle className="h-4 w-4 text-[#7bc47f] mt-0.5 flex-shrink-0" />
-                                <span className="text-[#a8a49b]">{detail}</span>
+                                <CheckCircle className="h-4 w-4 text-[#60A5FA] mt-0.5 flex-shrink-0" />
+                                <span className="text-[#9FB0CC]">{detail}</span>
                               </li>
                             ))}
                             {feature.details.length > 3 && (
-                              <li className="text-sm text-[#f2b33d] font-medium">
+                              <li className="text-sm text-[#60A5FA] font-medium">
                                 +{feature.details.length - 3} more features
                               </li>
                             )}
@@ -430,17 +430,17 @@ export default function ExamSystemPage() {
           {activeTab === 'technology' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="mb-8 font-heading text-[clamp(32px,4vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#f4f2ec]">Technology Stack</h2>
-                <Card className="rounded-[18px] border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
+                <h2 className="mb-8 font-sans text-[clamp(32px,4vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#F4F7FF]">Technology Stack</h2>
+                <Card className="rounded-3xl border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] shadow-none">
                   <CardContent className="pt-6">
                     <div className="grid md:grid-cols-2 gap-6">
                       {techStack.map((item) => (
                         <div key={`${item.category}-${item.technology}`} className="space-y-1">
                           <div className="flex justify-between items-center gap-3">
                             <span className="font-medium">{item.technology}</span>
-                            <Badge variant="outline" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2b33d]">{item.category}</Badge>
+                            <Badge variant="outline" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">{item.category}</Badge>
                           </div>
-                          <p className="text-sm text-[#a8a49b]">{item.purpose}</p>
+                          <p className="text-sm text-[#9FB0CC]">{item.purpose}</p>
                         </div>
                       ))}
                     </div>
@@ -454,23 +454,23 @@ export default function ExamSystemPage() {
           {activeTab === 'architecture' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="mb-8 font-heading text-[clamp(32px,4vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#f4f2ec]">System Architecture</h2>
+                <h2 className="mb-8 font-sans text-[clamp(32px,4vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#F4F7FF]">System Architecture</h2>
                 <div className="grid md:grid-cols-2 gap-8">
                   {systemComponents.map((component) => (
-                    <Card key={component.title} className="h-full rounded-[18px] border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none transition-colors hover:border-[#f2b33d]">
+                    <Card key={component.title} className="h-full rounded-3xl border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] shadow-none transition-colors hover:border-[#60A5FA]">
                       <CardHeader>
-                        <div className="w-12 h-12 border border-white/[0.13] bg-[#1d1d1a]/[0.04] rounded-lg flex items-center justify-center mb-4">
-                          <component.icon className="h-6 w-6 text-[#f2b33d]" />
+                        <div className="w-12 h-12 border border-white/[0.13] bg-[#0A1633]/[0.04] rounded-lg flex items-center justify-center mb-4">
+                          <component.icon className="h-6 w-6 text-[#60A5FA]" />
                         </div>
-                        <CardTitle className="font-heading text-xl text-[#f4f2ec]">{component.title}</CardTitle>
-                        <CardDescription className="text-[#a8a49b]">{component.description}</CardDescription>
+                        <CardTitle className="font-sans text-xl text-[#F4F7FF]">{component.title}</CardTitle>
+                        <CardDescription className="text-[#9FB0CC]">{component.description}</CardDescription>
                       </CardHeader>
                       <CardContent>
                         <ul className="space-y-2">
                           {component.features.slice(0, 4).map((feature) => (
                             <li key={feature} className="flex items-start gap-2 text-sm">
-                              <CheckCircle className="h-4 w-4 text-[#7bc47f] mt-0.5 flex-shrink-0" />
-                              <span className="text-[#a8a49b]">{feature}</span>
+                              <CheckCircle className="h-4 w-4 text-[#60A5FA] mt-0.5 flex-shrink-0" />
+                              <span className="text-[#9FB0CC]">{feature}</span>
                             </li>
                           ))}
                         </ul>
@@ -486,23 +486,23 @@ export default function ExamSystemPage() {
           {activeTab === 'security' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="mb-8 font-heading text-[clamp(32px,4vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#f4f2ec]">Security</h2>
+                <h2 className="mb-8 font-sans text-[clamp(32px,4vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#F4F7FF]">Security</h2>
                 <div className="grid md:grid-cols-3 gap-8">
                   {securityFeatures.map((item) => (
-                    <Card key={item.title} className="h-full rounded-[18px] border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none transition-colors hover:border-[#f2b33d]">
+                    <Card key={item.title} className="h-full rounded-3xl border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] shadow-none transition-colors hover:border-[#60A5FA]">
                       <CardHeader>
-                        <div className="w-12 h-12 border border-white/[0.13] bg-[#1d1d1a]/[0.04] rounded-lg flex items-center justify-center mb-4">
-                          <item.icon className="h-6 w-6 text-[#f2b33d]" />
+                        <div className="w-12 h-12 border border-white/[0.13] bg-[#0A1633]/[0.04] rounded-lg flex items-center justify-center mb-4">
+                          <item.icon className="h-6 w-6 text-[#60A5FA]" />
                         </div>
-                        <CardTitle className="font-heading text-xl text-[#f4f2ec]">{item.title}</CardTitle>
-                        <CardDescription className="text-[#a8a49b]">{item.description}</CardDescription>
+                        <CardTitle className="font-sans text-xl text-[#F4F7FF]">{item.title}</CardTitle>
+                        <CardDescription className="text-[#9FB0CC]">{item.description}</CardDescription>
                       </CardHeader>
                       <CardContent>
                         <ul className="space-y-2">
                           {item.features.map((feature) => (
                             <li key={feature} className="flex items-start gap-2 text-sm">
-                              <CheckCircle className="h-4 w-4 text-[#7bc47f] mt-0.5 flex-shrink-0" />
-                              <span className="text-[#a8a49b]">{feature}</span>
+                              <CheckCircle className="h-4 w-4 text-[#60A5FA] mt-0.5 flex-shrink-0" />
+                              <span className="text-[#9FB0CC]">{feature}</span>
                             </li>
                           ))}
                         </ul>

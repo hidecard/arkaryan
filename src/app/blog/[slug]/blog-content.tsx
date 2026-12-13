@@ -118,13 +118,13 @@ export default function BlogContent({ slug }: BlogContentProps) {
 
   if (loading) {
     return (
-      <div className="min-h-screen overflow-x-clip bg-[#141412] font-body text-[#f4f2ec]">
+      <div className="min-h-screen overflow-x-clip bg-[#050B1E] font-sans text-[#F4F7FF]">
         <Navigation />
-        <div className="pt-4">
+        <div className="pt-20">
           <div className="mx-auto w-full max-w-4xl px-[clamp(20px,5vw,64px)] py-12">
-            <p className="preview-label mb-5 text-[#e8262d]">Writing</p>
+            <p className="preview-label mb-5 text-[#60A5FA]">Writing</p>
             <div
-              className="overflow-hidden rounded-[18px] border border-white/[0.13] bg-[#1d1d1a]"
+              className="overflow-hidden rounded-3xl border border-white/[0.13] bg-[#0A1633]"
               aria-busy="true"
               aria-label="Loading blog post"
               role="status"
@@ -148,51 +148,54 @@ export default function BlogContent({ slug }: BlogContentProps) {
 
   if (!post) {
     return (
-      <div className="min-h-screen bg-[#141412] py-12 font-body text-[#f4f2ec]">
+      <div className="min-h-screen overflow-x-clip bg-[#050B1E] font-sans text-[#F4F7FF]">
+        <Navigation />
+        <div className="pt-28 pb-12">
         <div className="mx-auto max-w-4xl px-[clamp(20px,5vw,64px)] text-center">
           <div className="mb-8">
-            <p className="preview-label mb-5 text-[#e8262d]">Writing</p>
-            <h1 className="mb-4 font-heading text-4xl font-extrabold tracking-[-0.03em] text-[#f4f2ec] md:text-5xl">Blog Post Not Found</h1>
-            <p className="mb-8 text-lg leading-relaxed text-[#a8a49b]">
+            <p className="preview-label mb-5 text-[#60A5FA]">Writing</p>
+            <h1 className="mb-4 font-sans text-4xl font-extrabold tracking-[-0.03em] text-[#F4F7FF] md:text-5xl">Blog Post Not Found</h1>
+            <p className="mb-8 text-lg leading-relaxed text-[#9FB0CC]">
               The blog post you are looking for could not be found.
             </p>
             <Link
               href="/blog"
-              className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full bg-[#e8262d] px-7 py-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b33d] focus-visible:ring-offset-4 focus-visible:ring-offset-[#141412] font-mono text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#c4141a]"
+              className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full bg-[#2563EB] px-7 py-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050B1E] font-sans text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#1D4ED8]"
             >
               Browse All Posts
             </Link>
           </div>
+        </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#141412] font-body text-[#f4f2ec]">
+    <div className="min-h-screen overflow-x-clip bg-[#050B1E] font-sans text-[#F4F7FF]">
       <ReadingProgress targetId="article-content" height={3} />
       <Navigation />
-      <div className="pt-4">
+      <div className="pt-20">
         <div className="mx-auto w-full max-w-4xl px-[clamp(20px,5vw,64px)] py-12">
         {/* Back Button */}
         <div className="mb-8">
           <Link
             href="/blog"
-            className="mb-4 inline-flex min-h-[44px] items-center gap-2 font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b33d] focus-visible:ring-offset-4 focus-visible:ring-offset-[#141412] text-[11px] font-semibold uppercase tracking-[0.18em] text-[#a8a49b] transition-colors hover:text-[#f2b33d]"
+            className="mb-4 inline-flex min-h-[44px] items-center gap-2 font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050B1E] text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9FB0CC] transition-colors hover:text-[#60A5FA]"
           >
-            <ArrowLeft className="h-4 w-4 text-[#e8262d]" />
+            <ArrowLeft className="h-4 w-4 text-[#60A5FA]" />
             Back to Blog
           </Link>
         </div>
 
         {/* Blog Post Content */}
-        <article id="article-content" className="overflow-hidden rounded-[18px] border border-white/[0.13] bg-[#1d1d1a]">
+        <article id="article-content" className="overflow-hidden rounded-3xl border border-white/[0.13] bg-[#0A1633]">
           {post.image_url && (
             <div className="h-64 md:h-96 relative overflow-hidden">
               <img 
                 src={post.image_url} 
                 alt={post.title}
-                className="h-full w-full bg-[#1d1d1a] object-contain"
+                className="h-full w-full bg-[#0A1633] object-contain"
               />
             </div>
           )}
@@ -202,11 +205,11 @@ export default function BlogContent({ slug }: BlogContentProps) {
             <header className="mb-8">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
-                  <Badge variant="outline" className="mb-2 rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f2b33d]">
+                  <Badge variant="outline" className="mb-2 rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-[#60A5FA]">
                     {post.category}
                   </Badge>
                   {post.featured && (
-                    <Badge variant="default" className="ml-2 rounded-full border-transparent bg-[#e8262d] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
+                    <Badge variant="default" className="ml-2 rounded-full border-transparent bg-[#2563EB] px-3 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
                       Featured
                     </Badge>
                   )}
@@ -220,11 +223,11 @@ export default function BlogContent({ slug }: BlogContentProps) {
                 />
               </div>
               
-              <h1 className="mb-5 font-heading text-3xl font-extrabold leading-[1.02] tracking-[-0.03em] text-[#f4f2ec] md:text-5xl">
+              <h1 className="mb-5 font-sans text-3xl font-extrabold leading-[1.02] tracking-[-0.03em] text-[#F4F7FF] md:text-5xl">
                 {post.title}
               </h1>
               
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-[#8a867e]">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-sans text-xs text-[#9FB0CC]">
                 {post.author?.trim() && (
                   <div className="flex items-center space-x-2">
                     <User className="h-4 w-4" />
@@ -251,25 +254,25 @@ export default function BlogContent({ slug }: BlogContentProps) {
             </header>
 
             {/* Article Content */}
-            <div className="prose prose-lg prose-invert max-w-none text-[#a8a49b] prose-headings:font-heading prose-headings:text-[#f4f2ec] prose-p:text-[#a8a49b] prose-strong:text-[#f4f2ec] prose-a:text-[#f2b33d] prose-code:text-[#f4f2ec] prose-pre:bg-[#141412] prose-blockquote:border-l-[#e8262d] prose-blockquote:text-[#a8a49b] prose-li:text-[#a8a49b] prose-hr:border-white/[0.13]">
+            <div className="prose prose-lg prose-invert max-w-none text-[#9FB0CC] prose-headings:font-sans prose-headings:text-[#F4F7FF] prose-p:text-[#9FB0CC] prose-strong:text-[#F4F7FF] prose-a:text-[#60A5FA] prose-code:text-[#F4F7FF] prose-pre:bg-[#050B1E] prose-blockquote:border-l-[#60A5FA] prose-blockquote:text-[#9FB0CC] prose-li:text-[#9FB0CC] prose-hr:border-white/[0.13]">
               <ReactMarkdown
                 components={{
-                  h1: ({children}) => <h1 className="mb-4 font-heading text-3xl font-extrabold tracking-[-0.02em] text-[#f4f2ec]">{children}</h1>,
-                  h2: ({children}) => <h2 className="mb-3 font-heading text-2xl font-bold tracking-[-0.02em] text-[#f4f2ec]">{children}</h2>,
-                  h3: ({children}) => <h3 className="mb-2 font-heading text-xl font-bold tracking-[-0.02em] text-[#f4f2ec]">{children}</h3>,
-                  p: ({children}) => <p className="mb-4 leading-relaxed text-[#a8a49b]">{children}</p>,
-                  ul: ({children}) => <ul className="mb-4 list-inside list-disc text-[#a8a49b]">{children}</ul>,
-                  ol: ({children}) => <ol className="mb-4 list-inside list-decimal text-[#a8a49b]">{children}</ol>,
-                  li: ({children}) => <li className="mb-2 text-[#a8a49b]">{children}</li>,
-                  blockquote: ({children}) => <blockquote className="my-4 border-l-4 border-[#e8262d] pl-4 italic text-[#a8a49b]">{children}</blockquote>,
+                  h1: ({children}) => <h1 className="mb-4 font-sans text-3xl font-extrabold tracking-[-0.02em] text-[#F4F7FF]">{children}</h1>,
+                  h2: ({children}) => <h2 className="mb-3 font-sans text-2xl font-bold tracking-[-0.02em] text-[#F4F7FF]">{children}</h2>,
+                  h3: ({children}) => <h3 className="mb-2 font-sans text-xl font-bold tracking-[-0.02em] text-[#F4F7FF]">{children}</h3>,
+                  p: ({children}) => <p className="mb-4 leading-relaxed text-[#9FB0CC]">{children}</p>,
+                  ul: ({children}) => <ul className="mb-4 list-inside list-disc text-[#9FB0CC]">{children}</ul>,
+                  ol: ({children}) => <ol className="mb-4 list-inside list-decimal text-[#9FB0CC]">{children}</ol>,
+                  li: ({children}) => <li className="mb-2 text-[#9FB0CC]">{children}</li>,
+                  blockquote: ({children}) => <blockquote className="my-4 border-l-4 border-[#60A5FA] pl-4 italic text-[#9FB0CC]">{children}</blockquote>,
                   code: ({node, children}) => {
                     const isInline = node?.position?.start?.line === node?.position?.end?.line;
                     return isInline 
-                      ? <code className="rounded border border-white/[0.13] bg-[#141412] px-2 py-1 font-mono text-sm text-[#f2b33d]">{children}</code>
-                      : <pre className="mb-4 overflow-x-auto rounded-[18px] border border-white/[0.13] bg-[#141412] p-4 font-mono text-sm text-[#f4f2ec]"><code>{children}</code></pre>;
+                      ? <code className="rounded border border-white/[0.13] bg-[#050B1E] px-2 py-1 font-mono text-sm text-[#60A5FA]">{children}</code>
+                      : <pre className="mb-4 overflow-x-auto rounded-3xl border border-white/[0.13] bg-[#050B1E] p-4 font-mono text-sm text-[#F4F7FF]"><code>{children}</code></pre>;
                   },
-                  a: ({href, children}) => <a href={href} className="text-[#f2b33d] underline underline-offset-4 transition-colors hover:text-[#e8262d]" target="_blank" rel="noopener noreferrer">{children}</a>,
-                  img: ({src, alt}) => <img src={src} alt={alt} className="my-4 h-auto max-w-full rounded-[18px] border border-white/[0.13]" />,
+                  a: ({href, children}) => <a href={href} className="text-[#60A5FA] underline underline-offset-4 transition-colors hover:text-[#60A5FA]" target="_blank" rel="noopener noreferrer">{children}</a>,
+                  img: ({src, alt}) => <img src={src} alt={alt} className="my-4 h-auto max-w-full rounded-3xl border border-white/[0.13]" />,
                   hr: () => <hr className="my-6 border-white/[0.13]" />,
                 }}
               >
@@ -281,10 +284,10 @@ export default function BlogContent({ slug }: BlogContentProps) {
             <div className="mt-8 border-t border-white/[0.13] pt-8">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="mb-2 font-heading text-lg font-bold text-[#f4f2ec]">
+                  <h3 className="mb-2 font-sans text-lg font-bold text-[#F4F7FF]">
                     Share this article
                   </h3>
-                  <p className="text-sm leading-relaxed text-[#a8a49b]">
+                  <p className="text-sm leading-relaxed text-[#9FB0CC]">
                     Help others discover this content by sharing it on your favorite platforms
                   </p>
                 </div>
@@ -303,48 +306,48 @@ export default function BlogContent({ slug }: BlogContentProps) {
         {/* Related Posts */}
         {relatedPosts.length > 0 && (
           <div className="mt-12">
-            <h2 className="mb-6 font-heading text-2xl font-extrabold tracking-[-0.02em] text-[#f4f2ec] md:text-3xl">Related Posts</h2>
+            <h2 className="mb-6 font-sans text-2xl font-extrabold tracking-[-0.02em] text-[#F4F7FF] md:text-3xl">Related Posts</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {relatedPosts.map((relatedPost) => (
-                <Card key={relatedPost.id} className="group relative overflow-hidden rounded-[18px] border-white/[0.13] bg-[#1d1d1a] py-0 text-[#f4f2ec] shadow-none transition-colors duration-300 hover:border-[#f2b33d]/50">
+                <Card key={relatedPost.id} className="group relative overflow-hidden rounded-3xl border-white/[0.13] bg-[#0A1633] py-0 text-[#F4F7FF] shadow-none transition-colors duration-300 hover:border-[#60A5FA]/50">
                   {relatedPost.image_url && (
                     <div className="h-48 relative overflow-hidden">
                       <img 
                         src={relatedPost.image_url} 
                         alt={relatedPost.title}
-                        className="h-full w-full bg-[#1d1d1a] object-contain"
+                        className="h-full w-full bg-[#0A1633] object-contain"
                       />
                     </div>
                   )}
                   <CardHeader className="pt-6">
                     <div className="flex items-start justify-between">
-                      <Badge variant="outline" className="mb-2 rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f2b33d]">
+                      <Badge variant="outline" className="mb-2 rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-[#60A5FA]">
                         {relatedPost.category}
                       </Badge>
                       {relatedPost.featured && (
-                        <Badge variant="default" className="ml-2 rounded-full border-transparent bg-[#e8262d] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
+                        <Badge variant="default" className="ml-2 rounded-full border-transparent bg-[#2563EB] px-3 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
                           Featured
                         </Badge>
                       )}
                     </div>
-                    <CardTitle className="line-clamp-2 font-heading text-xl font-bold tracking-[-0.02em] text-[#f4f2ec] transition-colors group-hover:text-[#f2b33d]">
+                    <CardTitle className="line-clamp-2 font-sans text-xl font-bold tracking-[-0.02em] text-[#F4F7FF] transition-colors group-hover:text-[#60A5FA]">
                       <Link
                         href={`/blog/${relatedPost.id}`}
                         aria-label={`Read: ${relatedPost.title}`}
-                        className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-[#f2b33d]"
+                        className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-[#60A5FA]"
                       >
                         {relatedPost.title}
                       </Link>
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="pb-6">
-                    <CardDescription className="mb-4 line-clamp-3 leading-relaxed text-[#a8a49b]">
+                    <CardDescription className="mb-4 line-clamp-3 leading-relaxed text-[#9FB0CC]">
                       {relatedPost.excerpt}
                     </CardDescription>
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border border-white/[0.13] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f4f2ec] transition-colors group-hover:border-[#f2b33d] group-hover:text-[#f2b33d]" aria-hidden="true">
+                      <span className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border border-white/[0.13] px-4 py-2 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F4F7FF] transition-colors group-hover:border-[#60A5FA] group-hover:text-[#60A5FA]" aria-hidden="true">
                         Read More
-                        <ExternalLink className="h-4 w-4 text-[#e8262d]" />
+                        <ExternalLink className="h-4 w-4 text-[#60A5FA]" />
                       </span>
                     </div>
                   </CardContent>

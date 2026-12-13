@@ -339,42 +339,42 @@ export default function YhaAiPage() {
   if (!mounted) return null;
 
   return (
-    <div className="min-h-screen bg-[#141412] font-body text-[#f4f2ec]">
+    <div className="min-h-screen bg-[#050B1E] font-sans text-[#F4F7FF]">
       {/* Hero Section */}
       <section className="border-b border-white/[0.13]">
 
-        <div className="preview-wrap py-[clamp(48px,7vw,88px)]">
+        <div className="preview-wrap pb-[clamp(48px,7vw,88px)] pt-28">
           <AnimatedSection>
             <div className="mb-8">
-              <Link href="/selected-work" className="mb-10 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#a8a49b] transition-colors hover:text-[#f2b33d]">
+              <Link href="/selected-work" className="mb-10 inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-[0.14em] text-[#9FB0CC] transition-colors hover:text-[#60A5FA]">
                 <ArrowLeft className="h-4 w-4" />
                 Back to Projects
               </Link>
 
-              <p className="preview-label mb-6 text-[#e8262d]">Project — AI Chat Application</p>
+              <p className="preview-label mb-6 text-[#60A5FA]">Project — AI Chat Application</p>
               <div className="mb-8 flex flex-wrap items-center gap-2.5">
-                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2b33d]">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">
                   AI Chat Application
                 </Badge>
-                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2b33d]">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">
                   Modern UI
                 </Badge>
-                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2b33d]">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">
                   Responsive Design
                 </Badge>
-                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#7bc47f]">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">
                   Live Platform
                 </Badge>
               </div>
 
-              <h1 className="mb-6 font-heading text-[clamp(44px,7vw,96px)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#f4f2ec]">
+              <h1 className="mb-6 font-sans text-[clamp(44px,7vw,96px)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#F4F7FF]">
                 YHA - AI
               </h1>
 
-              <p className="mb-8 max-w-3xl text-xl leading-relaxed text-[#a8a49b]">
+              <p className="mb-8 max-w-3xl text-xl leading-relaxed text-[#9FB0CC]">
                 YHA - AI is a sleek, modern, and responsive AI-powered chat application designed to empower users to explore AI, coding, and computer science concepts.
               </p>
-              <p className="mb-8 max-w-3xl text-lg leading-relaxed text-[#a8a49b]">
+              <p className="mb-8 max-w-3xl text-lg leading-relaxed text-[#9FB0CC]">
                 With a clean and intuitive UI, it offers a seamless experience for learning, debugging, and interacting with AI.
                 Built with a robust tech stack, it combines performance with aesthetic appeal, supporting both desktop and mobile users.
               </p>
@@ -382,7 +382,7 @@ export default function YhaAiPage() {
               <div className="flex flex-wrap gap-4 mb-8">
                 <Button
                   size="lg"
-                  className="rounded-full bg-[#e8262d] font-mono text-xs uppercase tracking-[0.12em] text-white hover:bg-[#c4141a]"
+                  className="rounded-full bg-[#2563EB] font-sans text-xs uppercase tracking-[0.12em] text-white hover:bg-[#1D4ED8]"
                   asChild
                 >
                   <a
@@ -396,7 +396,7 @@ export default function YhaAiPage() {
                     <ExternalLink className="h-4 w-4" />
                   </a>
                 </Button>
-                <Badge variant="outline" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#7bc47f]">
+                <Badge variant="outline" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">
                   Live Demo
                 </Badge>
               </div>
@@ -409,12 +409,12 @@ export default function YhaAiPage() {
               {stats.map((stat, index) => (
                 <div
                   key={stat.label}
-                  className="rounded-[18px] border border-white/[0.13] bg-[#1d1d1a] p-4 text-center transition-colors duration-300 hover:border-[#f2b33d]/60"
+                  className="rounded-3xl border border-white/[0.13] bg-[#0A1633] p-4 text-center transition-colors duration-300 hover:border-[#60A5FA]/60"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  <stat.icon className="mx-auto mb-2 h-6 w-6 text-[#f2b33d]" />
-                  <div className="font-heading text-2xl font-bold text-[#f4f2ec]">{stat.value}</div>
-                  <div className="text-xs text-[#8a867e]">{stat.label}</div>
+                  <stat.icon className="mx-auto mb-2 h-6 w-6 text-[#60A5FA]" />
+                  <div className="font-sans text-2xl font-bold text-[#F4F7FF]">{stat.value}</div>
+                  <div className="text-xs text-[#9FB0CC]">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -423,17 +423,17 @@ export default function YhaAiPage() {
       </section>
 
       {/* Navigation Tabs */}
-      <section className="sticky top-[76px] z-40 border-b border-white/[0.13] bg-[#141412]/90 backdrop-blur">
+      <section className="sticky top-24 z-40 border-b border-white/[0.13] bg-[#050B1E]/90 backdrop-blur">
         <div className="preview-wrap">
           <div className="flex gap-4 overflow-x-auto pr-6 pt-4 sm:gap-8">
             {['overview', 'features', 'ui-highlights', 'tech-stack', 'usage'].map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`whitespace-nowrap border-b-2 pb-3 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors sm:text-xs ${
+                className={`whitespace-nowrap border-b-2 pb-3 font-sans text-[11px] uppercase tracking-[0.14em] transition-colors sm:text-xs ${
                   activeTab === tab
-                    ? 'border-[#f2b33d] text-[#f2b33d]'
-                    : 'border-transparent text-[#a8a49b] hover:text-[#f4f2ec]'
+                    ? 'border-[#60A5FA] text-[#60A5FA]'
+                    : 'border-transparent text-[#9FB0CC] hover:text-[#F4F7FF]'
                 }`}
               >
                 {tab.replace('-', ' ')}
@@ -450,17 +450,17 @@ export default function YhaAiPage() {
           {activeTab === 'overview' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
+                <Card className="border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] rounded-3xl shadow-none">
                   <CardHeader>
-                    <CardTitle className="font-heading text-[#f4f2ec] text-2xl mb-4">Project Overview</CardTitle>
+                    <CardTitle className="font-sans text-[#F4F7FF] text-2xl mb-4">Project Overview</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <p className="text-[#a8a49b] leading-relaxed">
+                    <p className="text-[#9FB0CC] leading-relaxed">
                       YHA - AI represents the pinnacle of modern AI chat application design, combining cutting-edge technology with an intuitive user interface.
                       This sophisticated platform leverages the power of Google's Gemini 1.5 Flash API to deliver intelligent, context-aware conversations
                       while maintaining a sleek, professional appearance that appeals to both technical and non-technical users.
                     </p>
-                    <p className="text-[#a8a49b] leading-relaxed">
+                    <p className="text-[#9FB0CC] leading-relaxed">
                       Built with performance and accessibility in mind, YHA - AI features a robust architecture that includes local storage for privacy,
                       responsive design for universal device compatibility, and comprehensive theming options for user comfort. The application serves as
                       both a powerful AI assistant and an elegant demonstration of modern web development capabilities.
@@ -468,21 +468,21 @@ export default function YhaAiPage() {
                   </CardContent>
                 </Card>
 
-                <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
+                <Card className="border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] rounded-3xl shadow-none">
                   <CardHeader>
-                    <CardTitle className="font-heading text-[#f4f2ec] text-2xl mb-4">🌟 Key Features</CardTitle>
+                    <CardTitle className="font-sans text-[#F4F7FF] text-2xl mb-4">🌟 Key Features</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-6">
                       {features.slice(0, 3).map((feature, index) => (
                         <div key={index} className="flex items-start gap-4">
-                          <div className="w-12 h-12 border border-white/[0.13] bg-white/[0.04] rounded-[18px] flex items-center justify-center flex-shrink-0">
-                            <feature.icon className="h-6 w-6 text-[#f2b33d]" />
+                          <div className="w-12 h-12 border border-white/[0.13] bg-white/[0.04] rounded-3xl flex items-center justify-center flex-shrink-0">
+                            <feature.icon className="h-6 w-6 text-[#60A5FA]" />
                           </div>
                           <div>
-                            <h3 className="font-heading text-[#f4f2ec] font-semibold mb-2">{feature.title}</h3>
-                            <p className="text-[#a8a49b] mb-2">{feature.description}</p>
-                            <ul className="space-y-1 text-sm text-[#a8a49b]">
+                            <h3 className="font-sans text-[#F4F7FF] font-semibold mb-2">{feature.title}</h3>
+                            <p className="text-[#9FB0CC] mb-2">{feature.description}</p>
+                            <ul className="space-y-1 text-sm text-[#9FB0CC]">
                               {feature.details.slice(0, 3).map((detail, detailIndex) => (
                                 <li key={detailIndex}>• {detail}</li>
                               ))}
@@ -501,24 +501,24 @@ export default function YhaAiPage() {
           {activeTab === 'features' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="mb-8 font-heading text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#f4f2ec]">Complete Feature Set</h2>
+                <h2 className="mb-8 font-sans text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#F4F7FF]">Complete Feature Set</h2>
                 <div className="grid md:grid-cols-2 gap-8">
                   {features.map((feature, index) => (
                     <AnimatedCard key={index} delay={index * 100}>
-                      <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none h-full hover:border-[#f2b33d]/60 transition-all duration-300">
+                      <Card className="border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] rounded-3xl shadow-none h-full hover:border-[#60A5FA]/60 transition-all duration-300">
                         <CardHeader>
-                          <div className="w-12 h-12 border border-white/[0.13] bg-white/[0.04] rounded-[18px] flex items-center justify-center mb-4">
-                            <feature.icon className="h-6 w-6 text-[#f2b33d]" />
+                          <div className="w-12 h-12 border border-white/[0.13] bg-white/[0.04] rounded-3xl flex items-center justify-center mb-4">
+                            <feature.icon className="h-6 w-6 text-[#60A5FA]" />
                           </div>
-                          <CardTitle className="font-heading text-[#f4f2ec] text-xl">{feature.title}</CardTitle>
-                          <CardDescription className="text-[#a8a49b]">{feature.description}</CardDescription>
+                          <CardTitle className="font-sans text-[#F4F7FF] text-xl">{feature.title}</CardTitle>
+                          <CardDescription className="text-[#9FB0CC]">{feature.description}</CardDescription>
                         </CardHeader>
                         <CardContent>
                           <ul className="space-y-2">
                             {feature.details.map((detail, detailIndex) => (
                               <li key={detailIndex} className="flex items-start gap-2 text-sm">
-                                <div className="w-1.5 h-1.5 bg-[#e8262d] rounded-full mt-2 flex-shrink-0"></div>
-                                <span className="text-[#a8a49b]">{detail}</span>
+                                <div className="w-1.5 h-1.5 bg-[#2563EB] rounded-full mt-2 flex-shrink-0"></div>
+                                <span className="text-[#9FB0CC]">{detail}</span>
                               </li>
                             ))}
                           </ul>
@@ -535,19 +535,19 @@ export default function YhaAiPage() {
           {activeTab === 'ui-highlights' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="mb-8 font-heading text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#f4f2ec]">UI Design Highlights</h2>
+                <h2 className="mb-8 font-sans text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#F4F7FF]">UI Design Highlights</h2>
                 <div className="space-y-6">
                   {uiHighlights.map((highlight, index) => (
                     <AnimatedCard key={index} delay={index * 100}>
-                      <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
+                      <Card className="border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] rounded-3xl shadow-none">
                         <CardContent className="pt-6">
                           <div className="flex items-start gap-4">
-                            <div className="w-12 h-12 border border-white/[0.13] bg-white/[0.04] rounded-[18px] flex items-center justify-center flex-shrink-0">
-                              <highlight.icon className="h-6 w-6 text-[#f2b33d]" />
+                            <div className="w-12 h-12 border border-white/[0.13] bg-white/[0.04] rounded-3xl flex items-center justify-center flex-shrink-0">
+                              <highlight.icon className="h-6 w-6 text-[#60A5FA]" />
                             </div>
                             <div className="flex-grow">
-                              <h3 className="font-heading text-[#f4f2ec] font-semibold text-lg mb-2">{highlight.title}</h3>
-                              <p className="text-[#a8a49b]">{highlight.description}</p>
+                              <h3 className="font-sans text-[#F4F7FF] font-semibold text-lg mb-2">{highlight.title}</h3>
+                              <p className="text-[#9FB0CC]">{highlight.description}</p>
                             </div>
                           </div>
                         </CardContent>
@@ -563,23 +563,23 @@ export default function YhaAiPage() {
           {activeTab === 'tech-stack' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="mb-8 font-heading text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#f4f2ec]">Technology Stack</h2>
+                <h2 className="mb-8 font-sans text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#F4F7FF]">Technology Stack</h2>
 
-                <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
+                <Card className="border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] rounded-3xl shadow-none">
                   <CardHeader>
-                    <CardTitle className="font-heading text-[#f4f2ec] text-xl mb-4">🛠️ Complete Technology Overview</CardTitle>
+                    <CardTitle className="font-sans text-[#F4F7FF] text-xl mb-4">🛠️ Complete Technology Overview</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-4">
                       {techStack.map((tech, index) => (
-                        <div key={index} className="flex items-center justify-between rounded-[18px] border border-white/[0.13] bg-white/[0.04] p-3">
+                        <div key={index} className="flex items-center justify-between rounded-3xl border border-white/[0.13] bg-white/[0.04] p-3">
                           <div className="flex items-center gap-3">
-                            <div className="w-2 h-2 bg-[#e8262d] rounded-full"></div>
-                            <span className="font-medium text-[#a8a49b]">{tech.category}</span>
+                            <div className="w-2 h-2 bg-[#2563EB] rounded-full"></div>
+                            <span className="font-medium text-[#9FB0CC]">{tech.category}</span>
                           </div>
                           <div className="text-right">
-                            <Badge variant="secondary" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#a8a49b]">{tech.technology}</Badge>
-                            <p className="text-xs text-[#a8a49b] mt-1">{tech.purpose}</p>
+                            <Badge variant="secondary" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#9FB0CC]">{tech.technology}</Badge>
+                            <p className="text-xs text-[#9FB0CC] mt-1">{tech.purpose}</p>
                           </div>
                         </div>
                       ))}
@@ -588,9 +588,9 @@ export default function YhaAiPage() {
                 </Card>
 
                 <div className="grid md:grid-cols-2 gap-6">
-                  <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
+                  <Card className="border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] rounded-3xl shadow-none">
                     <CardHeader>
-                      <CardTitle className="font-heading text-[#f4f2ec] text-xl mb-4">🎨 Frontend Technologies</CardTitle>
+                      <CardTitle className="font-sans text-[#F4F7FF] text-xl mb-4">🎨 Frontend Technologies</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <ul className="space-y-2 text-sm">
@@ -604,9 +604,9 @@ export default function YhaAiPage() {
                     </CardContent>
                   </Card>
 
-                  <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
+                  <Card className="border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] rounded-3xl shadow-none">
                     <CardHeader>
-                      <CardTitle className="font-heading text-[#f4f2ec] text-xl mb-4">⚙️ Backend & Integration</CardTitle>
+                      <CardTitle className="font-sans text-[#F4F7FF] text-xl mb-4">⚙️ Backend & Integration</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <ul className="space-y-2 text-sm">
@@ -628,26 +628,26 @@ export default function YhaAiPage() {
           {activeTab === 'usage' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="mb-8 font-heading text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#f4f2ec]">How to Use YHA - AI</h2>
+                <h2 className="mb-8 font-sans text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#F4F7FF]">How to Use YHA - AI</h2>
 
                 <div className="space-y-6">
                   {usageSteps.map((step, index) => (
                     <AnimatedCard key={index} delay={index * 100}>
-                      <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
+                      <Card className="border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] rounded-3xl shadow-none">
                         <CardContent className="pt-6">
                           <div className="flex items-start gap-4">
-                            <div className="w-12 h-12 border border-white/[0.13] bg-white/[0.04] rounded-[18px] flex items-center justify-center flex-shrink-0">
-                              <step.icon className="h-6 w-6 text-[#f2b33d]" />
+                            <div className="w-12 h-12 border border-white/[0.13] bg-white/[0.04] rounded-3xl flex items-center justify-center flex-shrink-0">
+                              <step.icon className="h-6 w-6 text-[#60A5FA]" />
                             </div>
                             <div className="flex-grow">
-                              <h3 className="font-heading text-[#f4f2ec] font-semibold text-lg mb-2">Step {index + 1}: {step.step}</h3>
-                              <p className="text-[#a8a49b] mb-3">{step.description}</p>
+                              <h3 className="font-sans text-[#F4F7FF] font-semibold text-lg mb-2">Step {index + 1}: {step.step}</h3>
+                              <p className="text-[#9FB0CC] mb-3">{step.description}</p>
                               <div className="space-y-2">
                                 <h4 className="font-medium text-sm">Details:</h4>
                                 <ul className="space-y-1">
                                   {step.details.map((detail, detailIndex) => (
-                                    <li key={detailIndex} className="flex items-center gap-2 text-sm text-[#a8a49b]">
-                                      <ChevronRight className="h-3 w-3 text-[#f2b33d]" />
+                                    <li key={detailIndex} className="flex items-center gap-2 text-sm text-[#9FB0CC]">
+                                      <ChevronRight className="h-3 w-3 text-[#60A5FA]" />
                                       <span>{detail}</span>
                                     </li>
                                   ))}

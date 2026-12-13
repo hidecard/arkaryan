@@ -199,7 +199,7 @@ const components = [
     description: 'Reusable SVG icon component with customizable styling',
     props: ['children', 'className'],
     features: ['SVG rendering', 'Custom styling', 'Icon library base'],
-    usage: `<CopyIcon className="w-4 h-4 text-[#e8262d]" />`
+    usage: `<CopyIcon className="w-4 h-4 text-[#60A5FA]" />`
   },
   {
     name: 'Section',
@@ -303,44 +303,44 @@ export default function CssLabsPage() {
   if (!mounted) return null;
 
   return (
-    <div className="min-h-screen bg-[#141412] font-body text-[#f4f2ec]">
+    <div className="min-h-screen bg-[#050B1E] font-sans text-[#F4F7FF]">
       {/* Hero Section */}
-      <section className="border-b border-white/[0.13] bg-[#141412]">
+      <section className="border-b border-white/[0.13] bg-[#050B1E]">
         
-        <div className="preview-wrap py-[clamp(48px,7vw,88px)]">
+        <div className="preview-wrap pb-[clamp(48px,7vw,88px)] pt-28">
           <AnimatedSection>
             <div className="mb-8">
               <Link href="/selected-work">
-                <Button variant="ghost" className="mb-8 h-auto bg-transparent px-0 font-mono text-[11px] uppercase tracking-[0.14em] text-[#a8a49b] hover:bg-transparent hover:text-[#f2b33d]">
+                <Button variant="ghost" className="mb-8 h-auto bg-transparent px-0 font-sans text-[11px] uppercase tracking-[0.14em] text-[#9FB0CC] hover:bg-transparent hover:text-[#60A5FA]">
                   <ArrowLeft className="mr-2 h-4 w-4" />
                   Back to Projects
                 </Button>
               </Link>
               
               <div className="flex flex-wrap items-center gap-4 mb-6">
-                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2b33d]">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">
                   CSS Tool
                 </Badge>
-                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2b33d]">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">
                   Interactive Learning
                 </Badge>
-                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2b33d]">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">
                   Developer Tool
                 </Badge>
-                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#7bc47f]">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">
                   Live Platform
                 </Badge>
               </div>
               
-              <p className="preview-label mb-5 text-[#e8262d]">Project — CSS Tool</p>
-              <h1 className="mb-6 font-heading text-[clamp(44px,7vw,96px)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#f4f2ec]">
+              <p className="preview-label mb-5 text-[#60A5FA]">Project — CSS Tool</p>
+              <h1 className="mb-6 font-sans text-[clamp(44px,7vw,96px)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#F4F7FF]">
                 CSS-Labs
               </h1>
               
-              <p className="text-xl text-[#a8a49b] mb-8 max-w-3xl leading-relaxed">
+              <p className="text-xl text-[#9FB0CC] mb-8 max-w-3xl leading-relaxed">
                 CSS-Labs is a web-based tool designed to help developers learn and experiment with CSS layouts (Flexbox and Grid).
               </p>
-              <p className="text-lg text-[#a8a49b] mb-8 max-w-3xl leading-relaxed">
+              <p className="text-lg text-[#9FB0CC] mb-8 max-w-3xl leading-relaxed">
                 It provides a live preview of layout changes, a settings panel to adjust properties, and options to export code to platforms like CodePen, JSFiddle, or as a ZIP file. 
                 The application uses React for the UI, Bootstrap for basic styling, and custom CSS for enhanced visuals.
               </p>
@@ -348,7 +348,7 @@ export default function CssLabsPage() {
               <div className="flex flex-wrap gap-4 mb-8">
                 <Button 
                   size="lg" 
-                  className="rounded-full bg-[#e8262d] font-mono text-xs uppercase tracking-[0.12em] text-white hover:bg-[#c4141a]"
+                  className="rounded-full bg-[#2563EB] font-sans text-xs uppercase tracking-[0.12em] text-white hover:bg-[#1D4ED8]"
                   asChild
                 >
                   <a 
@@ -362,7 +362,7 @@ export default function CssLabsPage() {
                     <ExternalLink className="h-4 w-4" />
                   </a>
                 </Button>
-                <Badge variant="outline" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#7bc47f]">
+                <Badge variant="outline" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">
                   Live Demo
                 </Badge>
               </div>
@@ -375,12 +375,12 @@ export default function CssLabsPage() {
               {stats.map((stat, index) => (
                 <div 
                   key={stat.label}
-                  className="rounded-[18px] border border-white/[0.13] bg-[#1d1d1a] p-4 text-center transition-transform duration-300 hover:scale-105"
+                  className="rounded-3xl border border-white/[0.13] bg-[#0A1633] p-4 text-center transition-transform duration-300 hover:scale-105"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  <stat.icon className="h-6 w-6 mx-auto mb-2 text-[#f2b33d]" />
-                  <div className="font-heading text-2xl font-extrabold text-[#f4f2ec]">{stat.value}</div>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#8a867e]">{stat.label}</div>
+                  <stat.icon className="h-6 w-6 mx-auto mb-2 text-[#60A5FA]" />
+                  <div className="font-sans text-2xl font-extrabold text-[#F4F7FF]">{stat.value}</div>
+                  <div className="font-sans text-[11px] uppercase tracking-[0.12em] text-[#9FB0CC]">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -389,17 +389,17 @@ export default function CssLabsPage() {
       </section>
 
       {/* Navigation Tabs */}
-      <section className="sticky top-[76px] z-40 border-b border-white/[0.13] bg-[#141412]/90 backdrop-blur">
+      <section className="sticky top-24 z-40 border-b border-white/[0.13] bg-[#050B1E]/90 backdrop-blur">
         <div className="preview-wrap">
           <div className="flex gap-4 overflow-x-auto pr-6 pt-4 sm:gap-8">
             {['overview', 'features', 'components', 'architecture', 'usage'].map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`whitespace-nowrap border-b-2 pb-3 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors sm:text-xs ${
+                className={`whitespace-nowrap border-b-2 pb-3 font-sans text-[11px] uppercase tracking-[0.14em] transition-colors sm:text-xs ${
                   activeTab === tab
-                    ? 'border-[#f2b33d] text-[#f2b33d]'
-                    : 'border-transparent text-[#a8a49b] hover:text-[#f4f2ec]'
+                    ? 'border-[#60A5FA] text-[#60A5FA]'
+                    : 'border-transparent text-[#9FB0CC] hover:text-[#F4F7FF]'
                 }`}
               >
                 {tab}
@@ -416,17 +416,17 @@ export default function CssLabsPage() {
           {activeTab === 'overview' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <Card className="rounded-[18px] border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
+                <Card className="rounded-3xl border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] shadow-none">
                   <CardHeader>
-                    <CardTitle className="font-heading text-2xl mb-4 text-[#f4f2ec]">Platform Overview</CardTitle>
+                    <CardTitle className="font-sans text-2xl mb-4 text-[#F4F7FF]">Platform Overview</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <p className="text-[#a8a49b] leading-relaxed">
+                    <p className="text-[#9FB0CC] leading-relaxed">
                       CSS-Labs is a comprehensive web-based tool designed specifically for developers to learn and experiment with CSS layouts, 
                       particularly focusing on Flexbox and CSS Grid. The application provides an intuitive interface with live preview capabilities, 
                       allowing users to see their layout changes in real-time as they adjust various CSS properties.
                     </p>
-                    <p className="text-[#a8a49b] leading-relaxed">
+                    <p className="text-[#9FB0CC] leading-relaxed">
                       Built with React for a responsive user interface and Bootstrap for baseline styling, CSS-Labs offers a complete learning environment 
                       with features like code generation, multiple export options, undo/redo functionality, and responsive preview modes. 
                       The tool is perfect for both beginners learning CSS layouts and experienced developers prototyping complex layouts.
@@ -434,21 +434,21 @@ export default function CssLabsPage() {
                   </CardContent>
                 </Card>
 
-                <Card className="rounded-[18px] border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
+                <Card className="rounded-3xl border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] shadow-none">
                   <CardHeader>
-                    <CardTitle className="font-heading text-2xl mb-4 text-[#f4f2ec]">🎯 Key Features</CardTitle>
+                    <CardTitle className="font-sans text-2xl mb-4 text-[#F4F7FF]">🎯 Key Features</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-6">
                       {features.slice(0, 4).map((feature, index) => (
                         <div key={index} className="flex items-start gap-4">
-                          <div className="w-12 h-12 border border-white/[0.13] bg-[#1d1d1a]/[0.04] rounded-lg flex items-center justify-center flex-shrink-0">
-                            <feature.icon className="h-6 w-6 text-[#f2b33d]" />
+                          <div className="w-12 h-12 border border-white/[0.13] bg-[#0A1633]/[0.04] rounded-lg flex items-center justify-center flex-shrink-0">
+                            <feature.icon className="h-6 w-6 text-[#60A5FA]" />
                           </div>
                           <div>
-                            <h3 className="font-heading text-[#f4f2ec] font-semibold mb-2">{feature.title}</h3>
-                            <p className="text-[#a8a49b] mb-2">{feature.description}</p>
-                            <ul className="space-y-1 text-sm text-[#a8a49b]">
+                            <h3 className="font-sans text-[#F4F7FF] font-semibold mb-2">{feature.title}</h3>
+                            <p className="text-[#9FB0CC] mb-2">{feature.description}</p>
+                            <ul className="space-y-1 text-sm text-[#9FB0CC]">
                               {feature.details.slice(0, 3).map((detail, detailIndex) => (
                                 <li key={detailIndex}>• {detail}</li>
                               ))}
@@ -467,24 +467,24 @@ export default function CssLabsPage() {
           {activeTab === 'features' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="mb-8 font-heading text-[clamp(32px,4vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#f4f2ec]">Complete Feature Set</h2>
+                <h2 className="mb-8 font-sans text-[clamp(32px,4vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#F4F7FF]">Complete Feature Set</h2>
                 <div className="grid md:grid-cols-2 gap-8">
                   {features.map((feature, index) => (
                     <AnimatedCard key={index} delay={index * 100}>
-                      <Card className="h-full rounded-[18px] border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none transition-colors hover:border-[#f2b33d]">
+                      <Card className="h-full rounded-3xl border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] shadow-none transition-colors hover:border-[#60A5FA]">
                         <CardHeader>
-                          <div className="w-12 h-12 border border-white/[0.13] bg-[#1d1d1a]/[0.04] rounded-lg flex items-center justify-center mb-4">
-                            <feature.icon className="h-6 w-6 text-[#f2b33d]" />
+                          <div className="w-12 h-12 border border-white/[0.13] bg-[#0A1633]/[0.04] rounded-lg flex items-center justify-center mb-4">
+                            <feature.icon className="h-6 w-6 text-[#60A5FA]" />
                           </div>
-                          <CardTitle className="font-heading text-xl text-[#f4f2ec]">{feature.title}</CardTitle>
-                          <CardDescription className="text-[#a8a49b]">{feature.description}</CardDescription>
+                          <CardTitle className="font-sans text-xl text-[#F4F7FF]">{feature.title}</CardTitle>
+                          <CardDescription className="text-[#9FB0CC]">{feature.description}</CardDescription>
                         </CardHeader>
                         <CardContent>
                           <ul className="space-y-2">
                             {feature.details.map((detail, detailIndex) => (
                               <li key={detailIndex} className="flex items-start gap-2 text-sm">
-                                <div className="w-1.5 h-1.5 bg-[#e8262d] rounded-full mt-2 flex-shrink-0"></div>
-                                <span className="text-[#a8a49b]">{detail}</span>
+                                <div className="w-1.5 h-1.5 bg-[#2563EB] rounded-full mt-2 flex-shrink-0"></div>
+                                <span className="text-[#9FB0CC]">{detail}</span>
                               </li>
                             ))}
                           </ul>
@@ -501,21 +501,21 @@ export default function CssLabsPage() {
           {activeTab === 'components' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="mb-8 font-heading text-[clamp(32px,4vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#f4f2ec]">Component Architecture</h2>
+                <h2 className="mb-8 font-sans text-[clamp(32px,4vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#F4F7FF]">Component Architecture</h2>
                 <div className="space-y-6">
                   {components.map((component, index) => (
                     <AnimatedCard key={index} delay={index * 100}>
-                      <Card className="rounded-[18px] border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
+                      <Card className="rounded-3xl border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] shadow-none">
                         <CardContent className="pt-6">
                           <div className="flex items-start gap-4">
-                            <div className="w-12 h-12 border border-white/[0.13] bg-[#1d1d1a]/[0.04] rounded-lg flex items-center justify-center flex-shrink-0">
-                              <Code2 className="h-6 w-6 text-[#f2b33d]" />
+                            <div className="w-12 h-12 border border-white/[0.13] bg-[#0A1633]/[0.04] rounded-lg flex items-center justify-center flex-shrink-0">
+                              <Code2 className="h-6 w-6 text-[#60A5FA]" />
                             </div>
                             <div className="flex-grow">
-                              <h3 className="font-heading text-[#f4f2ec] font-semibold text-lg mb-2">{component.name}</h3>
-                              <p className="text-[#a8a49b] mb-3">{component.description}</p>
+                              <h3 className="font-sans text-[#F4F7FF] font-semibold text-lg mb-2">{component.name}</h3>
+                              <p className="text-[#9FB0CC] mb-3">{component.description}</p>
                               <div className="space-y-2">
-                                <h4 className="font-heading text-[#f4f2ec] font-medium text-sm">Props:</h4>
+                                <h4 className="font-sans text-[#F4F7FF] font-medium text-sm">Props:</h4>
                                 <div className="flex flex-wrap gap-2">
                                   {component.props.map((prop, propIndex) => (
                                     <Badge key={propIndex} variant="secondary" className="text-xs">
@@ -525,19 +525,19 @@ export default function CssLabsPage() {
                                 </div>
                               </div>
                               <div className="space-y-2 mt-3">
-                                <h4 className="font-heading text-[#f4f2ec] font-medium text-sm">Features:</h4>
+                                <h4 className="font-sans text-[#F4F7FF] font-medium text-sm">Features:</h4>
                                 <ul className="space-y-1">
                                   {component.features.map((feature, featureIndex) => (
-                                    <li key={featureIndex} className="flex items-center gap-2 text-sm text-[#a8a49b]">
-                                      <CheckCircle className="h-3 w-3 text-[#7bc47f]" />
+                                    <li key={featureIndex} className="flex items-center gap-2 text-sm text-[#9FB0CC]">
+                                      <CheckCircle className="h-3 w-3 text-[#60A5FA]" />
                                       <span>{feature}</span>
                                     </li>
                                   ))}
                                 </ul>
                               </div>
                               <div className="mt-3">
-                                <h4 className="font-heading text-[#f4f2ec] font-medium text-sm mb-1">Usage Example:</h4>
-                                <div className="border border-white/[0.13] bg-[#101010] text-[#f4f2ec] p-2 rounded text-xs font-mono overflow-x-auto">
+                                <h4 className="font-sans text-[#F4F7FF] font-medium text-sm mb-1">Usage Example:</h4>
+                                <div className="border border-white/[0.13] bg-[#050B1E] text-[#F4F7FF] p-2 rounded text-xs font-mono overflow-x-auto">
                                   {component.usage}
                                 </div>
                               </div>
@@ -556,42 +556,42 @@ export default function CssLabsPage() {
           {activeTab === 'architecture' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="mb-8 font-heading text-[clamp(32px,4vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#f4f2ec]">Architecture & Tech Stack</h2>
+                <h2 className="mb-8 font-sans text-[clamp(32px,4vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#F4F7FF]">Architecture & Tech Stack</h2>
                 
-                <Card className="rounded-[18px] border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
+                <Card className="rounded-3xl border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] shadow-none">
                   <CardHeader>
-                    <CardTitle className="font-heading text-xl mb-4 text-[#f4f2ec]">🛠️ Technology Stack</CardTitle>
+                    <CardTitle className="font-sans text-xl mb-4 text-[#F4F7FF]">🛠️ Technology Stack</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-4">
                       {techStack.map((item, index) => (
-                        <div key={index} className="flex justify-between items-center p-3 border border-white/[0.13] bg-[#1d1d1a]/[0.04] rounded-lg">
+                        <div key={index} className="flex justify-between items-center p-3 border border-white/[0.13] bg-[#0A1633]/[0.04] rounded-lg">
                           <div className="flex items-center gap-3">
-                            <div className="w-2 h-2 bg-[#e8262d] rounded-full"></div>
-                            <span className="font-medium text-[#a8a49b]">{item.category}</span>
+                            <div className="w-2 h-2 bg-[#2563EB] rounded-full"></div>
+                            <span className="font-medium text-[#9FB0CC]">{item.category}</span>
                           </div>
-                          <Badge variant="outline" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2b33d]">{item.technology}</Badge>
+                          <Badge variant="outline" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">{item.technology}</Badge>
                         </div>
                       ))}
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card className="rounded-[18px] border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
+                <Card className="rounded-3xl border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] shadow-none">
                   <CardHeader>
-                    <CardTitle className="font-heading text-2xl mb-4 text-[#f4f2ec]">📁 File Structure</CardTitle>
+                    <CardTitle className="font-sans text-2xl mb-4 text-[#F4F7FF]">📁 File Structure</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="border border-white/[0.13] bg-[#101010] text-[#f4f2ec] p-4 rounded-lg font-mono text-sm overflow-x-auto">
+                    <div className="border border-white/[0.13] bg-[#050B1E] text-[#F4F7FF] p-4 rounded-lg font-mono text-sm overflow-x-auto">
                       <pre>{fileStructure}</pre>
                     </div>
                   </CardContent>
                 </Card>
 
                 <div className="grid md:grid-cols-2 gap-6">
-                  <Card className="rounded-[18px] border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
+                  <Card className="rounded-3xl border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] shadow-none">
                     <CardHeader>
-                      <CardTitle className="font-heading text-xl mb-4 text-[#f4f2ec]">🧩 Component System</CardTitle>
+                      <CardTitle className="font-sans text-xl mb-4 text-[#F4F7FF]">🧩 Component System</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <ul className="space-y-2 text-sm">
@@ -606,9 +606,9 @@ export default function CssLabsPage() {
                     </CardContent>
                   </Card>
 
-                  <Card className="rounded-[18px] border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
+                  <Card className="rounded-3xl border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] shadow-none">
                     <CardHeader>
-                      <CardTitle className="font-heading text-xl mb-4 text-[#f4f2ec]">⚙️ Core Features</CardTitle>
+                      <CardTitle className="font-sans text-xl mb-4 text-[#F4F7FF]">⚙️ Core Features</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <ul className="space-y-2 text-sm">
@@ -630,46 +630,46 @@ export default function CssLabsPage() {
           {activeTab === 'usage' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="mb-8 font-heading text-[clamp(32px,4vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#f4f2ec]">How to Use CSS-Labs</h2>
+                <h2 className="mb-8 font-sans text-[clamp(32px,4vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#F4F7FF]">How to Use CSS-Labs</h2>
                 
                 <div className="grid md:grid-cols-2 gap-6">
-                  <Card className="rounded-[18px] border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
+                  <Card className="rounded-3xl border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] shadow-none">
                     <CardHeader>
-                      <CardTitle className="font-heading text-xl mb-4 text-[#f4f2ec]">🚀 Getting Started</CardTitle>
+                      <CardTitle className="font-sans text-xl mb-4 text-[#F4F7FF]">🚀 Getting Started</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <div className="space-y-4">
                         <div className="flex items-start gap-3">
-                          <div className="w-8 h-8 border border-white/[0.13] bg-[#1d1d1a]/[0.04] rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <span className="text-[#f2b33d] font-bold text-xs">1</span>
+                          <div className="w-8 h-8 border border-white/[0.13] bg-[#0A1633]/[0.04] rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span className="text-[#60A5FA] font-bold text-xs">1</span>
                           </div>
                           <div>
-                            <h4 className="font-heading text-[#f4f2ec] font-medium">Open the Application</h4>
-                            <p className="text-sm text-[#a8a49b]">
+                            <h4 className="font-sans text-[#F4F7FF] font-medium">Open the Application</h4>
+                            <p className="text-sm text-[#9FB0CC]">
                               Navigate to the CSS-Labs platform and start experimenting immediately
                             </p>
                           </div>
                         </div>
                         
                         <div className="flex items-start gap-3">
-                          <div className="w-8 h-8 border border-white/[0.13] bg-[#1d1d1a]/[0.04] rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <span className="text-[#f2b33d] font-bold text-xs">2</span>
+                          <div className="w-8 h-8 border border-white/[0.13] bg-[#0A1633]/[0.04] rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span className="text-[#60A5FA] font-bold text-xs">2</span>
                           </div>
                           <div>
-                            <h4 className="font-heading text-[#f4f2ec] font-medium">Configure Layout</h4>
-                            <p className="text-sm text-[#a8a49b]">
+                            <h4 className="font-sans text-[#F4F7FF] font-medium">Configure Layout</h4>
+                            <p className="text-sm text-[#9FB0CC]">
                               Use the Quick Controls sidebar for basic settings or open Settings for advanced options
                             </p>
                           </div>
                         </div>
                         
                         <div className="flex items-start gap-3">
-                          <div className="w-8 h-8 border border-white/[0.13] bg-[#1d1d1a]/[0.04] rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <span className="text-[#f2b33d] font-bold text-xs">3</span>
+                          <div className="w-8 h-8 border border-white/[0.13] bg-[#0A1633]/[0.04] rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span className="text-[#60A5FA] font-bold text-xs">3</span>
                           </div>
                           <div>
-                            <h4 className="font-heading text-[#f4f2ec] font-medium">Preview & Export</h4>
-                            <p className="text-sm text-[#a8a49b]">
+                            <h4 className="font-sans text-[#F4F7FF] font-medium">Preview & Export</h4>
+                            <p className="text-sm text-[#9FB0CC]">
                               See live changes, test responsiveness, and export your code in multiple formats
                             </p>
                           </div>
@@ -678,37 +678,37 @@ export default function CssLabsPage() {
                     </CardContent>
                   </Card>
 
-                  <Card className="rounded-[18px] border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
+                  <Card className="rounded-3xl border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] shadow-none">
                     <CardHeader>
-                      <CardTitle className="font-heading text-xl mb-4 text-[#f4f2ec]">💡 Pro Tips</CardTitle>
+                      <CardTitle className="font-sans text-xl mb-4 text-[#F4F7FF]">💡 Pro Tips</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <div className="space-y-3">
                         <div className="flex items-start gap-3">
-                          <Lightbulb className="h-5 w-5 text-[#f2b33d] mt-0.5 flex-shrink-0" />
+                          <Lightbulb className="h-5 w-5 text-[#60A5FA] mt-0.5 flex-shrink-0" />
                           <div>
-                            <h4 className="font-heading text-[#f4f2ec] font-medium">Use Presets</h4>
-                            <p className="text-sm text-[#a8a49b]">
+                            <h4 className="font-sans text-[#F4F7FF] font-medium">Use Presets</h4>
+                            <p className="text-sm text-[#9FB0CC]">
                               Start with built-in layouts to understand common patterns
                             </p>
                           </div>
                         </div>
                         
                         <div className="flex items-start gap-3">
-                          <Lightbulb className="h-5 w-5 text-[#f2b33d] mt-0.5 flex-shrink-0" />
+                          <Lightbulb className="h-5 w-5 text-[#60A5FA] mt-0.5 flex-shrink-0" />
                           <div>
-                            <h4 className="font-heading text-[#f4f2ec] font-medium">Experiment Freely</h4>
-                            <p className="text-sm text-[#a8a49b]">
+                            <h4 className="font-sans text-[#F4F7FF] font-medium">Experiment Freely</h4>
+                            <p className="text-sm text-[#9FB0CC]">
                               Use undo/redo to try different configurations without losing progress
                             </p>
                           </div>
                         </div>
                         
                         <div className="flex items-start gap-3">
-                          <Lightbulb className="h-5 w-5 text-[#f2b33d] mt-0.5 flex-shrink-0" />
+                          <Lightbulb className="h-5 w-5 text-[#60A5FA] mt-0.5 flex-shrink-0" />
                           <div>
-                            <h4 className="font-heading text-[#f4f2ec] font-medium">Test Responsiveness</h4>
-                            <p className="text-sm text-[#a8a49b]">
+                            <h4 className="font-sans text-[#F4F7FF] font-medium">Test Responsiveness</h4>
+                            <p className="text-sm text-[#9FB0CC]">
                               Switch between viewport sizes to ensure your layout works on all devices
                             </p>
                           </div>
@@ -718,15 +718,15 @@ export default function CssLabsPage() {
                   </Card>
                 </div>
 
-                <Card className="rounded-[18px] border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
+                <Card className="rounded-3xl border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] shadow-none">
                   <CardHeader>
-                    <CardTitle className="font-heading text-xl mb-4 text-[#f4f2ec]">🔧 Advanced Features</CardTitle>
+                    <CardTitle className="font-sans text-xl mb-4 text-[#F4F7FF]">🔧 Advanced Features</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="grid md:grid-cols-2 gap-6">
                       <div className="space-y-3">
-                        <h4 className="font-heading text-[#f4f2ec] font-medium">Code Generation</h4>
-                        <ul className="space-y-1 text-sm text-[#a8a49b]">
+                        <h4 className="font-sans text-[#F4F7FF] font-medium">Code Generation</h4>
+                        <ul className="space-y-1 text-sm text-[#9FB0CC]">
                           <li>• Clean HTML structure generation</li>
                           <li>• Optimized CSS code output</li>
                           <li>• Tailwind CSS class generation</li>
@@ -735,8 +735,8 @@ export default function CssLabsPage() {
                       </div>
                       
                       <div className="space-y-3">
-                        <h4 className="font-heading text-[#f4f2ec] font-medium">Export Options</h4>
-                        <ul className="space-y-1 text-sm text-[#a8a49b]">
+                        <h4 className="font-sans text-[#F4F7FF] font-medium">Export Options</h4>
+                        <ul className="space-y-1 text-sm text-[#9FB0CC]">
                           <li>• CodePen integration</li>
                           <li>• JSFiddle submission</li>
                           <li>• ZIP file download</li>
@@ -745,8 +745,8 @@ export default function CssLabsPage() {
                       </div>
                       
                       <div className="space-y-3">
-                        <h4 className="font-heading text-[#f4f2ec] font-medium">State Management</h4>
-                        <ul className="space-y-1 text-sm text-[#a8a49b]">
+                        <h4 className="font-sans text-[#F4F7FF] font-medium">State Management</h4>
+                        <ul className="space-y-1 text-sm text-[#9FB0CC]">
                           <li>• 50-state history stack</li>
                           <li>• localStorage persistence</li>
                           <li>• Configuration import/export</li>
@@ -755,8 +755,8 @@ export default function CssLabsPage() {
                       </div>
                       
                       <div className="space-y-3">
-                        <h4 className="font-heading text-[#f4f2ec] font-medium">Accessibility</h4>
-                        <ul className="space-y-1 text-sm text-[#a8a49b]">
+                        <h4 className="font-sans text-[#F4F7FF] font-medium">Accessibility</h4>
+                        <ul className="space-y-1 text-sm text-[#9FB0CC]">
                           <li>• ARIA attribute generation</li>
                           <li>• Keyboard navigation</li>
                           <li>• Screen reader support</li>

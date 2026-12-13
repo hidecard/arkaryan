@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ExperiencePage() {
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#141412] font-body text-[#f4f2ec]">
+    <div className="min-h-screen overflow-x-clip bg-[#050B1E] font-sans text-[#F4F7FF]">
       <Navigation />
       <main>
         <ExperienceSection />

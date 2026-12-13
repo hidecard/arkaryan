@@ -197,19 +197,19 @@ const certificationLevels = [
   {
     level: 'Bronze',
     requirements: ['Complete foundation labs', 'Basic security concepts', 'Initial assessment'],
-    color: 'border border-white/[0.13] bg-white/[0.04] text-[#f2b33d]',
+    color: 'border border-white/[0.13] bg-white/[0.04] text-[#60A5FA]',
     icon: Medal
   },
   {
     level: 'Silver',
     requirements: ['Intermediate labs completion', 'Practical skills demonstration', 'Security analysis'],
-    color: 'border border-white/[0.13] bg-white/[0.04] text-[#a8a49b]',
+    color: 'border border-white/[0.13] bg-white/[0.04] text-[#9FB0CC]',
     icon: Award
   },
   {
     level: 'Gold',
     requirements: ['Advanced mastery', 'Real-world scenarios', 'Expert-level knowledge'],
-    color: 'border border-white/[0.13] bg-white/[0.04] text-[#f2b33d]',
+    color: 'border border-white/[0.13] bg-white/[0.04] text-[#60A5FA]',
     icon: Trophy
   }
 ];
@@ -267,42 +267,42 @@ export default function SecurityLabsPage() {
   if (!mounted) return null;
 
   return (
-    <div className="min-h-screen bg-[#141412] font-body text-[#f4f2ec]">
+    <div className="min-h-screen bg-[#050B1E] font-sans text-[#F4F7FF]">
       {/* Hero Section */}
       <section className="border-b border-white/[0.13]">
 
-        <div className="preview-wrap py-[clamp(48px,7vw,88px)]">
+        <div className="preview-wrap pb-[clamp(48px,7vw,88px)] pt-28">
           <AnimatedSection>
             <div className="mb-8">
-              <Link href="/selected-work" className="mb-10 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#a8a49b] transition-colors hover:text-[#f2b33d]">
+              <Link href="/selected-work" className="mb-10 inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-[0.14em] text-[#9FB0CC] transition-colors hover:text-[#60A5FA]">
                 <ArrowLeft className="h-4 w-4" />
                 Back to Projects
               </Link>
 
-              <p className="preview-label mb-6 text-[#e8262d]">Project — Security Education</p>
+              <p className="preview-label mb-6 text-[#60A5FA]">Project — Security Education</p>
               <div className="mb-8 flex flex-wrap items-center gap-2.5">
-                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2b33d]">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">
                   Security Education
                 </Badge>
-                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2b33d]">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">
                   Interactive Learning
                 </Badge>
-                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2b33d]">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">
                   Hands-on Labs
                 </Badge>
-                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#7bc47f]">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">
                   Live Platform
                 </Badge>
               </div>
 
-              <h1 className="mb-6 font-heading text-[clamp(44px,7vw,96px)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#f4f2ec]">
+              <h1 className="mb-6 font-sans text-[clamp(44px,7vw,96px)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#F4F7FF]">
                 Security Labs Web Platform
               </h1>
 
-              <p className="mb-8 max-w-3xl text-xl leading-relaxed text-[#a8a49b]">
+              <p className="mb-8 max-w-3xl text-xl leading-relaxed text-[#9FB0CC]">
                 Security Labs is a web-based interactive learning platform designed to teach practical cybersecurity concepts through hands-on labs and curated resources.
               </p>
-              <p className="mb-8 max-w-3xl text-lg leading-relaxed text-[#a8a49b]">
+              <p className="mb-8 max-w-3xl text-lg leading-relaxed text-[#9FB0CC]">
                 It offers an immersive environment where users can experiment with real-world security vulnerabilities and understand attack and defense techniques.
                 The platform features interactive labs, a comprehensive cybersecurity roadmap, and an attractive certification system with QR verification.
               </p>
@@ -310,7 +310,7 @@ export default function SecurityLabsPage() {
               <div className="flex flex-wrap gap-4 mb-8">
                 <Button
                   size="lg"
-                  className="rounded-full bg-[#e8262d] font-mono text-xs uppercase tracking-[0.12em] text-white hover:bg-[#c4141a]"
+                  className="rounded-full bg-[#2563EB] font-sans text-xs uppercase tracking-[0.12em] text-white hover:bg-[#1D4ED8]"
                   asChild
                 >
                   <a
@@ -324,7 +324,7 @@ export default function SecurityLabsPage() {
                     <ExternalLink className="h-4 w-4" />
                   </a>
                 </Button>
-                <Badge variant="outline" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#7bc47f]">
+                <Badge variant="outline" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">
                   Live Platform
                 </Badge>
               </div>
@@ -337,12 +337,12 @@ export default function SecurityLabsPage() {
               {stats.map((stat, index) => (
                 <div
                   key={stat.label}
-                  className="rounded-[18px] border border-white/[0.13] bg-[#1d1d1a] p-4 text-center transition-colors duration-300 hover:border-[#f2b33d]/60"
+                  className="rounded-3xl border border-white/[0.13] bg-[#0A1633] p-4 text-center transition-colors duration-300 hover:border-[#60A5FA]/60"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  <stat.icon className="mx-auto mb-2 h-6 w-6 text-[#f2b33d]" />
-                  <div className="font-heading text-2xl font-bold text-[#f4f2ec]">{stat.value}</div>
-                  <div className="text-xs text-[#8a867e]">{stat.label}</div>
+                  <stat.icon className="mx-auto mb-2 h-6 w-6 text-[#60A5FA]" />
+                  <div className="font-sans text-2xl font-bold text-[#F4F7FF]">{stat.value}</div>
+                  <div className="text-xs text-[#9FB0CC]">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -351,17 +351,17 @@ export default function SecurityLabsPage() {
       </section>
 
       {/* Navigation Tabs */}
-      <section className="sticky top-[76px] z-40 border-b border-white/[0.13] bg-[#141412]/90 backdrop-blur">
+      <section className="sticky top-24 z-40 border-b border-white/[0.13] bg-[#050B1E]/90 backdrop-blur">
         <div className="preview-wrap">
           <div className="flex gap-4 overflow-x-auto pr-6 pt-4 sm:gap-8">
             {['overview', 'features', 'roadmap', 'certification', 'technology'].map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`whitespace-nowrap border-b-2 pb-3 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors sm:text-xs ${
+                className={`whitespace-nowrap border-b-2 pb-3 font-sans text-[11px] uppercase tracking-[0.14em] transition-colors sm:text-xs ${
                   activeTab === tab
-                    ? 'border-[#f2b33d] text-[#f2b33d]'
-                    : 'border-transparent text-[#a8a49b] hover:text-[#f4f2ec]'
+                    ? 'border-[#60A5FA] text-[#60A5FA]'
+                    : 'border-transparent text-[#9FB0CC] hover:text-[#F4F7FF]'
                 }`}
               >
                 {tab}
@@ -378,17 +378,17 @@ export default function SecurityLabsPage() {
           {activeTab === 'overview' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
+                <Card className="border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] rounded-3xl shadow-none">
                   <CardHeader>
-                    <CardTitle className="font-heading text-[#f4f2ec] text-2xl mb-4">Platform Overview</CardTitle>
+                    <CardTitle className="font-sans text-[#F4F7FF] text-2xl mb-4">Platform Overview</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <p className="text-[#a8a49b] leading-relaxed">
+                    <p className="text-[#9FB0CC] leading-relaxed">
                       Security Labs Web Platform is a comprehensive educational platform designed to bridge the gap between theoretical cybersecurity knowledge
                       and practical, hands-on experience. Built with modern web technologies, the platform provides an interactive environment where learners
                       can safely experiment with real-world security vulnerabilities in a controlled setting.
                     </p>
-                    <p className="text-[#a8a49b] leading-relaxed">
+                    <p className="text-[#9FB0CC] leading-relaxed">
                       The platform features a structured learning approach with interactive labs covering SQL injection, CORS misconfigurations, XSS,
                       and many other security topics. Each lab provides detailed explanations, attack simulations, defense strategies, and real-world
                       examples to ensure comprehensive understanding. The certification system offers verifiable credentials that can significantly
@@ -397,21 +397,21 @@ export default function SecurityLabsPage() {
                   </CardContent>
                 </Card>
 
-                <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
+                <Card className="border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] rounded-3xl shadow-none">
                   <CardHeader>
-                    <CardTitle className="font-heading text-[#f4f2ec] text-2xl mb-4">🎯 Key Features</CardTitle>
+                    <CardTitle className="font-sans text-[#F4F7FF] text-2xl mb-4">🎯 Key Features</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-6">
                       {features.slice(0, 3).map((feature, index) => (
                         <div key={index} className="flex items-start gap-4">
-                          <div className="w-12 h-12 border border-white/[0.13] bg-white/[0.04] rounded-[18px] flex items-center justify-center flex-shrink-0">
-                            <feature.icon className="h-6 w-6 text-[#e8262d]" />
+                          <div className="w-12 h-12 border border-white/[0.13] bg-white/[0.04] rounded-3xl flex items-center justify-center flex-shrink-0">
+                            <feature.icon className="h-6 w-6 text-[#60A5FA]" />
                           </div>
                           <div>
-                            <h3 className="font-heading text-[#f4f2ec] font-semibold mb-2">{feature.title}</h3>
-                            <p className="text-[#a8a49b] mb-2">{feature.description}</p>
-                            <ul className="space-y-1 text-sm text-[#a8a49b]">
+                            <h3 className="font-sans text-[#F4F7FF] font-semibold mb-2">{feature.title}</h3>
+                            <p className="text-[#9FB0CC] mb-2">{feature.description}</p>
+                            <ul className="space-y-1 text-sm text-[#9FB0CC]">
                               {feature.details.slice(0, 3).map((detail, detailIndex) => (
                                 <li key={detailIndex}>• {detail}</li>
                               ))}
@@ -430,24 +430,24 @@ export default function SecurityLabsPage() {
           {activeTab === 'features' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="mb-8 font-heading text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#f4f2ec]">Comprehensive Feature Set</h2>
+                <h2 className="mb-8 font-sans text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#F4F7FF]">Comprehensive Feature Set</h2>
                 <div className="grid md:grid-cols-2 gap-8">
                   {features.map((feature, index) => (
                     <AnimatedCard key={index} delay={index * 100}>
-                      <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none h-full hover:border-[#f2b33d]/60 transition-all duration-300">
+                      <Card className="border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] rounded-3xl shadow-none h-full hover:border-[#60A5FA]/60 transition-all duration-300">
                         <CardHeader>
-                          <div className="w-12 h-12 border border-white/[0.13] bg-white/[0.04] rounded-[18px] flex items-center justify-center mb-4">
-                            <feature.icon className="h-6 w-6 text-[#e8262d]" />
+                          <div className="w-12 h-12 border border-white/[0.13] bg-white/[0.04] rounded-3xl flex items-center justify-center mb-4">
+                            <feature.icon className="h-6 w-6 text-[#60A5FA]" />
                           </div>
-                          <CardTitle className="font-heading text-[#f4f2ec] text-xl">{feature.title}</CardTitle>
-                          <CardDescription className="text-[#a8a49b]">{feature.description}</CardDescription>
+                          <CardTitle className="font-sans text-[#F4F7FF] text-xl">{feature.title}</CardTitle>
+                          <CardDescription className="text-[#9FB0CC]">{feature.description}</CardDescription>
                         </CardHeader>
                         <CardContent>
                           <ul className="space-y-2">
                             {feature.details.map((detail, detailIndex) => (
                               <li key={detailIndex} className="flex items-start gap-2 text-sm">
-                                <div className="w-1.5 h-1.5 bg-[#e8262d] rounded-full mt-2 flex-shrink-0"></div>
-                                <span className="text-[#a8a49b]">{detail}</span>
+                                <div className="w-1.5 h-1.5 bg-[#2563EB] rounded-full mt-2 flex-shrink-0"></div>
+                                <span className="text-[#9FB0CC]">{detail}</span>
                               </li>
                             ))}
                           </ul>
@@ -464,28 +464,28 @@ export default function SecurityLabsPage() {
           {activeTab === 'roadmap' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="mb-8 font-heading text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#f4f2ec]">Cybersecurity Learning Roadmap</h2>
+                <h2 className="mb-8 font-sans text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#F4F7FF]">Cybersecurity Learning Roadmap</h2>
                 <div className="space-y-6">
                   {learningPath.map((level, index) => (
                     <AnimatedCard key={index} delay={index * 100}>
-                      <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
+                      <Card className="border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] rounded-3xl shadow-none">
                         <CardContent className="pt-6">
                           <div className="flex items-start gap-4">
-                            <div className="w-12 h-12 border border-white/[0.13] bg-white/[0.04] rounded-[18px] flex items-center justify-center flex-shrink-0">
-                              <level.icon className="h-6 w-6 text-[#e8262d]" />
+                            <div className="w-12 h-12 border border-white/[0.13] bg-white/[0.04] rounded-3xl flex items-center justify-center flex-shrink-0">
+                              <level.icon className="h-6 w-6 text-[#60A5FA]" />
                             </div>
                             <div className="flex-grow">
                               <div className="flex items-center gap-3 mb-3">
-                                <h3 className="font-heading text-[#f4f2ec] font-semibold text-lg">{level.level}</h3>
-                                <Badge variant="secondary" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#a8a49b]">{level.difficulty}</Badge>
-                                <Badge variant="outline" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#a8a49b]">{level.duration}</Badge>
+                                <h3 className="font-sans text-[#F4F7FF] font-semibold text-lg">{level.level}</h3>
+                                <Badge variant="secondary" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#9FB0CC]">{level.difficulty}</Badge>
+                                <Badge variant="outline" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#9FB0CC]">{level.duration}</Badge>
                               </div>
                               <div className="space-y-2">
                                 <h4 className="font-medium">Topics Covered:</h4>
                                 <div className="grid md:grid-cols-3 gap-2">
                                   {level.topics.map((topic, topicIndex) => (
-                                    <div key={topicIndex} className="flex items-center gap-2 rounded-[18px] border border-white/[0.13] bg-white/[0.04] p-2">
-                                      <CheckCircle className="h-4 w-4 text-[#7bc47f]" />
+                                    <div key={topicIndex} className="flex items-center gap-2 rounded-3xl border border-white/[0.13] bg-white/[0.04] p-2">
+                                      <CheckCircle className="h-4 w-4 text-[#60A5FA]" />
                                       <span className="text-sm">{topic}</span>
                                     </div>
                                   ))}
@@ -499,15 +499,15 @@ export default function SecurityLabsPage() {
                   ))}
                 </div>
 
-                <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
+                <Card className="border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] rounded-3xl shadow-none">
                   <CardHeader>
-                    <CardTitle className="font-heading text-[#f4f2ec] text-xl mb-4">📚 Learning Resources</CardTitle>
+                    <CardTitle className="font-sans text-[#F4F7FF] text-xl mb-4">📚 Learning Resources</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="grid md:grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <h4 className="font-medium">Content Types</h4>
-                        <ul className="space-y-1 text-sm text-[#a8a49b]">
+                        <ul className="space-y-1 text-sm text-[#9FB0CC]">
                           <li>• Interactive articles and tutorials</li>
                           <li>• Hands-on lab exercises</li>
                           <li>• Video demonstrations</li>
@@ -517,7 +517,7 @@ export default function SecurityLabsPage() {
                       </div>
                       <div className="space-y-2">
                         <h4 className="font-medium">Skill Development</h4>
-                        <ul className="space-y-1 text-sm text-[#a8a49b]">
+                        <ul className="space-y-1 text-sm text-[#9FB0CC]">
                           <li>• Practical attack techniques</li>
                           <li>• Defense strategies implementation</li>
                           <li>• Security tool usage</li>
@@ -536,28 +536,28 @@ export default function SecurityLabsPage() {
           {activeTab === 'certification' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="mb-8 font-heading text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#f4f2ec]">Certification System</h2>
+                <h2 className="mb-8 font-sans text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#F4F7FF]">Certification System</h2>
 
-                <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
+                <Card className="border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] rounded-3xl shadow-none">
                   <CardHeader>
-                    <CardTitle className="font-heading text-[#f4f2ec] text-xl mb-4">🏆 Professional Certification Levels</CardTitle>
+                    <CardTitle className="font-sans text-[#F4F7FF] text-xl mb-4">🏆 Professional Certification Levels</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-6">
                       {certificationLevels.map((cert, index) => (
                         <AnimatedCard key={index} delay={index * 100}>
-                          <div className="flex items-start gap-4 rounded-[18px] border border-white/[0.13] bg-white/[0.04] p-4">
-                            <div className={`w-12 h-12 ${cert.color} rounded-[18px] flex items-center justify-center flex-shrink-0`}>
+                          <div className="flex items-start gap-4 rounded-3xl border border-white/[0.13] bg-white/[0.04] p-4">
+                            <div className={`w-12 h-12 ${cert.color} rounded-3xl flex items-center justify-center flex-shrink-0`}>
                               <cert.icon className="h-6 w-6" />
                             </div>
                             <div className="flex-grow">
-                              <h3 className="font-heading text-[#f4f2ec] font-semibold text-lg mb-2">{cert.level} Level</h3>
+                              <h3 className="font-sans text-[#F4F7FF] font-semibold text-lg mb-2">{cert.level} Level</h3>
                               <div className="space-y-2">
                                 <h4 className="font-medium text-sm">Requirements:</h4>
                                 <ul className="space-y-1">
                                   {cert.requirements.map((req, reqIndex) => (
-                                    <li key={reqIndex} className="flex items-center gap-2 text-sm text-[#a8a49b]">
-                                      <CheckCircle className="h-3 w-3 text-[#7bc47f]" />
+                                    <li key={reqIndex} className="flex items-center gap-2 text-sm text-[#9FB0CC]">
+                                      <CheckCircle className="h-3 w-3 text-[#60A5FA]" />
                                       <span>{req}</span>
                                     </li>
                                   ))}
@@ -572,39 +572,39 @@ export default function SecurityLabsPage() {
                 </Card>
 
                 <div className="grid md:grid-cols-2 gap-6">
-                  <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
+                  <Card className="border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] rounded-3xl shadow-none">
                     <CardHeader>
-                      <CardTitle className="font-heading text-[#f4f2ec] text-xl mb-4">✨ Certification Features</CardTitle>
+                      <CardTitle className="font-sans text-[#F4F7FF] text-xl mb-4">✨ Certification Features</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <ul className="space-y-3">
                         <div className="flex items-center gap-3">
-                          <QrCode className="h-5 w-5 text-[#f2b33d]" />
+                          <QrCode className="h-5 w-5 text-[#60A5FA]" />
                           <span>QR code verification for authenticity</span>
                         </div>
                         <div className="flex items-center gap-3">
-                          <Share2 className="h-5 w-5 text-[#7bc47f]" />
+                          <Share2 className="h-5 w-5 text-[#60A5FA]" />
                           <span>LinkedIn-friendly shareable certificates</span>
                         </div>
                         <div className="flex items-center gap-3">
-                          <Hash className="h-5 w-5 text-[#f2b33d]" />
+                          <Hash className="h-5 w-5 text-[#60A5FA]" />
                           <span>Custom certificate ID generation</span>
                         </div>
                         <div className="flex items-center gap-3">
-                          <Briefcase className="h-5 w-5 text-[#f2b33d]" />
+                          <Briefcase className="h-5 w-5 text-[#60A5FA]" />
                           <span>Huge career benefits for learners</span>
                         </div>
                       </ul>
                     </CardContent>
                   </Card>
 
-                  <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
+                  <Card className="border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] rounded-3xl shadow-none">
                     <CardHeader>
-                      <CardTitle className="font-heading text-[#f4f2ec] text-xl mb-4">🎯 Career Advancement</CardTitle>
+                      <CardTitle className="font-sans text-[#F4F7FF] text-xl mb-4">🎯 Career Advancement</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <div className="space-y-3 text-sm">
-                        <p className="text-[#a8a49b]">
+                        <p className="text-[#9FB0CC]">
                           Professional certifications that significantly boost career opportunities in cybersecurity:
                         </p>
                         <ul className="space-y-2">
@@ -626,38 +626,38 @@ export default function SecurityLabsPage() {
           {activeTab === 'technology' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="mb-8 font-heading text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#f4f2ec]">🛠️ Technology Stack</h2>
-                <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
+                <h2 className="mb-8 font-sans text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#F4F7FF]">🛠️ Technology Stack</h2>
+                <Card className="border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] rounded-3xl shadow-none">
                   <CardContent className="pt-6">
                     <div className="space-y-4">
                       {techStack.map((item, index) => (
-                        <div key={index} className="flex items-center justify-between rounded-[18px] border border-white/[0.13] bg-white/[0.04] p-3">
+                        <div key={index} className="flex items-center justify-between rounded-3xl border border-white/[0.13] bg-white/[0.04] p-3">
                           <div className="flex items-center gap-3">
-                            <div className="w-2 h-2 bg-[#e8262d] rounded-full"></div>
-                            <span className="font-medium text-[#a8a49b]">{item.category}</span>
+                            <div className="w-2 h-2 bg-[#2563EB] rounded-full"></div>
+                            <span className="font-medium text-[#9FB0CC]">{item.category}</span>
                           </div>
-                          <Badge variant="secondary" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#a8a49b]">{item.technology}</Badge>
+                          <Badge variant="secondary" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#9FB0CC]">{item.technology}</Badge>
                         </div>
                       ))}
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
+                <Card className="border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] rounded-3xl shadow-none">
                   <CardHeader>
-                    <CardTitle className="font-heading text-[#f4f2ec] text-2xl mb-4">Project Architecture</CardTitle>
+                    <CardTitle className="font-sans text-[#F4F7FF] text-2xl mb-4">Project Architecture</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="border border-white/[0.13] bg-[#101010] p-4 rounded-[18px] font-mono text-sm overflow-x-auto">
+                    <div className="border border-white/[0.13] bg-[#050B1E] p-4 rounded-3xl font-mono text-sm overflow-x-auto">
                       <pre>{projectStructure}</pre>
                     </div>
                   </CardContent>
                 </Card>
 
                 <div className="grid md:grid-cols-2 gap-6">
-                  <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
+                  <Card className="border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] rounded-3xl shadow-none">
                     <CardHeader>
-                      <CardTitle className="font-heading text-[#f4f2ec] text-xl mb-4">Frontend Architecture</CardTitle>
+                      <CardTitle className="font-sans text-[#F4F7FF] text-xl mb-4">Frontend Architecture</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <ul className="space-y-2 text-sm">
@@ -670,9 +670,9 @@ export default function SecurityLabsPage() {
                     </CardContent>
                   </Card>
 
-                  <Card className="border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] rounded-[18px] shadow-none">
+                  <Card className="border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] rounded-3xl shadow-none">
                     <CardHeader>
-                      <CardTitle className="font-heading text-[#f4f2ec] text-xl mb-4">Backend & Data</CardTitle>
+                      <CardTitle className="font-sans text-[#F4F7FF] text-xl mb-4">Backend & Data</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <ul className="space-y-2 text-sm">

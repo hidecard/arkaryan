@@ -5,12 +5,12 @@ import { ArrowUp } from 'lucide-react';
 
 const navLinks = [
   { href: '/about', label: 'About' },
-  { href: '/selected-work', label: 'Selected work' },
+  { href: '/selected-work', label: 'Work' },
   { href: '/services', label: 'Services' },
   { href: '/experience', label: 'Experience' },
   { href: '/skills', label: 'Skills' },
-  { href: '/contact', label: 'Contact' },
   { href: '/blog', label: 'Blog' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 const socialLinks = [
@@ -21,15 +21,16 @@ const socialLinks = [
 ];
 
 const linkClassName =
-  'inline-flex min-h-[44px] items-center transition-colors hover:text-[#f2b33d]';
+  'inline-flex min-h-[44px] items-center rounded-full px-2 text-sm font-medium text-[#9FB0CC] transition-colors hover:text-white';
 
 export default function SiteFooter() {
   return (
-    <footer className="border-t border-white/[0.13] bg-[#141412] text-[#a8a49b]">
-      <div className="preview-wrap py-8 font-mono text-[11px] font-medium uppercase tracking-[0.14em]">
-        <div className="flex flex-col gap-2 min-[761px]:flex-row min-[761px]:items-start min-[761px]:justify-between min-[761px]:gap-10">
+    <footer className="relative overflow-hidden border-t border-white/[0.08] bg-[#050B1E] text-[#F4F7FF]">
+      <div aria-hidden="true" className="topo-dark pointer-events-none absolute inset-0" />
+      <div className="preview-wrap relative py-10 sm:py-12">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
           <nav aria-label="Footer">
-            <ul className="flex flex-wrap gap-x-6">
+            <ul className="flex flex-wrap gap-x-3">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} aria-label={link.label} className={linkClassName}>
@@ -40,7 +41,7 @@ export default function SiteFooter() {
             </ul>
           </nav>
           <nav aria-label="Social links">
-            <ul className="flex flex-wrap gap-x-6">
+            <ul className="flex flex-wrap gap-x-3">
               {socialLinks.map((link) => (
                 <li key={link.href}>
                   <a
@@ -59,17 +60,16 @@ export default function SiteFooter() {
           </nav>
         </div>
 
-        <div className="mt-4 flex flex-col gap-5 border-t border-white/[0.13] pt-6 min-[761px]:flex-row min-[761px]:items-center min-[761px]:justify-between">
-          <p>© 2026 Arkar Yan. All rights reserved.</p>
-          <p className="text-[#8a867e]">Full-Stack &amp; AI Product Engineer</p>
+        <div className="mt-6 flex flex-col gap-3 border-t border-white/[0.08] pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-[#9FB0CC]">© 2026 Arkar Yan</p>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             aria-label="Back to top"
-            className="flex min-h-[44px] w-fit items-center gap-2 font-semibold text-[#f4f2ec] transition-colors hover:text-[#f2b33d]"
+            className="inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full border border-white/10 px-4 text-sm font-semibold text-[#F4F7FF] transition-colors hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white"
           >
             Back to top
-            <ArrowUp className="h-4 w-4 text-[#e8262d]" aria-hidden="true" />
+            <ArrowUp className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
       </div>

@@ -313,45 +313,45 @@ export default function DWMBlurGlassPage() {
   if (!mounted) return null;
 
   return (
-    <div className="min-h-screen bg-[#141412] font-body text-[#f4f2ec]">
+    <div className="min-h-screen bg-[#050B1E] font-sans text-[#F4F7FF]">
       {/* Hero Section */}
-      <section className="border-b border-white/[0.13] bg-[#141412]">
+      <section className="border-b border-white/[0.13] bg-[#050B1E]">
         
-        <div className="preview-wrap py-[clamp(48px,7vw,88px)]">
+        <div className="preview-wrap pb-[clamp(48px,7vw,88px)] pt-28">
           <AnimatedSection>
             <div className="mb-8">
               <Link href="/selected-work">
-                <Button variant="ghost" className="mb-8 h-auto bg-transparent px-0 font-mono text-[11px] uppercase tracking-[0.14em] text-[#a8a49b] hover:bg-transparent hover:text-[#f2b33d]">
+                <Button variant="ghost" className="mb-8 h-auto bg-transparent px-0 font-sans text-[11px] uppercase tracking-[0.14em] text-[#9FB0CC] hover:bg-transparent hover:text-[#60A5FA]">
                   <ArrowLeft className="mr-2 h-4 w-4" />
                   Back to Projects
                 </Button>
               </Link>
               
               <div className="flex flex-wrap items-center gap-4 mb-6">
-                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2b33d]">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">
                   Windows Utility
                 </Badge>
-                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2b33d]">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">
                   Open Source
                 </Badge>
-                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2b33d]">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">
                   Free Software
                 </Badge>
-                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#7bc47f]">
+                <Badge className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">
                   Aero Glass
                 </Badge>
               </div>
               
-              <p className="preview-label mb-5 text-[#e8262d]">Project — Windows Utility</p>
-              <h1 className="mb-6 font-heading text-[clamp(44px,7vw,96px)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#f4f2ec]">
+              <p className="preview-label mb-5 text-[#60A5FA]">Project — Windows Utility</p>
+              <h1 className="mb-6 font-sans text-[clamp(44px,7vw,96px)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#F4F7FF]">
                 DWMBlurGlass
               </h1>
               
-              <p className="text-xl text-[#a8a49b] mb-8 max-w-3xl leading-relaxed">
+              <p className="text-xl text-[#9FB0CC] mb-8 max-w-3xl leading-relaxed">
                 DWMBlurGlass is a free and open-source application that enables customizable blur effects for Windows title bars and borders, 
                 bringing back the classic Aero glass effect with modern enhancements.
               </p>
-              <p className="text-lg text-[#a8a49b] mb-8 max-w-3xl leading-relaxed">
+              <p className="text-lg text-[#9FB0CC] mb-8 max-w-3xl leading-relaxed">
                 This powerful utility restores the beloved Windows 7 Aero glass aesthetics while adding modern customization options, 
                 multi-language support, and automatic symbol file management for seamless integration with Windows 10 and 11.
               </p>
@@ -359,7 +359,7 @@ export default function DWMBlurGlassPage() {
               <div className="flex flex-wrap gap-4 mb-8">
                 <Button 
                   size="lg" 
-                  className="rounded-full bg-[#e8262d] font-mono text-xs uppercase tracking-[0.12em] text-white hover:bg-[#c4141a]"
+                  className="rounded-full bg-[#2563EB] font-sans text-xs uppercase tracking-[0.12em] text-white hover:bg-[#1D4ED8]"
                   asChild
                 >
                   <a 
@@ -373,7 +373,7 @@ export default function DWMBlurGlassPage() {
                     <ExternalLink className="h-4 w-4" />
                   </a>
                 </Button>
-                <Badge variant="outline" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#7bc47f]">
+                <Badge variant="outline" className="rounded-full border border-white/[0.13] bg-transparent px-3 py-1 font-sans text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">
                   Free & Open Source
                 </Badge>
               </div>
@@ -386,12 +386,12 @@ export default function DWMBlurGlassPage() {
               {stats.map((stat, index) => (
                 <div 
                   key={stat.label}
-                  className="rounded-[18px] border border-white/[0.13] bg-[#1d1d1a] p-4 text-center transition-transform duration-300 hover:scale-105"
+                  className="rounded-3xl border border-white/[0.13] bg-[#0A1633] p-4 text-center transition-transform duration-300 hover:scale-105"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  <stat.icon className="h-6 w-6 mx-auto mb-2 text-[#f2b33d]" />
-                  <div className="font-heading text-2xl font-extrabold text-[#f4f2ec]">{stat.value}</div>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#8a867e]">{stat.label}</div>
+                  <stat.icon className="h-6 w-6 mx-auto mb-2 text-[#60A5FA]" />
+                  <div className="font-sans text-2xl font-extrabold text-[#F4F7FF]">{stat.value}</div>
+                  <div className="font-sans text-[11px] uppercase tracking-[0.12em] text-[#9FB0CC]">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -400,17 +400,17 @@ export default function DWMBlurGlassPage() {
       </section>
 
       {/* Navigation Tabs */}
-      <section className="sticky top-[76px] z-40 border-b border-white/[0.13] bg-[#141412]/90 backdrop-blur">
+      <section className="sticky top-24 z-40 border-b border-white/[0.13] bg-[#050B1E]/90 backdrop-blur">
         <div className="preview-wrap">
           <div className="flex gap-4 overflow-x-auto pr-6 pt-4 sm:gap-8">
             {['overview', 'features', 'installation', 'troubleshooting'].map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`whitespace-nowrap border-b-2 pb-3 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors sm:text-xs ${
+                className={`whitespace-nowrap border-b-2 pb-3 font-sans text-[11px] uppercase tracking-[0.14em] transition-colors sm:text-xs ${
                   activeTab === tab
-                    ? 'border-[#f2b33d] text-[#f2b33d]'
-                    : 'border-transparent text-[#a8a49b] hover:text-[#f4f2ec]'
+                    ? 'border-[#60A5FA] text-[#60A5FA]'
+                    : 'border-transparent text-[#9FB0CC] hover:text-[#F4F7FF]'
                 }`}
               >
                 {tab}
@@ -427,17 +427,17 @@ export default function DWMBlurGlassPage() {
           {activeTab === 'overview' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <Card className="rounded-[18px] border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
+                <Card className="rounded-3xl border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] shadow-none">
                   <CardHeader>
-                    <CardTitle className="font-heading text-2xl mb-4 text-[#f4f2ec]">Project Overview</CardTitle>
+                    <CardTitle className="font-sans text-2xl mb-4 text-[#F4F7FF]">Project Overview</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <p className="text-[#a8a49b] leading-relaxed">
+                    <p className="text-[#9FB0CC] leading-relaxed">
                       DWMBlurGlass is a revolutionary Windows utility that brings back the classic Aero glass effect from Windows 7 while adding 
                       modern enhancements and customization options. This free and open-source application works by directly modifying the 
                       Desktop Window Manager (DWM) to apply customizable blur effects to window title bars and borders.
                     </p>
-                    <p className="text-[#a8a49b] leading-relaxed">
+                    <p className="text-[#9FB0CC] leading-relaxed">
                       Built with deep integration into Windows' visual systems, DWMBlurGlass supports both Windows 10 and Windows 11, 
                       offering features like Aero reflection effects, comprehensive color customization, multi-language support, and automatic 
                       symbol file management. The application restores the beloved glass aesthetics while maintaining compatibility 
@@ -446,21 +446,21 @@ export default function DWMBlurGlassPage() {
                   </CardContent>
                 </Card>
 
-                <Card className="rounded-[18px] border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
+                <Card className="rounded-3xl border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] shadow-none">
                   <CardHeader>
-                    <CardTitle className="font-heading text-2xl mb-4 text-[#f4f2ec]">🌟 Key Features</CardTitle>
+                    <CardTitle className="font-sans text-2xl mb-4 text-[#F4F7FF]">🌟 Key Features</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-6">
                       {features.slice(0, 3).map((feature, index) => (
                         <div key={index} className="flex items-start gap-4">
-                          <div className="w-12 h-12 border border-white/[0.13] bg-[#1d1d1a]/[0.04] rounded-lg flex items-center justify-center flex-shrink-0">
-                            <feature.icon className="h-6 w-6 text-[#f2b33d]" />
+                          <div className="w-12 h-12 border border-white/[0.13] bg-[#0A1633]/[0.04] rounded-lg flex items-center justify-center flex-shrink-0">
+                            <feature.icon className="h-6 w-6 text-[#60A5FA]" />
                           </div>
                           <div>
-                            <h3 className="font-heading text-[#f4f2ec] font-semibold mb-2">{feature.title}</h3>
-                            <p className="text-[#a8a49b] mb-2">{feature.description}</p>
-                            <ul className="space-y-1 text-sm text-[#a8a49b]">
+                            <h3 className="font-sans text-[#F4F7FF] font-semibold mb-2">{feature.title}</h3>
+                            <p className="text-[#9FB0CC] mb-2">{feature.description}</p>
+                            <ul className="space-y-1 text-sm text-[#9FB0CC]">
                               {feature.details.slice(0, 3).map((detail, detailIndex) => (
                                 <li key={detailIndex}>• {detail}</li>
                               ))}
@@ -479,24 +479,24 @@ export default function DWMBlurGlassPage() {
           {activeTab === 'features' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="mb-8 font-heading text-[clamp(32px,4vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#f4f2ec]">Complete Feature Set</h2>
+                <h2 className="mb-8 font-sans text-[clamp(32px,4vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#F4F7FF]">Complete Feature Set</h2>
                 <div className="grid md:grid-cols-2 gap-8">
                   {features.map((feature, index) => (
                     <AnimatedCard key={index} delay={index * 100}>
-                      <Card className="h-full rounded-[18px] border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none transition-colors hover:border-[#f2b33d]">
+                      <Card className="h-full rounded-3xl border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] shadow-none transition-colors hover:border-[#60A5FA]">
                         <CardHeader>
-                          <div className="w-12 h-12 border border-white/[0.13] bg-[#1d1d1a]/[0.04] rounded-lg flex items-center justify-center mb-4">
-                            <feature.icon className="h-6 w-6 text-[#f2b33d]" />
+                          <div className="w-12 h-12 border border-white/[0.13] bg-[#0A1633]/[0.04] rounded-lg flex items-center justify-center mb-4">
+                            <feature.icon className="h-6 w-6 text-[#60A5FA]" />
                           </div>
-                          <CardTitle className="font-heading text-xl text-[#f4f2ec]">{feature.title}</CardTitle>
-                          <CardDescription className="text-[#a8a49b]">{feature.description}</CardDescription>
+                          <CardTitle className="font-sans text-xl text-[#F4F7FF]">{feature.title}</CardTitle>
+                          <CardDescription className="text-[#9FB0CC]">{feature.description}</CardDescription>
                         </CardHeader>
                         <CardContent>
                           <ul className="space-y-2">
                             {feature.details.map((detail, detailIndex) => (
                               <li key={detailIndex} className="flex items-start gap-2 text-sm">
-                                <div className="w-1.5 h-1.5 bg-[#e8262d] rounded-full mt-2 flex-shrink-0"></div>
-                                <span className="text-[#a8a49b]">{detail}</span>
+                                <div className="w-1.5 h-1.5 bg-[#2563EB] rounded-full mt-2 flex-shrink-0"></div>
+                                <span className="text-[#9FB0CC]">{detail}</span>
                               </li>
                             ))}
                           </ul>
@@ -513,30 +513,30 @@ export default function DWMBlurGlassPage() {
           {activeTab === 'installation' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="mb-8 font-heading text-[clamp(32px,4vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#f4f2ec]">Installation Guide</h2>
+                <h2 className="mb-8 font-sans text-[clamp(32px,4vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#F4F7FF]">Installation Guide</h2>
                 
-                <Card className="rounded-[18px] border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
+                <Card className="rounded-3xl border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] shadow-none">
                   <CardHeader>
-                    <CardTitle className="font-heading text-xl mb-4 text-[#f4f2ec]">⚠️ Important Requirements</CardTitle>
+                    <CardTitle className="font-sans text-xl mb-4 text-[#F4F7FF]">⚠️ Important Requirements</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-4">
-                      <div className="flex items-center gap-3 p-4 bg-[#1d1d1a]/[0.04] rounded-lg border border-white/[0.13]">
-                        <AlertTriangle className="h-5 w-5 text-[#f2b33d]" />
+                      <div className="flex items-center gap-3 p-4 bg-[#0A1633]/[0.04] rounded-lg border border-white/[0.13]">
+                        <AlertTriangle className="h-5 w-5 text-[#60A5FA]" />
                         <div>
-                          <h4 className="font-heading font-medium text-[#f2b33d]">Directory Restriction</h4>
-                          <p className="text-sm text-[#f2b33d]">
+                          <h4 className="font-sans font-medium text-[#60A5FA]">Directory Restriction</h4>
+                          <p className="text-sm text-[#60A5FA]">
                             Due to DWM security restrictions, the application must be placed outside user directories (not in C:\Users\ or subdirectories)
                           </p>
                         </div>
                       </div>
                       <div className="grid md:grid-cols-2 gap-4">
                         {systemRequirements.map((req, index) => (
-                          <div key={index} className="flex items-center gap-3 p-3 border border-white/[0.13] bg-[#1d1d1a]/[0.04] rounded-lg">
+                          <div key={index} className="flex items-center gap-3 p-3 border border-white/[0.13] bg-[#0A1633]/[0.04] rounded-lg">
                             {req.supported ? (
-                              <CheckCircle className="h-5 w-5 text-[#7bc47f]" />
+                              <CheckCircle className="h-5 w-5 text-[#60A5FA]" />
                             ) : (
-                              <AlertCircle className="h-5 w-5 text-[#e8262d]" />
+                              <AlertCircle className="h-5 w-5 text-[#60A5FA]" />
                             )}
                             <span className="text-sm">{req.requirement}</span>
                           </div>
@@ -549,21 +549,21 @@ export default function DWMBlurGlassPage() {
                 <div className="space-y-6">
                   {installationSteps.map((step, index) => (
                     <AnimatedCard key={index} delay={index * 100}>
-                      <Card className="rounded-[18px] border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
+                      <Card className="rounded-3xl border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] shadow-none">
                         <CardContent className="pt-6">
                           <div className="flex items-start gap-4">
-                            <div className="w-12 h-12 border border-white/[0.13] bg-[#1d1d1a]/[0.04] rounded-lg flex items-center justify-center flex-shrink-0">
-                              <step.icon className="h-6 w-6 text-[#f2b33d]" />
+                            <div className="w-12 h-12 border border-white/[0.13] bg-[#0A1633]/[0.04] rounded-lg flex items-center justify-center flex-shrink-0">
+                              <step.icon className="h-6 w-6 text-[#60A5FA]" />
                             </div>
                             <div className="flex-grow">
-                              <h3 className="font-heading text-[#f4f2ec] font-semibold text-lg mb-2">Step {index + 1}: {step.step}</h3>
-                              <p className="text-[#a8a49b] mb-3">{step.description}</p>
+                              <h3 className="font-sans text-[#F4F7FF] font-semibold text-lg mb-2">Step {index + 1}: {step.step}</h3>
+                              <p className="text-[#9FB0CC] mb-3">{step.description}</p>
                               <div className="space-y-2">
-                                <h4 className="font-heading text-[#f4f2ec] font-medium text-sm">Details:</h4>
+                                <h4 className="font-sans text-[#F4F7FF] font-medium text-sm">Details:</h4>
                                 <ul className="space-y-1">
                                   {step.details.map((detail, detailIndex) => (
-                                    <li key={detailIndex} className="flex items-center gap-2 text-sm text-[#a8a49b]">
-                                      <ChevronRight className="h-3 w-3 text-[#f2b33d]" />
+                                    <li key={detailIndex} className="flex items-center gap-2 text-sm text-[#9FB0CC]">
+                                      <ChevronRight className="h-3 w-3 text-[#60A5FA]" />
                                       <span>{detail}</span>
                                     </li>
                                   ))}
@@ -584,25 +584,25 @@ export default function DWMBlurGlassPage() {
           {activeTab === 'troubleshooting' && (
             <AnimatedSection delay={400}>
               <div className="space-y-8">
-                <h2 className="mb-8 font-heading text-[clamp(32px,4vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#f4f2ec]">Troubleshooting Guide</h2>
+                <h2 className="mb-8 font-sans text-[clamp(32px,4vw,44px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#F4F7FF]">Troubleshooting Guide</h2>
                 
                 <div className="space-y-6">
                   {troubleshooting.map((item, index) => (
                     <AnimatedCard key={index} delay={index * 100}>
-                      <Card className="rounded-[18px] border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
+                      <Card className="rounded-3xl border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] shadow-none">
                         <CardContent className="pt-6">
                           <div className="flex items-start gap-4">
-                            <div className="w-12 h-12 border border-white/[0.13] bg-[#1d1d1a]/[0.04] rounded-lg flex items-center justify-center flex-shrink-0">
-                              <item.icon className="h-6 w-6 text-[#f2b33d]" />
+                            <div className="w-12 h-12 border border-white/[0.13] bg-[#0A1633]/[0.04] rounded-lg flex items-center justify-center flex-shrink-0">
+                              <item.icon className="h-6 w-6 text-[#60A5FA]" />
                             </div>
                             <div className="flex-grow">
-                              <h3 className="font-heading text-[#f4f2ec] font-semibold text-lg mb-2">{item.issue}</h3>
+                              <h3 className="font-sans text-[#F4F7FF] font-semibold text-lg mb-2">{item.issue}</h3>
                               <div className="space-y-2">
-                                <h4 className="font-heading text-[#f4f2ec] font-medium text-sm">Solutions:</h4>
+                                <h4 className="font-sans text-[#F4F7FF] font-medium text-sm">Solutions:</h4>
                                 <ul className="space-y-1">
                                   {item.solutions.map((solution, solutionIndex) => (
-                                    <li key={solutionIndex} className="flex items-center gap-2 text-sm text-[#a8a49b]">
-                                      <CheckCircle className="h-3 w-3 text-[#7bc47f]" />
+                                    <li key={solutionIndex} className="flex items-center gap-2 text-sm text-[#9FB0CC]">
+                                      <CheckCircle className="h-3 w-3 text-[#60A5FA]" />
                                       <span>{solution}</span>
                                     </li>
                                   ))}
@@ -616,19 +616,19 @@ export default function DWMBlurGlassPage() {
                   ))}
                 </div>
 
-                <Card className="rounded-[18px] border-white/[0.13] bg-[#1d1d1a] text-[#f4f2ec] shadow-none">
+                <Card className="rounded-3xl border-white/[0.13] bg-[#0A1633] text-[#F4F7FF] shadow-none">
                   <CardHeader>
-                    <CardTitle className="font-heading text-xl mb-4 text-[#f4f2ec]">📞 Support & Community</CardTitle>
+                    <CardTitle className="font-sans text-xl mb-4 text-[#F4F7FF]">📞 Support & Community</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-4">
-                      <p className="text-[#a8a49b]">
+                      <p className="text-[#9FB0CC]">
                         DWMBlurGlass is a free and open-source project. For support, bug reports, or feature requests, 
                         please visit the official repository or community forums.
                       </p>
-                      <div className="flex items-center gap-3 p-4 bg-[#1d1d1a]/[0.04] rounded-lg border border-white/[0.13]">
-                        <GlobeIcon className="h-5 w-5 text-[#f2b33d]" />
-                        <span className="text-[#f2b33d]">Visit the official website for downloads and support</span>
+                      <div className="flex items-center gap-3 p-4 bg-[#0A1633]/[0.04] rounded-lg border border-white/[0.13]">
+                        <GlobeIcon className="h-5 w-5 text-[#60A5FA]" />
+                        <span className="text-[#60A5FA]">Visit the official website for downloads and support</span>
                       </div>
                     </div>
                   </CardContent>

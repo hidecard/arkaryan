@@ -3,6 +3,21 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+  Eka-style design tokens (shared by all sections — use these, not ad-hoc hex):
+    Dark navy bg    #050B1E → #0A1633 (radial blue glow)
+    Light bg        #F7F9FC
+    Accent blue     #2563EB, hover #1D4ED8
+    Dark text       #F4F7FF, dark muted  #9FB0CC
+    Light text      #0B1B3A, light muted #5B6B82
+    Hairlines       white/8 on dark, #E2E8F0 on light
+    Radius          pill (rounded-full) / 16 (rounded-2xl) / 24 (rounded-3xl) / 32 (rounded-[32px])
+    Type            Plus Jakarta Sans (runtime <link> in layout.tsx)
+  Tailwind color utilities: bg-navy, bg-navy-2, bg-paper, bg-brand,
+  hover:bg-brand-hover, text-mist (dark muted), text-ink, text-ink-muted.
+  Texture utilities: .topo-dark / .topo-light (topographic contour lines).
+*/
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -10,6 +25,16 @@
   --font-mono: var(--font-mono);
   --font-heading: var(--font-heading);
   --font-body: var(--font-body);
+  --color-navy: #050b1e;
+  --color-navy-2: #0a1633;
+  --color-paper: #f7f9fc;
+  --color-brand: #2563eb;
+  --color-brand-hover: #1d4ed8;
+  --color-mist: #9fb0cc;
+  --color-ink: #0b1b3a;
+  --color-ink-muted: #5b6b82;
+  /* Legacy preview-* aliases, remapped to the navy/blue system so any
+     not-yet-migrated markup lands on-palette. Prefer the tokens above. */
   --color-preview-bg: var(--preview-bg);
   --color-preview-panel: var(--preview-panel);
   --color-preview-text: var(--preview-text);
@@ -48,92 +73,105 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 8px);
 }
 
 :root {
-  --font-heading: "Archivo", system-ui, sans-serif;
-  --font-body: "Archivo", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --preview-bg: #141412;
-  --preview-panel: #1d1d1a;
-  --preview-text: #f4f2ec;
-  --preview-muted: #a8a49b;
-  --preview-faint: #8a867e;
-  --preview-line: rgb(255 255 255 / 0.13);
-  --preview-red: #e8262d;
-  --preview-red-hover: #c4141a;
-  --preview-amber: #f2b33d;
-  --preview-green: #7bc47f;
-  --radius: 0.625rem;
-  --background: #141412;
-  --foreground: #f4f2ec;
-  --card: #1d1d1a;
-  --card-foreground: #f4f2ec;
-  --popover: #1d1d1a;
-  --popover-foreground: #f4f2ec;
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: rgb(255 255 255 / 0.13);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --font-heading: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --navy: #050b1e;
+  --navy-2: #0a1633;
+  --paper: #f7f9fc;
+  --brand: #2563eb;
+  --brand-hover: #1d4ed8;
+  --mist: #9fb0cc;
+  --ink: #0b1b3a;
+  --ink-muted: #5b6b82;
+  --hairline-dark: rgb(255 255 255 / 0.08);
+  --hairline-light: #e2e8f0;
+  /* Legacy preview-* aliases (see @theme note). */
+  --preview-bg: #050b1e;
+  --preview-panel: #0a1633;
+  --preview-text: #f4f7ff;
+  --preview-muted: #9fb0cc;
+  --preview-faint: #7286a8;
+  --preview-line: rgb(255 255 255 / 0.08);
+  --preview-red: #2563eb;
+  --preview-red-hover: #1d4ed8;
+  --preview-amber: #60a5fa;
+  --preview-green: #34d399;
+  --radius: 1rem;
+  /* shadcn tokens, remapped to navy/blue. The page controls light vs dark
+     per section with explicit backgrounds; these defaults are the dark set. */
+  --background: #050b1e;
+  --foreground: #f4f7ff;
+  --card: #0a1633;
+  --card-foreground: #f4f7ff;
+  --popover: #0a1633;
+  --popover-foreground: #f4f7ff;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #0a1633;
+  --secondary-foreground: #f4f7ff;
+  --muted: #0a1633;
+  --muted-foreground: #9fb0cc;
+  --accent: #12234d;
+  --accent-foreground: #f4f7ff;
+  --destructive: oklch(0.637 0.237 25.331);
+  --border: rgb(255 255 255 / 0.08);
+  --input: rgb(255 255 255 / 0.14);
+  --ring: #2563eb;
+  --chart-1: #2563eb;
+  --chart-2: #60a5fa;
+  --chart-3: #38bdf8;
+  --chart-4: #818cf8;
+  --chart-5: #34d399;
+  --sidebar: #050b1e;
+  --sidebar-foreground: #f4f7ff;
+  --sidebar-primary: #2563eb;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #0a1633;
+  --sidebar-accent-foreground: #f4f7ff;
+  --sidebar-border: rgb(255 255 255 / 0.08);
+  --sidebar-ring: #2563eb;
 }
 
 .dark {
-  --background: #141412;
-  --foreground: #f4f2ec;
-  --card: #1d1d1a;
-  --card-foreground: #f4f2ec;
-  --popover: #1d1d1a;
-  --popover-foreground: #f4f2ec;
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: #050b1e;
+  --foreground: #f4f7ff;
+  --card: #0a1633;
+  --card-foreground: #f4f7ff;
+  --popover: #0a1633;
+  --popover-foreground: #f4f7ff;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #0a1633;
+  --secondary-foreground: #f4f7ff;
+  --muted: #0a1633;
+  --muted-foreground: #9fb0cc;
+  --accent: #12234d;
+  --accent-foreground: #f4f7ff;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: rgb(255 255 255 / 0.13);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --border: rgb(255 255 255 / 0.08);
+  --input: rgb(255 255 255 / 0.14);
+  --ring: #2563eb;
+  --chart-1: #2563eb;
+  --chart-2: #60a5fa;
+  --chart-3: #38bdf8;
+  --chart-4: #818cf8;
+  --chart-5: #34d399;
+  --sidebar: #050b1e;
+  --sidebar-foreground: #f4f7ff;
+  --sidebar-primary: #2563eb;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #0a1633;
+  --sidebar-accent-foreground: #f4f7ff;
+  --sidebar-border: rgb(255 255 255 / 0.08);
+  --sidebar-ring: #2563eb;
 }
 
 @layer base {
@@ -146,23 +184,59 @@
     overflow-x: hidden;
     overflow-x: clip;
   }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     @apply bg-background text-foreground;
+    background-color: #050b1e;
     font-family: var(--font-body);
   }
   section[id] {
-    scroll-margin-top: 76px;
+    scroll-margin-top: 96px;
   }
   ::selection {
-    background: var(--preview-red);
-    color: #fff;
+    background: #2563eb;
+    color: #ffffff;
   }
   :focus-visible {
-    outline: 2px solid var(--preview-amber);
+    outline: 2px solid #2563eb;
     outline-offset: 3px;
   }
 
-  /* Preview editorial layout primitives */
+  /* Subtle scrollbar on navy. */
+  html {
+    scrollbar-color: #1e335e #050b1e;
+    scrollbar-width: thin;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050b1e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e335e;
+    border: 2px solid #050b1e;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2563eb;
+  }
+
+  /* Topographic contour texture (data-URI SVG wavy lines, low opacity).
+     Layer over a section background; keep content in a relative sibling. */
+  .topo-dark {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280' fill='none' stroke='%23FFFFFF' stroke-opacity='0.07' stroke-width='1'%3E%3Cpath d='M-20 40 C40 0 90 80 150 40 S260 0 300 40'/%3E%3Cpath d='M-20 80 C40 40 90 120 150 80 S260 40 300 80'/%3E%3Cpath d='M-20 120 C40 80 90 160 150 120 S260 80 300 120'/%3E%3Cpath d='M-20 160 C40 120 90 200 150 160 S260 120 300 160'/%3E%3Cpath d='M-20 200 C40 160 90 240 150 200 S260 160 300 200'/%3E%3Cpath d='M-20 240 C40 200 90 280 150 240 S260 200 300 240'/%3E%3Cpath d='M-20 280 C40 240 90 320 150 280 S260 240 300 280'/%3E%3C/svg%3E");
+    background-size: 280px 280px;
+  }
+  .topo-light {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280' fill='none' stroke='%232563EB' stroke-opacity='0.08' stroke-width='1'%3E%3Cpath d='M-20 40 C40 0 90 80 150 40 S260 0 300 40'/%3E%3Cpath d='M-20 80 C40 40 90 120 150 80 S260 40 300 80'/%3E%3Cpath d='M-20 120 C40 80 90 160 150 120 S260 80 300 120'/%3E%3Cpath d='M-20 160 C40 120 90 200 150 160 S260 120 300 160'/%3E%3Cpath d='M-20 200 C40 160 90 240 150 200 S260 160 300 200'/%3E%3Cpath d='M-20 240 C40 200 90 280 150 240 S260 200 300 240'/%3E%3Cpath d='M-20 280 C40 240 90 320 150 280 S260 240 300 280'/%3E%3C/svg%3E");
+    background-size: 280px 280px;
+  }
+
+  /* Layout primitives (names kept for existing markup). */
   .preview-wrap {
     width: min(1240px, 100%);
     margin-inline: auto;
@@ -172,9 +246,9 @@
     padding-top: clamp(72px, 10vw, 130px);
   }
   .preview-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.78rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
   }
@@ -201,10 +275,29 @@
     font-family: var(--font-mono), ui-monospace, monospace;
   }
 
-  /* Legacy section banding now follows the dark-only preview theme. */
+  /* Legacy section banding: light bands are light, gradient band is navy. */
   .section-white,
-  .section-muted,
+  .section-muted {
+    background: #f7f9fc;
+    color: #0b1b3a;
+  }
   .section-gradient {
-    background: var(--preview-bg);
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, #0a1633 0%, #050b1e 70%),
+      #050b1e;
+    color: #f4f7ff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }

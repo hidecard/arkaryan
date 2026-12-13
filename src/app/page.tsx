@@ -11,6 +11,7 @@ import ServicesSection from '@/components/sections/services';
 import ExperienceSection from '@/components/sections/experience';
 import SkillsSection from '@/components/sections/skills';
 import ContactSection from '@/components/sections/contact';
+import FolderStats from '@/components/folder-stats';
 
 // Old shared links used /#section hashes; section navigation now uses
 // clean routes, so redirect legacy hashes to their route with no hash.
@@ -42,16 +43,17 @@ export default function Home() {
   }, [router]);
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#141412] font-body text-[#f4f2ec]">
+    <div className="min-h-screen overflow-x-clip bg-[#050B1E] font-sans text-[#F4F7FF]">
       <Navigation />
 
       <main>
         <HomeSection />
         <AboutSection />
-        <ProjectsSection />
-        <ServicesSection />
         <ExperienceSection />
+        <FolderStats />
         <SkillsSection />
+        <ServicesSection />
+        <ProjectsSection />
         <ContactSection />
       </main>
 
