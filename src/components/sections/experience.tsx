@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 
+import Reveal from '@/components/reveal';
+
 const experiences = [
   {
     title: 'Programming Instructor & Project Manager',
@@ -116,16 +118,18 @@ export default function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="relative overflow-hidden bg-gradient-to-b from-[#050B1E] to-[#0A1633] font-sans text-[#F4F7FF]"
+      className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-[#050B1E] to-[#0A1633] font-sans text-[#F4F7FF]"
     >
       <div className="topo-dark pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
       <div className="relative mx-auto w-full max-w-[1240px] px-5 py-24 sm:px-8 md:py-32">
-        <p className="inline-flex items-center rounded-full border border-[#2563EB]/40 bg-[#2563EB]/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#A9C2FF]">
-          05 — Experience
-        </p>
-        <h2 className="mt-7 text-[clamp(40px,6vw,72px)] font-extrabold leading-[1.02] tracking-[-0.03em]">
-          Building since <span className="text-[#2563EB]">2014.</span>
-        </h2>
+        <Reveal>
+          <p className="inline-flex items-center rounded-full border border-[#2563EB]/40 bg-[#2563EB]/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#A9C2FF]">
+            03 — Experience
+          </p>
+          <h2 className="mt-7 text-[clamp(40px,6vw,72px)] font-extrabold leading-[1.02] tracking-[-0.03em]">
+            Building since <span className="text-[#2563EB]">2014.</span>
+          </h2>
+        </Reveal>
 
         <div className="relative mt-16">
           {/* Vertical rail */}
@@ -149,43 +153,45 @@ export default function ExperienceSection() {
                     {String(index + 1).padStart(2, '0')}
                   </span>
 
-                  <article
-                    ref={(node) => {
-                      entryRefs.current[index] = node;
-                    }}
-                    className={`rounded-[24px] border bg-white/[0.03] p-6 transition-all duration-500 motion-reduce:transition-none sm:p-8 ${
-                      isActive
-                        ? 'border-[#2563EB]/50 opacity-100 shadow-[0_0_44px_rgba(37,99,235,0.28)]'
-                        : 'border-white/[0.08] opacity-[0.55]'
-                    }`}
-                  >
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="inline-flex items-center rounded-full bg-[#2563EB] px-3.5 py-1.5 text-[12px] font-bold tracking-wide text-white">
-                        {experience.period}
-                      </span>
-                      <span className="inline-flex items-center rounded-full border border-white/15 px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#9FB0CC]">
-                        {experience.type}
-                      </span>
-                    </div>
+                  <Reveal delay={index * 0.05}>
+                    <article
+                      ref={(node) => {
+                        entryRefs.current[index] = node;
+                      }}
+                      className={`rounded-[24px] border bg-white/[0.03] p-6 transition-all duration-500 motion-reduce:transition-none sm:p-8 ${
+                        isActive
+                          ? 'border-[#2563EB]/50 opacity-100 shadow-[0_0_44px_rgba(37,99,235,0.28)]'
+                          : 'border-white/[0.08] opacity-[0.55]'
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="inline-flex items-center rounded-full bg-[#2563EB] px-3.5 py-1.5 text-[12px] font-bold tracking-wide text-white">
+                          {experience.period}
+                        </span>
+                        <span className="inline-flex items-center rounded-full border border-white/15 px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#9FB0CC]">
+                          {experience.type}
+                        </span>
+                      </div>
 
-                    <h3 className="mt-5 text-[clamp(26px,3.6vw,42px)] font-extrabold leading-[1.08] tracking-[-0.025em]">
-                      {experience.title}
-                    </h3>
-                    <p className="mt-2.5 text-[13px] font-bold uppercase tracking-[0.16em] text-[#A9C2FF]">
-                      {experience.company}
-                    </p>
-                    <p className="mt-5 max-w-3xl text-[16px] leading-[1.75] text-[#9FB0CC]">
-                      {experience.description}
-                    </p>
-                    <ul className="mt-6 grid gap-3 min-[761px]:grid-cols-3">
-                      {experience.bullets.map((bullet) => (
-                        <li key={bullet} className="flex gap-3 text-[14px] leading-[1.6] text-[#9FB0CC]">
-                          <span className="mt-[0.55em] h-2 w-2 shrink-0 rounded-full bg-[#2563EB]" aria-hidden="true" />
-                          <span>{bullet}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
+                      <h3 className="mt-5 text-[clamp(26px,3.6vw,42px)] font-extrabold leading-[1.08] tracking-[-0.025em]">
+                        {experience.title}
+                      </h3>
+                      <p className="mt-2.5 text-[13px] font-bold uppercase tracking-[0.16em] text-[#A9C2FF]">
+                        {experience.company}
+                      </p>
+                      <p className="mt-5 max-w-3xl text-[16px] leading-[1.75] text-[#9FB0CC]">
+                        {experience.description}
+                      </p>
+                      <ul className="mt-6 grid gap-3 min-[761px]:grid-cols-3">
+                        {experience.bullets.map((bullet) => (
+                          <li key={bullet} className="flex gap-3 text-[14px] leading-[1.6] text-[#9FB0CC]">
+                            <span className="mt-[0.55em] h-2 w-2 shrink-0 rounded-full bg-[#2563EB]" aria-hidden="true" />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  </Reveal>
                 </li>
               );
             })}

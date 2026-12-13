@@ -1,3 +1,5 @@
+import Reveal from '@/components/reveal';
+
 const skillGroups = [
   {
     number: '01',
@@ -122,53 +124,57 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative overflow-hidden bg-gradient-to-b from-[#050B1E] to-[#0A1633] font-sans text-[#F4F7FF]"
+      className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-[#050B1E] to-[#0A1633] font-sans text-[#F4F7FF]"
     >
       <div className="topo-dark pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
       <div className="relative mx-auto w-full max-w-[1240px] px-5 py-24 sm:px-8 md:py-32">
-        <p className="inline-flex items-center rounded-full border border-[#2563EB]/40 bg-[#2563EB]/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#A9C2FF]">
-          06 — Technical skills
-        </p>
-        <h2 className="mt-7 text-[clamp(40px,6vw,72px)] font-extrabold leading-[1.02] tracking-[-0.03em]">
-          Tools I <span className="text-[#2563EB]">work</span> with.
-        </h2>
-        <p className="mt-8 max-w-2xl text-[17px] leading-[1.75] text-[#9FB0CC]">
-          Programming, systems, security, mobile and teaching — grouped by discipline so you can
-          see what fits your project.
-        </p>
-        <p className="mt-6 inline-flex items-center rounded-full border border-white/[0.08] bg-white/[0.04] px-4 py-2 text-[13px] font-bold text-[#C7D7FF]">
-          {totalSkills} skills · {skillGroups.length} groups
-        </p>
+        <Reveal>
+          <p className="inline-flex items-center rounded-full border border-[#2563EB]/40 bg-[#2563EB]/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#A9C2FF]">
+            04 — Technical skills
+          </p>
+          <h2 className="mt-7 text-[clamp(40px,6vw,72px)] font-extrabold leading-[1.02] tracking-[-0.03em]">
+            Tools I <span className="text-[#2563EB]">work</span> with.
+          </h2>
+          <p className="mt-8 max-w-2xl text-[17px] leading-[1.75] text-[#9FB0CC]">
+            Programming, systems, security, mobile and teaching — grouped by discipline so you can
+            see what fits your project.
+          </p>
+          <p className="mt-6 inline-flex items-center rounded-full border border-white/[0.08] bg-white/[0.04] px-4 py-2 text-[13px] font-bold text-[#C7D7FF]">
+            {totalSkills} skills · {skillGroups.length} groups
+          </p>
+        </Reveal>
 
         <div className="mt-14 grid grid-cols-1 gap-5 min-[1021px]:grid-cols-2">
-          {skillGroups.map((group) => (
-            <article
-              key={group.number}
-              className="min-w-0 rounded-[24px] border border-white/[0.08] bg-[#0A1633]/80 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.28)] transition-colors duration-300 hover:border-[#2563EB]/50 motion-reduce:transition-none sm:p-8"
-            >
-              <div className="flex items-center justify-between gap-4">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#2563EB]/15 text-sm font-extrabold text-[#A9C2FF] ring-1 ring-inset ring-[#2563EB]/40">
-                  {group.number}
-                </span>
-                <span className="rounded-full bg-[#2563EB] px-3 py-1 text-[12px] font-bold text-white">
-                  {new Set(group.skills).size}
-                </span>
-              </div>
-              <h3 className="mt-6 break-words text-[clamp(24px,3vw,34px)] font-extrabold leading-[1.12] tracking-[-0.025em]">
-                {group.title}
-              </h3>
-              <p className="mt-3 text-[15px] leading-[1.65] text-[#9FB0CC]">{group.description}</p>
-              <ul className="mt-7 flex flex-wrap gap-2" aria-label={`${group.title} skills`}>
-                {[...new Set(group.skills)].map((skill) => (
-                  <li
-                    key={skill}
-                    className="max-w-full break-words rounded-full border border-[#2563EB]/30 bg-[#2563EB]/10 px-3 py-1.5 text-[13px] font-medium leading-relaxed text-[#C7D7FF]"
-                  >
-                    {skill}
-                  </li>
-                ))}
-              </ul>
-            </article>
+          {skillGroups.map((group, index) => (
+            <Reveal delay={index * 0.05} className="h-full min-w-0">
+              <article
+                key={group.number}
+                className="h-full min-w-0 rounded-[24px] border border-white/[0.08] bg-[#0A1633]/80 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.28)] transition-colors duration-300 hover:border-[#2563EB]/50 motion-reduce:transition-none sm:p-8"
+              >
+                <div className="flex items-center justify-between gap-4">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#2563EB]/15 text-sm font-extrabold text-[#A9C2FF] ring-1 ring-inset ring-[#2563EB]/40">
+                    {group.number}
+                  </span>
+                  <span className="rounded-full bg-[#2563EB] px-3 py-1 text-[12px] font-bold text-white">
+                    {new Set(group.skills).size}
+                  </span>
+                </div>
+                <h3 className="mt-6 break-words text-[clamp(24px,3vw,34px)] font-extrabold leading-[1.12] tracking-[-0.025em]">
+                  {group.title}
+                </h3>
+                <p className="mt-3 text-[15px] leading-[1.65] text-[#9FB0CC]">{group.description}</p>
+                <ul className="mt-7 flex flex-wrap gap-2" aria-label={`${group.title} skills`}>
+                  {[...new Set(group.skills)].map((skill) => (
+                    <li
+                      key={skill}
+                      className="max-w-full break-words rounded-full border border-[#2563EB]/30 bg-[#2563EB]/10 px-3 py-1.5 text-[13px] font-medium leading-relaxed text-[#C7D7FF]"
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>

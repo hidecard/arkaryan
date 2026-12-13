@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import Reveal from '@/components/reveal';
 
 const facts = [
   { value: '2014', label: 'Building independently since' },
@@ -11,7 +12,7 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-[#050B1E] pb-[clamp(72px,10vw,130px)] pt-28 text-[#F4F7FF] sm:pt-32"
+      className="relative scroll-mt-24 overflow-hidden bg-[#050B1E] pb-[clamp(72px,10vw,130px)] pt-28 text-[#F4F7FF] sm:pt-32"
     >
       <div
         aria-hidden="true"
@@ -20,30 +21,32 @@ export default function AboutSection() {
       <div aria-hidden="true" className="topo-dark pointer-events-none absolute inset-0 opacity-60" />
 
       <div className="preview-wrap relative grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-        <figure className="relative mx-auto w-full max-w-[440px] lg:mx-0">
-          <div
-            aria-hidden="true"
-            className="absolute -inset-6 rounded-[32px] bg-[#2563EB]/15 blur-3xl"
-          />
-          <div className="relative overflow-hidden rounded-[32px] border border-white/[0.08] bg-[#0A1633]">
-            <Image
-              src="/profile.jpg"
-              alt="Portrait of Arkar Yan"
-              width={1219}
-              height={1659}
-              className="aspect-[4/5] w-full object-cover [mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)]"
-            />
+        <Reveal>
+          <figure className="relative mx-auto w-full max-w-[440px] lg:mx-0">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050B1E]/70 via-transparent to-transparent"
+              className="absolute -inset-6 rounded-[32px] bg-[#2563EB]/15 blur-3xl"
             />
-            <figcaption className="absolute bottom-5 left-5 inline-flex min-h-[36px] items-center rounded-full border border-white/10 bg-[#050B1E]/60 px-4 text-[11px] font-bold tracking-[0.16em] text-[#F4F7FF] backdrop-blur-md">
-              YANGON, MYANMAR
-            </figcaption>
-          </div>
-        </figure>
+            <div className="relative overflow-hidden rounded-[32px] border border-white/[0.08] bg-[#0A1633]">
+              <Image
+                src="/profile.jpg"
+                alt="Portrait of Arkar Yan"
+                width={1219}
+                height={1659}
+                className="aspect-[4/5] w-full object-cover [mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050B1E]/70 via-transparent to-transparent"
+              />
+              <figcaption className="absolute bottom-5 left-5 inline-flex min-h-[36px] items-center rounded-full border border-white/10 bg-[#050B1E]/60 px-4 text-[11px] font-bold tracking-[0.16em] text-[#F4F7FF] backdrop-blur-md">
+                YANGON, MYANMAR
+              </figcaption>
+            </div>
+          </figure>
+        </Reveal>
 
-        <div className="min-w-0">
+        <Reveal delay={0.1} className="min-w-0">
           <p className="inline-flex min-h-[36px] items-center rounded-full border border-white/10 bg-white/[0.06] px-4 text-[11px] font-bold tracking-[0.18em] text-[#9FB0CC]">
             02 — ABOUT
           </p>
@@ -101,7 +104,7 @@ export default function AboutSection() {
               Start a conversation
             </Link>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

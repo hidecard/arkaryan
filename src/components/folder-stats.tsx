@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 
+import Reveal from '@/components/reveal';
+
 interface FolderItem {
   name: string;
   count?: number;
@@ -55,7 +57,7 @@ const folders: Folder[] = [
 
 /** Rotation (deg) for each fanned mini-card, closed and open. */
 function fanRotation(index: number, total: number, open: boolean): number {
-  const spread = open ? 9 : 5;
+  const spread = open ? 2 : 4;
   return (index - (total - 1) / 2) * spread;
 }
 
@@ -64,7 +66,7 @@ function FolderCard({ folder }: { folder: Folder }) {
   const panelId = `folder-stats-${folder.id}-panel`;
 
   return (
-    <div className="relative pt-4">
+    <div className="relative h-full pt-4">
       {/* Folder tab */}
       <div
         aria-hidden="true"
@@ -79,18 +81,18 @@ function FolderCard({ folder }: { folder: Folder }) {
         className="relative block w-full rounded-[24px] border border-white/10 bg-white/[0.06] p-6 text-left shadow-[0_24px_55px_rgba(0,0,0,0.35)] backdrop-blur-xl transition-colors duration-300 hover:border-[#2563EB]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A9C2FF] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050B1E] motion-reduce:transition-none sm:p-7"
       >
         {/* Fanned mini-cards */}
-        <span className="relative block h-36" aria-hidden="true">
+        <span className="relative block transition-all duration-500 motion-reduce:transition-none" style={{ height: open ? 88 + (folder.items.length - 1) * 42 : 160 }} aria-hidden="true">
           {folder.items.map((item, index) => (
             <span
               key={item.name}
-              className="absolute left-1/2 top-2 flex h-24 w-[76%] items-start justify-between gap-2 rounded-[16px] border border-white/15 bg-gradient-to-br from-[#2563EB]/45 via-[#0A1633]/90 to-[#050B1E]/95 px-4 py-3 shadow-[0_14px_30px_rgba(0,0,0,0.4)] transition-transform duration-500 motion-reduce:transition-none"
+              className={`absolute left-1/2 top-2 flex ${open ? 'h-20 w-[88%]' : 'h-28 w-[82%]'} items-start justify-between gap-2 rounded-[16px] border border-white/15 bg-gradient-to-br from-[#2563EB]/45 via-[#0A1633]/90 to-[#050B1E]/95 px-4 py-3 shadow-[0_14px_30px_rgba(0,0,0,0.4)] transition-all duration-500 motion-reduce:transition-none`}
               style={{
-                transform: `translateX(-50%) translateY(${open ? index * 7 : index * 4}px) rotate(${fanRotation(index, folder.items.length, open)}deg)`,
-                transformOrigin: '50% 130%',
+                transform: `translateX(calc(-50% + ${open ? (index - (folder.items.length - 1) / 2) * 6 : 0}px)) translateY(${open ? index * 42 : index * 3}px) rotate(${fanRotation(index, folder.items.length, open)}deg)`,
+                transformOrigin: '50% 140%',
                 zIndex: index,
               }}
             >
-              <span className="min-w-0 truncate text-[13px] font-bold text-[#F4F7FF]">
+              <span className="min-w-0 break-words text-[12px] font-bold leading-tight text-[#F4F7FF] line-clamp-2">
                 {item.name}
               </span>
               {typeof item.count === 'number' ? (
@@ -153,23 +155,27 @@ export function FolderStats() {
   return (
     <section
       aria-label="Projects, skills and services at a glance"
-      className="relative overflow-hidden bg-gradient-to-b from-[#050B1E] to-[#0A1633] font-sans text-[#F4F7FF]"
+      className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-[#050B1E] to-[#0A1633] font-sans text-[#F4F7FF]"
     >
       <div className="topo-dark pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
       <div className="relative mx-auto w-full max-w-[1240px] px-5 py-20 sm:px-8 md:py-28">
-        <p className="inline-flex items-center rounded-full border border-[#2563EB]/40 bg-[#2563EB]/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#A9C2FF]">
-          At a glance
-        </p>
-        <h2 className="mt-7 text-[clamp(36px,5.4vw,64px)] font-extrabold leading-[1.02] tracking-[-0.03em]">
-          Everything, <span className="text-[#2563EB]">filed neatly.</span>
-        </h2>
-        <p className="mt-5 max-w-2xl text-[16px] leading-[1.75] text-[#9FB0CC]">
-          Tap a folder to fan it open and see what is inside.
-        </p>
+        <Reveal>
+          <p className="inline-flex items-center rounded-full border border-[#2563EB]/40 bg-[#2563EB]/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#A9C2FF]">
+            At a glance
+          </p>
+          <h2 className="mt-7 text-[clamp(36px,5.4vw,64px)] font-extrabold leading-[1.02] tracking-[-0.03em]">
+            Everything, <span className="text-[#2563EB]">filed neatly.</span>
+          </h2>
+          <p className="mt-5 max-w-2xl text-[16px] leading-[1.75] text-[#9FB0CC]">
+            Tap a folder to fan it open and see what is inside.
+          </p>
+        </Reveal>
 
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-6">
-          {folders.map((folder) => (
-            <FolderCard key={folder.id} folder={folder} />
+          {folders.map((folder, index) => (
+            <Reveal key={folder.id} delay={index * 0.05} className="h-full">
+              <FolderCard folder={folder} />
+            </Reveal>
           ))}
         </div>
       </div>
