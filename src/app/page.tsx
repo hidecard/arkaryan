@@ -11,6 +11,7 @@ import ServicesSection from '@/components/sections/services';
 import ExperienceSection from '@/components/sections/experience';
 import SkillsSection from '@/components/sections/skills';
 import ContactSection from '@/components/sections/contact';
+import LatestBlogSection from '@/components/sections/latest-blog';
 import FolderStats from '@/components/folder-stats';
 
 // Old shared links used /#section hashes; section navigation now uses
@@ -54,6 +55,7 @@ export default function Home() {
         <SkillsSection />
         <ServicesSection />
         <ProjectsSection />
+        <LatestBlogSection />
         <ContactSection />
       </main>
 

@@ -109,7 +109,7 @@ const ProjectCard = memo(function ProjectCard({
     >
       {/* Fixed art height (not aspect) so header + tabs + card + controls
           fit inside the pinned 100svh stage on short viewports. */}
-      <div className="relative h-[clamp(110px,18svh,150px)] shrink-0 overflow-hidden bg-[#0A1633] sm:h-[clamp(130px,20svh,190px)] lg:h-[clamp(120px,18svh,195px)] [@media(max-height:520px)]:h-[30px]">
+      <div className="relative h-[clamp(110px,18svh,150px)] shrink-0 overflow-hidden bg-[#0A1633] sm:h-[clamp(130px,20svh,190px)] lg:h-[clamp(120px,18svh,195px)] [@media(max-height:900px)]:h-[clamp(104px,15svh,148px)] [@media(max-height:700px)]:h-[92px] [@media(max-height:520px)]:h-[30px]">
         <Link
           href={getDetailPath(project)}
           aria-label={`View ${project.title} details`}
@@ -131,19 +131,19 @@ const ProjectCard = memo(function ProjectCard({
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-5 sm:p-6 lg:p-5 [@media(max-height:520px)]:p-4">
-        <h4 className="text-[22px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[24px] [@media(max-height:520px)]:text-[19px]">
+      <div className="flex flex-1 flex-col p-5 sm:p-6 lg:p-5 [@media(max-height:820px)]:p-4 [@media(max-height:520px)]:p-4">
+        <h4 className="text-[22px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[24px] [@media(max-height:820px)]:text-[21px] [@media(max-height:520px)]:text-[19px]">
           <Link href={getDetailPath(project)} className="transition-colors hover:text-[#1D4ED8]">
             {project.title}
           </Link>
         </h4>
-        <p className="mt-2 line-clamp-2 text-[15px] leading-[1.6] text-[#5B6B82] sm:line-clamp-3 [@media(max-height:900px)]:line-clamp-2 [@media(max-height:520px)]:hidden">
+        <p className="mt-2 line-clamp-2 text-[15px] leading-[1.6] text-[#5B6B82] [@media(min-height:901px)]:sm:line-clamp-3 [@media(max-height:820px)]:mt-1.5 [@media(max-height:820px)]:text-[14px] [@media(max-height:820px)]:leading-[1.5] [@media(max-height:520px)]:hidden">
           {project.description}
         </p>
 
         {/* Single tech row, fade-masked where it overflows. */}
         <ul
-          className="mt-3 flex flex-nowrap gap-2 overflow-hidden [mask-image:linear-gradient(to_right,black_88%,transparent)] [@media(max-height:700px)]:hidden"
+          className="mt-3 flex flex-nowrap gap-2 overflow-hidden [mask-image:linear-gradient(to_right,black_88%,transparent)] [@media(max-height:820px)]:hidden"
           aria-label={`${project.title} technologies`}
         >
           {project.technologies.map((technology) => (
@@ -157,14 +157,14 @@ const ProjectCard = memo(function ProjectCard({
         </ul>
 
         {/* Live / Source share a row so three buttons cost two rows of height. */}
-        <div className="mt-auto grid grid-cols-2 gap-2.5 pt-4 [@media(max-height:520px)]:pt-3">
+        <div className="mt-auto grid grid-cols-2 gap-2.5 pt-4 [@media(max-height:820px)]:gap-2 [@media(max-height:820px)]:pt-3 [@media(max-height:520px)]:pt-3">
           {liveUrl ? (
             <a
               href={liveUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Live view of ${project.title} (opens in a new tab)`}
-              className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[#2563EB] px-3 py-2.5 [@media(max-height:520px)]:min-h-[34px] [@media(max-height:520px)]:py-2 text-[12px] font-extrabold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 motion-reduce:transition-none ${
+              className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[#2563EB] px-3 py-2.5 [@media(max-height:820px)]:min-h-[40px] [@media(max-height:820px)]:py-2 [@media(max-height:520px)]:min-h-[34px] [@media(max-height:520px)]:py-2 text-[12px] font-extrabold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 motion-reduce:transition-none ${
                 hasLiveAndSource ? '' : 'col-span-2'
               }`}
             >
@@ -178,7 +178,7 @@ const ProjectCard = memo(function ProjectCard({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Source code for ${project.title} (opens in a new tab)`}
-              className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border-2 [@media(max-height:520px)]:min-h-[34px] [@media(max-height:520px)]:py-2 border-[#2563EB] bg-white px-3 py-2.5 text-[12px] font-extrabold uppercase tracking-[0.12em] text-[#1D4ED8] transition-colors hover:bg-[#2563EB]/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 motion-reduce:transition-none ${
+              className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border-2 [@media(max-height:820px)]:min-h-[40px] [@media(max-height:820px)]:py-2 [@media(max-height:520px)]:min-h-[34px] [@media(max-height:520px)]:py-2 border-[#2563EB] bg-white px-3 py-2.5 text-[12px] font-extrabold uppercase tracking-[0.12em] text-[#1D4ED8] transition-colors hover:bg-[#2563EB]/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 motion-reduce:transition-none ${
                 hasLiveAndSource ? '' : 'col-span-2'
               }`}
             >
@@ -189,7 +189,7 @@ const ProjectCard = memo(function ProjectCard({
           <Link
             href={getDetailPath(project)}
             aria-label={`Case study: ${project.title}`}
-            className="col-span-2 flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#0A1633] px-5 py-2.5 [@media(max-height:520px)]:min-h-[34px] [@media(max-height:520px)]:py-2 text-[12px] font-extrabold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 motion-reduce:transition-none"
+            className="col-span-2 flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#0A1633] px-5 py-2.5 [@media(max-height:820px)]:min-h-[40px] [@media(max-height:820px)]:py-2 [@media(max-height:520px)]:min-h-[34px] [@media(max-height:520px)]:py-2 text-[12px] font-extrabold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 motion-reduce:transition-none"
           >
             Case study
             <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -478,7 +478,7 @@ export default function ProjectsSection() {
           className={
             shouldReduceMotion
               ? 'relative overflow-hidden py-20 md:py-24'
-              : 'sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pb-6 pt-[76px] sm:pt-20 lg:pb-4 lg:pt-[84px] [@media(max-height:520px)]:pb-2 [@media(max-height:520px)]:pt-[80px]'
+              : 'sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pb-6 pt-[76px] sm:pt-20 lg:pb-4 lg:pt-[84px] [@media(max-height:820px)]:pb-3 [@media(max-height:820px)]:pt-[76px] [@media(max-height:520px)]:pb-2 [@media(max-height:520px)]:pt-[80px]'
           }
         >
           <div
@@ -489,7 +489,7 @@ export default function ProjectsSection() {
           <div className="relative z-10 mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10">
             <Reveal>
               <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
-                <h3 className="shrink-0 text-3xl [@media(max-height:520px)]:hidden font-extrabold leading-tight tracking-[-0.025em] sm:text-[clamp(28px,3.4vw,38px)] [@media(max-height:520px)]:text-2xl">
+                <h3 className="shrink-0 text-3xl [@media(max-height:520px)]:hidden font-extrabold leading-tight tracking-[-0.025em] sm:text-[clamp(28px,3.4vw,38px)] [@media(max-height:820px)]:text-[28px] [@media(max-height:520px)]:text-2xl">
                   Things I&apos;ve <span className="text-[#2563EB]">made.</span>
                 </h3>
                 <p className="line-clamp-2 max-w-2xl text-sm leading-[1.65] text-[#5B6B82] sm:max-w-md sm:text-[15px] [@media(max-height:820px)]:hidden">
@@ -513,7 +513,7 @@ export default function ProjectsSection() {
                       type="button"
                       aria-pressed={isActive}
                       onClick={() => handleCategoryChange(category)}
-                      className={`inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-[13px] [@media(max-height:520px)]:min-h-[38px] [@media(max-height:520px)]:py-1.5 font-bold transition-colors motion-reduce:transition-none ${
+                      className={`inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-[13px] [@media(max-height:820px)]:min-h-[40px] [@media(max-height:820px)]:py-2 [@media(max-height:520px)]:min-h-[38px] [@media(max-height:520px)]:py-1.5 font-bold transition-colors motion-reduce:transition-none ${
                         isActive
                           ? 'bg-[#2563EB] text-white shadow-[0_8px_20px_rgba(37,99,235,0.35)]'
                           : 'text-[#5B6B82] hover:bg-[#2563EB]/[0.08] hover:text-[#1D4ED8]'
@@ -597,7 +597,7 @@ export default function ProjectsSection() {
                 onClick={() => scrollByCard(-1)}
                 disabled={!canPrev}
                 aria-label="Previous projects"
-                className="flex h-12 w-12 items-center justify-center rounded-full border [@media(max-height:520px)]:h-10 [@media(max-height:520px)]:w-10 border-[#E2E8F0] bg-white text-[#0B1B3A] shadow-[0_10px_25px_rgba(11,27,58,0.08)] transition-colors hover:border-[#2563EB] hover:text-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none"
+                className="flex h-12 w-12 items-center justify-center rounded-full border [@media(max-height:820px)]:h-10 [@media(max-height:820px)]:w-10 [@media(max-height:520px)]:h-10 [@media(max-height:520px)]:w-10 border-[#E2E8F0] bg-white text-[#0B1B3A] shadow-[0_10px_25px_rgba(11,27,58,0.08)] transition-colors hover:border-[#2563EB] hover:text-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none"
               >
                 <ArrowLeft className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -606,7 +606,7 @@ export default function ProjectsSection() {
                 onClick={() => scrollByCard(1)}
                 disabled={!canNext}
                 aria-label="Next projects"
-                className="flex h-12 w-12 items-center justify-center rounded-full bg-[#2563EB] [@media(max-height:520px)]:h-10 [@media(max-height:520px)]:w-10 text-white shadow-[0_10px_25px_rgba(37,99,235,0.35)] transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none"
+                className="flex h-12 w-12 items-center justify-center rounded-full bg-[#2563EB] [@media(max-height:820px)]:h-10 [@media(max-height:820px)]:w-10 [@media(max-height:520px)]:h-10 [@media(max-height:520px)]:w-10 text-white shadow-[0_10px_25px_rgba(37,99,235,0.35)] transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none"
               >
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </button>

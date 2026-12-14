@@ -16,8 +16,9 @@ const links = [
 /**
  * Homepage scroll-spy mapping, in DOM order. The folder-stats section
  * (between experience and skills) has no id, so the surrounding About
- * sections cover it. Blog has no homepage section and never lights up
- * from scrolling.
+ * sections cover it. The homepage Latest Blog section (id="blog")
+ * lights up Blog while in view; the Blog link itself still navigates
+ * to the /blog route (target: null) rather than scrolling in place.
  */
 const spySections = [
   { id: 'home', label: 'Home' },
@@ -26,6 +27,7 @@ const spySections = [
   { id: 'skills', label: 'About' },
   { id: 'services', label: 'About' },
   { id: 'projects', label: 'Work' },
+  { id: 'blog', label: 'Blog' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 
@@ -115,8 +117,9 @@ export default function Navigation() {
             ? link.label === activeSection
             : isActive(pathname, link.href);
           // On the homepage, section links scroll in place so the URL
-          // stays "/" — no hash ever. Blog (no homepage section) and
-          // every link off the homepage navigate normally.
+          // stays "/" — no hash ever. Blog always navigates to /blog
+          // (its homepage section only drives the scroll-spy pill),
+          // as does every link off the homepage.
           const scrollTarget = isHome ? link.target : null;
           return (
             <Link

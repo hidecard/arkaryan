@@ -90,9 +90,9 @@ export default function HomeSection() {
         <motion.div
           aria-hidden="true"
           style={reduceMotion ? undefined : { y: moonY }}
-          className="pointer-events-none absolute right-[10%] top-[13%] z-[1] sm:right-[14%]"
+          className="pointer-events-none absolute right-[8%] top-[16%] z-[1] sm:right-[12%]"
         >
-          <div className="h-14 w-14 rounded-full bg-[radial-gradient(circle_at_35%_35%,#FFFFFF_0%,#DCE8FF_55%,#A9C2F5_100%)] shadow-[0_0_60px_18px_rgba(147,183,255,0.35)] sm:h-24 sm:w-24" />
+          <div className="h-11 w-11 rounded-full bg-[radial-gradient(circle_at_35%_35%,#FFFFFF_0%,#DCE8FF_55%,#A9C2F5_100%)] opacity-80 shadow-[0_0_36px_10px_rgba(147,183,255,0.28)] sm:h-16 sm:w-16 lg:h-[72px] lg:w-[72px]" />
         </motion.div>
 
         {/* Back mountain ridge (behind headline + figure) */}
@@ -118,7 +118,7 @@ export default function HomeSection() {
         {/* Role pill (top padding clears the floating nav) */}
         <motion.div
           style={reduceMotion ? undefined : { opacity: rolePillOpacity }}
-          className="relative z-30 flex justify-center px-4 pt-24 sm:pt-28 lg:pt-24 [@media(max-height:520px)]:pt-[76px]"
+          className="relative z-30 flex justify-center px-4 pt-24 sm:pt-28 lg:pt-[84px] [@media(max-height:520px)]:pt-[76px]"
         >
           <p className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-white/10 bg-[#0A1633]/80 px-4 py-2 text-center text-[10px] font-bold tracking-[0.16em] text-[#F4F7FF] backdrop-blur-md sm:px-5 sm:text-[11px] sm:tracking-[0.2em]">
             <span className="h-2 w-2 shrink-0 rounded-full bg-[#2563EB]" aria-hidden="true" />
@@ -148,7 +148,7 @@ export default function HomeSection() {
           >
             <p
               aria-hidden="true"
-              className="mb-3 text-center text-[11px] font-bold tracking-[0.35em] text-[#A9C2FF] sm:mb-4 sm:text-[13px] lg:mb-2 lg:text-[14px] lg:tracking-[0.6em] [@media(max-height:520px)]:mb-1.5"
+              className="mb-3 text-center text-[11px] font-bold tracking-[0.35em] text-[#A9C2FF] sm:mb-4 sm:text-[13px] lg:mb-2 lg:text-[15px] lg:tracking-[0.9em] lg:[text-indent:0.9em] [@media(max-height:520px)]:mb-1.5"
             >
               ARKAR YAN
             </p>
@@ -194,7 +194,7 @@ export default function HomeSection() {
                   width={900}
                   height={1482}
                   priority
-                  className="h-[min(52svh,600px)] w-auto max-w-[86vw] object-contain lg:h-[min(70svh,780px)] [@media(max-height:520px)]:h-[min(40svh,600px)] drop-shadow-[0_24px_60px_rgba(37,99,235,0.35)]"
+                  className="h-[min(52svh,600px)] w-auto max-w-[86vw] object-contain lg:h-[min(62svh,680px)] [@media(max-height:700px)]:lg:h-[min(56svh,680px)] [@media(max-height:520px)]:h-[min(40svh,600px)] drop-shadow-[0_24px_60px_rgba(37,99,235,0.35)]"
                 />
               </motion.figure>
             </motion.div>
@@ -232,8 +232,8 @@ export default function HomeSection() {
 
         {/* Bottom bar: scroll hint above the foreground silhouette.
             A button (not a link) so the URL stays "/" — no hash. */}
-        <div className="preview-wrap relative z-30 pb-8 pt-2 sm:pb-10 lg:pb-6 [@media(max-height:520px)]:pb-3">
-          <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative z-30 px-5 pb-8 pt-2 sm:pb-10 lg:pb-8 [@media(max-height:520px)]:pb-3">
+          <div className="flex items-center justify-center">
             <button
               type="button"
               onClick={() =>

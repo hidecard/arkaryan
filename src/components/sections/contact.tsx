@@ -119,7 +119,7 @@ export default function ContactSection() {
       <div className="relative mx-auto w-full max-w-[1240px] px-5 pb-24 pt-16 sm:px-8 md:pb-32 md:pt-24">
         <Reveal>
           <p className="inline-flex items-center rounded-full border border-[#2563EB]/30 bg-[#2563EB]/[0.08] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#1D4ED8]">
-            07 — Contact
+            08 — Contact
           </p>
           <h2 className="mt-7 max-w-5xl text-[clamp(40px,6vw,72px)] font-extrabold leading-[1.02] tracking-[-0.03em]">
             Let&apos;s make something <span className="text-[#2563EB]">useful.</span>
