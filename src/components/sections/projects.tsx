@@ -109,7 +109,7 @@ const ProjectCard = memo(function ProjectCard({
     >
       {/* Fixed art height (not aspect) so header + tabs + card + controls
           fit inside the pinned 100svh stage on short viewports. */}
-      <div className="relative h-[clamp(110px,18svh,150px)] shrink-0 overflow-hidden bg-[#0A1633] sm:h-[clamp(130px,20svh,190px)] [@media(max-height:520px)]:h-[30px]">
+      <div className="relative h-[clamp(110px,18svh,150px)] shrink-0 overflow-hidden bg-[#0A1633] sm:h-[clamp(130px,20svh,190px)] lg:h-[clamp(120px,18svh,195px)] [@media(max-height:520px)]:h-[30px]">
         <Link
           href={getDetailPath(project)}
           aria-label={`View ${project.title} details`}
@@ -131,19 +131,19 @@ const ProjectCard = memo(function ProjectCard({
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-5 sm:p-6 [@media(max-height:520px)]:p-4">
+      <div className="flex flex-1 flex-col p-5 sm:p-6 lg:p-5 [@media(max-height:520px)]:p-4">
         <h4 className="text-[22px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[24px] [@media(max-height:520px)]:text-[19px]">
           <Link href={getDetailPath(project)} className="transition-colors hover:text-[#1D4ED8]">
             {project.title}
           </Link>
         </h4>
-        <p className="mt-2 line-clamp-2 text-[15px] leading-[1.65] text-[#5B6B82] sm:line-clamp-3 [@media(max-height:520px)]:hidden">
+        <p className="mt-2 line-clamp-2 text-[15px] leading-[1.6] text-[#5B6B82] sm:line-clamp-3 [@media(max-height:900px)]:line-clamp-2 [@media(max-height:520px)]:hidden">
           {project.description}
         </p>
 
         {/* Single tech row, fade-masked where it overflows. */}
         <ul
-          className="mt-4 flex flex-nowrap gap-2 overflow-hidden [mask-image:linear-gradient(to_right,black_88%,transparent)] [@media(max-height:700px)]:hidden"
+          className="mt-3 flex flex-nowrap gap-2 overflow-hidden [mask-image:linear-gradient(to_right,black_88%,transparent)] [@media(max-height:700px)]:hidden"
           aria-label={`${project.title} technologies`}
         >
           {project.technologies.map((technology) => (
@@ -157,7 +157,7 @@ const ProjectCard = memo(function ProjectCard({
         </ul>
 
         {/* Live / Source share a row so three buttons cost two rows of height. */}
-        <div className="mt-auto grid grid-cols-2 gap-2.5 pt-5 [@media(max-height:520px)]:pt-3">
+        <div className="mt-auto grid grid-cols-2 gap-2.5 pt-4 [@media(max-height:520px)]:pt-3">
           {liveUrl ? (
             <a
               href={liveUrl}
@@ -478,7 +478,7 @@ export default function ProjectsSection() {
           className={
             shouldReduceMotion
               ? 'relative overflow-hidden py-20 md:py-24'
-              : 'sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pb-6 pt-[76px] sm:pt-20 [@media(max-height:520px)]:pb-2 [@media(max-height:520px)]:pt-[80px]'
+              : 'sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pb-6 pt-[76px] sm:pt-20 lg:pb-4 lg:pt-[84px] [@media(max-height:520px)]:pb-2 [@media(max-height:520px)]:pt-[80px]'
           }
         >
           <div
@@ -486,7 +486,7 @@ export default function ProjectsSection() {
             aria-hidden="true"
           />
 
-          <div className="relative z-10 mx-auto w-full max-w-[1240px] px-5 sm:px-8">
+          <div className="relative z-10 mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10">
             <Reveal>
               <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
                 <h3 className="shrink-0 text-3xl [@media(max-height:520px)]:hidden font-extrabold leading-tight tracking-[-0.025em] sm:text-[clamp(28px,3.4vw,38px)] [@media(max-height:520px)]:text-2xl">
@@ -502,7 +502,7 @@ export default function ProjectsSection() {
             <Reveal delay={0.1}>
               {/* Segmented category tabs */}
               <div
-                className="mt-6 inline-flex max-w-full gap-1 overflow-x-auto rounded-full border border-[#E2E8F0] bg-white p-1.5 shadow-[0_10px_30px_rgba(11,27,58,0.07)] [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [@media(max-height:820px)]:mt-4 [@media(max-height:520px)]:mt-2"
+                className="mt-5 inline-flex max-w-full gap-1 overflow-x-auto rounded-full border border-[#E2E8F0] bg-white p-1.5 shadow-[0_10px_30px_rgba(11,27,58,0.07)] [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [@media(max-height:820px)]:mt-4 [@media(max-height:520px)]:mt-2"
                 aria-label="Filter projects by category"
               >
                 {categories.map((category) => {
@@ -562,7 +562,7 @@ export default function ProjectsSection() {
           )}
 
           {/* Counter, progress and arrows */}
-          <div className="relative z-10 mx-auto mt-5 flex w-full max-w-[1240px] items-center gap-5 px-5 sm:px-8 [@media(max-height:820px)]:mt-4 [@media(max-height:520px)]:mt-2.5">
+          <div className="relative z-10 mx-auto mt-4 flex w-full max-w-[1240px] items-center gap-5 px-5 sm:px-8 lg:px-10 [@media(max-height:820px)]:mt-3 [@media(max-height:520px)]:mt-2.5">
             <p
               className="shrink-0 text-[13px] font-extrabold tracking-[0.14em] text-[#0B1B3A]"
               aria-live="polite"
