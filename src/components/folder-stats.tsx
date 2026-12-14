@@ -92,7 +92,7 @@ function FolderCard({ folder }: { folder: Folder }) {
                 zIndex: index,
               }}
             >
-              <span className="min-w-0 break-words text-[12px] font-bold leading-tight text-[#F4F7FF] line-clamp-2">
+              <span className={`min-w-0 break-words text-[12px] font-bold leading-tight text-[#F4F7FF] line-clamp-2 transition-opacity duration-300 ${!open && index < folder.items.length - 1 ? 'opacity-0' : 'opacity-100'}`}>
                 {item.name}
               </span>
               {typeof item.count === 'number' ? (

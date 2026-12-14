@@ -138,7 +138,7 @@ export default function ContactSection() {
                           <span className="block text-[11px] font-bold uppercase tracking-[0.16em] text-[#5B6B82]">
                             {row.label}
                           </span>
-                          <span className="mt-1.5 block break-words text-[clamp(19px,2.4vw,26px)] font-extrabold leading-tight tracking-[-0.02em] transition-colors group-hover:text-[#1D4ED8]">
+                          <span className="mt-1.5 block break-words text-[clamp(16px,5vw,26px)] font-extrabold leading-tight tracking-[-0.02em] transition-colors group-hover:text-[#1D4ED8]">
                             {row.value}
                           </span>
                         </span>

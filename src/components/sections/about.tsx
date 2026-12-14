@@ -25,7 +25,7 @@ export default function AboutSection() {
           <figure className="relative mx-auto w-full max-w-[440px] lg:mx-0">
             <div
               aria-hidden="true"
-              className="absolute -inset-6 rounded-[32px] bg-[#2563EB]/15 blur-3xl"
+              className="absolute -inset-3 rounded-[32px] sm:-inset-6 bg-[#2563EB]/15 blur-3xl"
             />
             <div className="relative overflow-hidden rounded-[32px] border border-white/[0.08] bg-[#0A1633]">
               <Image

@@ -118,7 +118,7 @@ export default function HomeSection() {
         {/* Role pill (top padding clears the floating nav) */}
         <motion.div
           style={reduceMotion ? undefined : { opacity: rolePillOpacity }}
-          className="relative z-30 flex justify-center px-4 pt-24 sm:pt-28"
+          className="relative z-30 flex justify-center px-4 pt-24 sm:pt-28 [@media(max-height:520px)]:pt-[76px]"
         >
           <p className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-white/10 bg-[#0A1633]/80 px-4 py-2 text-center text-[10px] font-bold tracking-[0.16em] text-[#F4F7FF] backdrop-blur-md sm:px-5 sm:text-[11px] sm:tracking-[0.2em]">
             <span className="h-2 w-2 shrink-0 rounded-full bg-[#2563EB]" aria-hidden="true" />
@@ -148,7 +148,7 @@ export default function HomeSection() {
           >
             <p
               aria-hidden="true"
-              className="mb-3 text-center text-[11px] font-bold tracking-[0.35em] text-[#A9C2FF] sm:mb-4 sm:text-[13px]"
+              className="mb-3 text-center text-[11px] font-bold tracking-[0.35em] text-[#A9C2FF] sm:mb-4 sm:text-[13px] [@media(max-height:520px)]:mb-1.5"
             >
               ARKAR YAN
             </p>
@@ -159,7 +159,7 @@ export default function HomeSection() {
                 initial={reduceMotion ? false : { opacity: 0, y: 48 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                className="text-center font-heading text-[clamp(36px,9.5vw,148px)] font-extrabold uppercase leading-[0.95] tracking-[-0.02em]"
+                className="text-center font-heading text-[clamp(34px,min(9.5vw,12.5svh),148px)] font-extrabold uppercase leading-[0.95] tracking-[-0.02em]"
               >
                 <span className="sr-only">Arkar Yan — </span>
                 Built for
@@ -194,7 +194,7 @@ export default function HomeSection() {
                   width={900}
                   height={1482}
                   priority
-                  className="h-[min(52svh,600px)] w-auto max-w-[86vw] object-contain drop-shadow-[0_24px_60px_rgba(37,99,235,0.35)]"
+                  className="h-[min(52svh,600px)] w-auto max-w-[86vw] object-contain [@media(max-height:520px)]:h-[min(40svh,600px)] drop-shadow-[0_24px_60px_rgba(37,99,235,0.35)]"
                 />
               </motion.figure>
             </motion.div>
@@ -232,7 +232,7 @@ export default function HomeSection() {
 
         {/* Bottom bar: scroll hint above the foreground silhouette.
             A button (not a link) so the URL stays "/" — no hash. */}
-        <div className="preview-wrap relative z-30 pb-8 pt-2 sm:pb-10">
+        <div className="preview-wrap relative z-30 pb-8 pt-2 sm:pb-10 [@media(max-height:520px)]:pb-3">
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:justify-between">
             <button
               type="button"

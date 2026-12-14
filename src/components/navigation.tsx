@@ -135,7 +135,7 @@ export default function Navigation() {
                     }
                   : undefined
               }
-              className={`group relative inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-full px-3 text-[13px] font-semibold transition-colors sm:px-5 sm:text-sm ${
+              className={`group relative inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-full px-2 text-[12px] font-semibold transition-colors min-[380px]:px-3 min-[380px]:text-[13px] sm:px-5 sm:text-sm ${
                 active
                   ? 'text-white'
                   : 'text-[#F4F7FF]/85 hover:bg-white/10 hover:text-white'
