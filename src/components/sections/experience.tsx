@@ -6,6 +6,32 @@ import Reveal from '@/components/reveal';
 
 const experiences = [
   {
+    title: 'Founder & Creator',
+    company: 'AtuThin',
+    period: '2024 — Present',
+    type: 'Founder',
+    description:
+      'Founded AtuThin (atuthin.com), a free self-study education platform with 385 courses and 39,736 lessons covering programming, languages, GED and Grade 12.',
+    bullets: [
+      '385 courses / 39,736 lessons published',
+      'Step-by-step self-study lesson design',
+      'Web platform and learner experience',
+    ],
+  },
+  {
+    title: 'Founder & Creator',
+    company: 'YBS AI',
+    period: '2023 — Present',
+    type: 'Founder',
+    description:
+      'Founded YBS AI, an intelligent bus route guide for Yangon with offline functionality, NFC card reading, BFS routing and Burmese voice alerts, published on Google Play.',
+    bullets: [
+      'Yangon bus route guidance with BFS routing',
+      'Offline functionality and NFC card reading',
+      'Burmese voice alerts',
+    ],
+  },
+  {
     title: 'Programming Instructor & Project Manager',
     company: 'YHA Computer',
     period: '2024 — Present',

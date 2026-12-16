@@ -194,7 +194,7 @@ Source: https://github.com/hidecard/CortexEnv`
     technologies: ['Flutter', 'Dart', 'Gemini AI', 'SQLite'],
     category: 'AI / Product',
     status: 'Play Store',
-    role: 'Founder',
+    role: 'Founder & Creator',
     period: '2023–Present',
     featured: true,
     liveDemo: 'https://play.google.com/store/apps/details?id=net.arkaryan.ybs_ai',
@@ -202,7 +202,7 @@ Source: https://github.com/hidecard/CortexEnv`
     detailedDescription: `YBS AI
 An intelligent bus route guide for Yangon with offline functionality, NFC card reading, BFS routing and Burmese voice alerts.
 
-Role: Founder, 2023–Present. Status: Play Store.
+Role: Founder & Creator, 2023–Present. Status: Play Store.
 Live: Google Play (net.arkaryan.ybs_ai)
 Source: https://github.com/hidecard/YBS-AI-App
 Route data: https://github.com/hidecard/yangon-ybs-guide`
@@ -406,27 +406,8 @@ Source: https://github.com/hidecard/CyberSec-Lab`
   }
 ];
 
-/** Slugs that have their own static route folder under src/app/projects/. */
-export const staticProjectSlugs = [
-  'css-labs',
-  'dwmblurglass',
-  'exam-system',
-  'kg-english',
-  'mm-career-ai',
-  'mm-match',
-  'onekit',
-  'photobooth',
-  'programming-keyboard-trainer',
-  'security-labs',
-  'solo-vpn',
-  'ybs-ai',
-  'yha-ai',
-];
-
-/** Project slugs served by the dynamic src/app/projects/[slug] route. */
-export const dynamicProjectSlugs = projects
-  .map((project) => project.slug)
-  .filter((slug) => !staticProjectSlugs.includes(slug));
+/** All project detail pages use the unified dynamic [slug] template. */
+export const dynamicProjectSlugs = projects.map((project) => project.slug);
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);

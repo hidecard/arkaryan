@@ -7,11 +7,28 @@ import {
   dynamicProjectSlugs,
   getProjectBySlug,
 } from '@/data/projects';
+import {
+  archiveDetailExtras,
+  archiveProjects,
+  projectDetailExtras,
+} from '@/data/project-details';
+
+const allDetailSlugs = [
+  ...dynamicProjectSlugs,
+  ...archiveProjects.map((project) => project.slug),
+];
+
+function findProject(slug: string) {
+  return (
+    getProjectBySlug(slug) ??
+    archiveProjects.find((project) => project.slug === slug)
+  );
+}
 
 // Only the projects without a static route folder under src/app/projects/
 // are served here, so this never clashes with the existing detail pages.
 export function generateStaticParams() {
-  return dynamicProjectSlugs.map((slug) => ({ slug }));
+  return allDetailSlugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -20,7 +37,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = findProject(slug);
   if (!project) {
     return { title: 'Project not found' };
   }
@@ -36,9 +53,9 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = findProject(slug);
 
-  if (!project || !dynamicProjectSlugs.includes(slug)) {
+  if (!project || !allDetailSlugs.includes(slug)) {
     notFound();
   }
 
@@ -63,6 +80,15 @@ export default async function ProjectDetailPage({
         .trim()
     )
     .filter(Boolean);
+
+  const extra =
+    projectDetailExtras[slug] ?? archiveDetailExtras[slug];
+  const overviewParagraphs = extra?.overview?.length
+    ? extra.overview
+    : paragraphs;
+  const featureList = project.features?.length
+    ? project.features
+    : extra?.features;
 
   return (
     <div className="bg-[#050B1E] font-sans text-[#F4F7FF]">
@@ -137,7 +163,7 @@ export default async function ProjectDetailPage({
                   Project Overview
                 </h2>
                 <div className="space-y-4">
-                  {paragraphs.map((paragraph) => (
+                  {overviewParagraphs.map((paragraph) => (
                     <p
                       key={paragraph.slice(0, 64)}
                       className="whitespace-pre-line break-words leading-relaxed text-[#9FB0CC]"
@@ -148,13 +174,13 @@ export default async function ProjectDetailPage({
                 </div>
               </div>
 
-              {project.features && project.features.length > 0 && (
+              {featureList && featureList.length > 0 && (
                 <div className="rounded-3xl border border-white/[0.13] bg-[#0A1633] p-6 md:p-8">
                   <h2 className="mb-5 font-sans text-2xl font-bold tracking-[-0.02em] text-[#F4F7FF] md:text-3xl">
                     What it includes
                   </h2>
                   <ul className="space-y-3">
-                    {project.features.map((feature) => (
+                    {featureList.map((feature) => (
                       <li key={feature} className="flex items-start gap-3">
                         <CheckCircle
                           className="mt-0.5 h-5 w-5 shrink-0 text-[#60A5FA]"
@@ -164,6 +190,26 @@ export default async function ProjectDetailPage({
                       </li>
                     ))}
                   </ul>
+                </div>
+              )}
+
+              {extra?.stats && extra.stats.length > 0 && (
+                <div className="rounded-3xl border border-white/[0.13] bg-[#0A1633] p-6 md:p-8">
+                  <h2 className="mb-5 font-sans text-2xl font-bold tracking-[-0.02em] text-[#F4F7FF] md:text-3xl">
+                    At a glance
+                  </h2>
+                  <dl className="grid grid-cols-2 gap-5 sm:grid-cols-3">
+                    {extra.stats.map((stat) => (
+                      <div key={stat.label}>
+                        <dd className="font-sans text-2xl font-extrabold tracking-[-0.02em] text-[#F4F7FF]">
+                          {stat.value}
+                        </dd>
+                        <dt className="mt-1 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9FB0CC]">
+                          {stat.label}
+                        </dt>
+                      </div>
+                    ))}
+                  </dl>
                 </div>
               )}
 
