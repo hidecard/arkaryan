@@ -20,13 +20,13 @@ interface Folder {
 const folders: Folder[] = [
   {
     id: 'projects',
-    count: 16,
+    count: 19,
     label: 'Projects',
     items: [
       { name: 'AtuThin' },
       { name: 'DB Quick-Browser' },
-      { name: 'ZAP Lang' },
-      { name: 'CortexEnv' },
+      { name: 'Mm Cut' },
+      { name: 'Mm Speech' },
     ],
   },
   {

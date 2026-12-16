@@ -24,7 +24,7 @@ export const projects: Project[] = [
 {
     title: 'AtuThin',
     slug: 'atuthin',
-    description: 'A Myanmar-language learning platform for programming and technology — 347 courses and 37,680 lessons with diagrams, quizzes and code examples, including GED and Myanmar Grade 12 courses.',
+    description: 'A Myanmar-language learning platform for programming and technology — 385 courses and 39,736 lessons with diagrams, quizzes and code examples, including GED and Myanmar Grade 12 courses.',
     technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
     category: 'Education',
     status: 'Active',
@@ -33,7 +33,7 @@ export const projects: Project[] = [
     featured: true,
     liveDemo: 'https://www.atuthin.com/',
     detailedDescription: `AtuThin
-A Myanmar-language learning platform for programming and technology — 347 courses and 37,680 lessons with diagrams, quizzes and code examples, including GED and Myanmar Grade 12 courses. Built with React 19 and Vite as a static site, with Google sign-in via Firebase and a Flutter app.
+A Myanmar-language learning platform for programming and technology — 385 courses and 39,736 lessons with diagrams, quizzes and code examples, including GED and Myanmar Grade 12 courses. Built with React 19 and Vite as a static site, with Google sign-in via Firebase and a Flutter app.
 
 Role: Founder & Creator. Status: Active.
 Live: https://www.atuthin.com/`
@@ -69,6 +69,86 @@ Safety first: Read-only profiles are locked at three layers — the UI, the back
 Role: Creator, 2026–Present. Status: Open source, v0.11.0 released for Windows, Linux and macOS (13 release assets including the dbqb CLI, SBOM and checksums; live-tested against 13 database versions in CI).
 Live: https://github.com/hidecard/db-quick-browser/releases/tag/v0.11.0
 Source: https://github.com/hidecard/db-quick-browser`
+  },
+{
+    title: 'Mm Cut',
+    slug: 'mm-cut',
+    description: 'A free cross-platform video editor with on-device auto captions, AI background removal and Burmese AI voice — no API, no watermark, for Android, Windows, macOS and Linux.',
+    technologies: ['Flutter', 'Dart', 'Rust', 'FFmpeg', 'ONNX'],
+    category: 'AI / Product',
+    status: 'Active',
+    role: 'Creator',
+    period: '2026–Present',
+    featured: true,
+    liveDemo: 'https://github.com/hidecard/mm-cut/releases/tag/v0.1.39',
+    source: 'https://github.com/hidecard/mm-cut',
+    features: [
+      'Timeline video editing with a Flutter interface and a Rust core, built for Android, Windows, macOS and Linux.',
+      'On-device Burmese auto captions, AI background removal and Burmese AI voice — no API key and no per-use fee.',
+      'Free and open source with no watermark; releases ship APK, EXE, DMG and DEB builds through GitHub Actions.'
+    ],
+    detailedDescription: `Mm Cut
+A free cross-platform video editor with on-device auto captions, AI background removal and Burmese AI voice — no API, no watermark.
+
+Built with a Flutter interface and a Rust core for Android, Windows, macOS and Linux. The AI features run on-device models, so editing works without an API key or per-use fees.
+
+Role: Creator, 2026–Present. Status: Active, v0.1.39 released.
+Live: https://github.com/hidecard/mm-cut/releases/tag/v0.1.39
+Source: https://github.com/hidecard/mm-cut`
+  },
+{
+    title: 'Mm Speech',
+    slug: 'mm-speech',
+    description: 'A free offline Burmese language toolkit — dictation, transcription with subtitles, AI voice and Zawgyi/Unicode conversion — with on-device models and no API.',
+    technologies: ['Flutter', 'Dart', 'Rust', 'ONNX'],
+    category: 'AI / Product',
+    status: 'Active',
+    role: 'Creator',
+    period: '2026–Present',
+    featured: true,
+    liveDemo: 'https://github.com/hidecard/mm-speech/releases/tag/v0.3.0',
+    source: 'https://github.com/hidecard/mm-speech',
+    features: [
+      'Dictate: offline Burmese speech-to-text with on-device models.',
+      'Transcribe: audio and video to text and subtitles, with subtitle burn-in.',
+      'Speak: Burmese text-to-speech with multiple voices, plus Zawgyi/Unicode conversion.',
+      'One Flutter interface with a Rust core for Android, Windows, macOS and Linux — no API key needed.'
+    ],
+    detailedDescription: `Mm Speech
+A free offline Burmese language toolkit — dictation, transcription with subtitles, AI voice and Zawgyi/Unicode conversion.
+
+Built with a Flutter interface and a Rust core for Android, Windows, macOS and Linux. Speech models run on-device, so it works offline with no API key.
+
+Role: Creator, 2026–Present. Status: Active, v0.3.0 test release.
+Live: https://github.com/hidecard/mm-speech/releases/tag/v0.3.0
+Source: https://github.com/hidecard/mm-speech`
+  },
+{
+    title: 'Mm AI Train Engine',
+    slug: 'mm-ai-train-engine',
+    description: 'A free offline AI training engine and CLI written from scratch in pure Rust — tensor, autodiff, MLP, Transformer and CNN training with custom model output, no framework and no API key.',
+    technologies: ['Rust', 'CLI', 'Flutter'],
+    category: 'Developer tools',
+    status: 'Active',
+    role: 'Creator',
+    period: '2026–Present',
+    featured: true,
+    liveDemo: 'https://github.com/hidecard/mm-ai-train-engine/releases/tag/v0.3.0',
+    source: 'https://github.com/hidecard/mm-ai-train-engine',
+    features: [
+      'Pure Rust, std-only core built from scratch: tensors, automatic differentiation and optimizers such as AdamW.',
+      'Trains MLP, Transformer and CNN (conv2d/maxpool) models from CSV and numeric JSONL data.',
+      'Custom model output definition and save (binary/JSON), export a trained model and reuse it as a bot.',
+      'CLI (train/predict/inspect/demo/export/bot) plus a Flutter Train + Bot app for Android, Windows, macOS and Linux.'
+    ],
+    detailedDescription: `Mm AI Train Engine
+A free offline AI training engine and CLI written from scratch in pure Rust — no framework, no API key.
+
+The engine itself is the project: tensors, automatic differentiation, MLP, Transformer and CNN training implemented by hand in std-only Rust. Train from CSV or numeric JSONL with a custom output definition, save and export the model, then reuse it as a bot from the CLI or the Flutter Train + Bot app.
+
+Role: Creator, 2026–Present. Status: Active, v0.3.0 released.
+Live: https://github.com/hidecard/mm-ai-train-engine/releases/tag/v0.3.0
+Source: https://github.com/hidecard/mm-ai-train-engine`
   },
 {
     title: 'ZAP Lang',

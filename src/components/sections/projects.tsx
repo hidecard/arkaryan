@@ -81,7 +81,7 @@ function ProjectArt({ project, index }: { project: Project; index: number }) {
 
 /**
  * One project card. Memoised so the pinned track's per-scroll progress
- * updates (counter / progress bar) never re-render the 16 SVG cards.
+ * updates (counter / progress bar) never re-render the 19 SVG cards.
  * `index` is the position in the full catalogue (art + number badge),
  * `position` is the position within the active filter (focus scrolling).
  */
@@ -228,7 +228,7 @@ export default function ProjectsSection() {
   const [canNext, setCanNext] = useState(true);
   // Horizontal overflow of the track in px. The pinned stage is exactly
   // 100svh + overflow tall, so vertical scroll maps 1:1 onto the track.
-  // The initial estimate (16 cards) keeps the page height near-final
+  // The initial estimate (19 cards) keeps the page height near-final
   // before the first measurement lands.
   const [overflowPx, setOverflowPx] = useState(5200);
   const overflowRef = useRef(5200);
