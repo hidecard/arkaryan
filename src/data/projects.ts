@@ -41,14 +41,14 @@ Live: https://www.atuthin.com/`
 {
     title: 'DB Quick-Browser',
     slug: 'db-quick-browser',
-    description: 'A fast, safe local database browser for SQLite, MySQL and PostgreSQL — schema explorer, paginated data grid, multi-tab SQL runner and three-layer read-only protection, shipped as Windows, Linux and macOS installers.',
-    technologies: ['Go', 'Wails', 'React', 'TypeScript', 'SQLite', 'MySQL', 'PostgreSQL'],
+    description: 'A fast, safe local database browser for SQLite, MySQL, PostgreSQL, SQL Server and Oracle, with Redis and MongoDB browsers — grouped navigation, connection home cards, paginated data grid, SQL runner and builder, and three-layer read-only protection, shipped as Windows, Linux and macOS installers with a CLI companion.',
+    technologies: ['Go', 'Wails', 'React', 'TypeScript', 'SQLite', 'MySQL', 'PostgreSQL', 'SQL Server', 'Oracle', 'Redis', 'MongoDB'],
     category: 'Developer tools',
     status: 'Open source',
     role: 'Creator',
     period: '2026–Present',
     featured: true,
-    liveDemo: 'https://github.com/hidecard/db-quick-browser/releases/tag/v0.3.0',
+    liveDemo: 'https://github.com/hidecard/db-quick-browser/releases/tag/v0.11.0',
     source: 'https://github.com/hidecard/db-quick-browser',
     features: [
       'Schema explorer with lazy-loaded tables, columns, indexes and foreign keys, plus foreign-key quick jump and referenced-by lookup.',
@@ -66,8 +66,8 @@ The approach: A Go backend behind a dialect interface keeps SQLite, MySQL and Po
 
 Safety first: Read-only profiles are locked at three layers — the UI, the backend and the database session itself. Passwords live in the OS keyring, never in the app database, and destructive statements need explicit confirmation.
 
-Role: Creator, 2026–Present. Status: Open source, v0.3.0 released for Windows, Linux and macOS.
-Live: https://github.com/hidecard/db-quick-browser/releases/tag/v0.3.0
+Role: Creator, 2026–Present. Status: Open source, v0.11.0 released for Windows, Linux and macOS (13 release assets including the dbqb CLI, SBOM and checksums; live-tested against 13 database versions in CI).
+Live: https://github.com/hidecard/db-quick-browser/releases/tag/v0.11.0
 Source: https://github.com/hidecard/db-quick-browser`
   },
 {
