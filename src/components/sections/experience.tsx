@@ -8,7 +8,7 @@ const experiences = [
   {
     title: 'Founder & Creator',
     company: 'AtuThin',
-    period: '2024 — Present',
+    period: '2026 — Present',
     type: 'Founder',
     description:
       'Founded AtuThin (atuthin.com), a free self-study education platform with 385 courses and 39,736 lessons covering programming, languages, GED and Grade 12.',
@@ -21,7 +21,7 @@ const experiences = [
   {
     title: 'Founder & Creator',
     company: 'YBS AI',
-    period: '2023 — Present',
+    period: '2025 — Present',
     type: 'Founder',
     description:
       'Founded YBS AI, an intelligent bus route guide for Yangon with offline functionality, NFC card reading, BFS routing and Burmese voice alerts, published on Google Play.',

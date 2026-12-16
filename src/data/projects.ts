@@ -29,7 +29,7 @@ export const projects: Project[] = [
     category: 'Education',
     status: 'Active',
     role: 'Founder & Creator',
-    period: '2024–Present',
+    period: '2026–Present',
     featured: true,
     liveDemo: 'https://www.atuthin.com/',
     detailedDescription: `AtuThin
@@ -195,14 +195,14 @@ Source: https://github.com/hidecard/CortexEnv`
     category: 'AI / Product',
     status: 'Play Store',
     role: 'Founder & Creator',
-    period: '2023–Present',
+    period: '2025–Present',
     featured: true,
     liveDemo: 'https://play.google.com/store/apps/details?id=net.arkaryan.ybs_ai',
     source: 'https://github.com/hidecard/YBS-AI-App',
     detailedDescription: `YBS AI
 An intelligent bus route guide for Yangon with offline functionality, NFC card reading, BFS routing and Burmese voice alerts.
 
-Role: Founder & Creator, 2023–Present. Status: Play Store.
+Role: Founder & Creator, 2025–Present. Status: Play Store.
 Live: Google Play (net.arkaryan.ybs_ai)
 Source: https://github.com/hidecard/YBS-AI-App
 Route data: https://github.com/hidecard/yangon-ybs-guide`
