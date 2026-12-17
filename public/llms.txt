@@ -5,7 +5,7 @@ Site: https://arkaryan.net/
 About
 - Arkar Yan is a full-stack developer, software architect, and educator.
 - He builds modern web/mobile systems and teaches practical development to Myanmar students.
-- Core domains: enterprise SaaS, AI solutions, cybersecurity advocacy, and software architecture. Created 200+ projects including YBS AI, MM Match, Solo VPN, KG English, DWMBlurGlass, OneKit, and MM Career AI.
+- Core domains: enterprise SaaS, AI solutions, cybersecurity advocacy, and software architecture. Founder & Creator of AtuThin (atuthin.com, 385 courses / 39,736 lessons) and YBS AI. 19 featured projects including AtuThin, Database Engineering Studio, Mm Cut, Mm Speech, Mm AI Train Engine, ZAP Lang, CortexEnv and YBS AI.
 
 What you can find on this site
 - Portfolio & personal profile
@@ -23,6 +23,13 @@ Topics / Skills
 - Cybersecurity & incident response (educational content)
 
 Projects by Arkar Yan
+- AtuThin: Myanmar self-study platform, 385 courses / 39,736 lessons (atuthin.com)
+- Database Engineering Studio: local database engineering platform (Go + Wails + React)
+- Mm Cut: free cross-platform video editor with on-device Burmese AI captions/voice
+- Mm Speech: offline Burmese dictation, transcription, AI voice and Zawgyi/Unicode conversion
+- Mm AI Train Engine: pure-Rust AI training engine and CLI built from scratch
+- ZAP Lang: programming language with Rust runtime
+- CortexEnv: Rust sandbox runtime (Wasmtime + Axum)
 - YBS AI (Intelligent Public Transport): AI-powered bus route guide for Yangon, Myanmar
 - MM Match: Tinder-style Telegram dating bot with swipe functionality
 - Solo VPN: Java Native VPN application with secure network protocols
@@ -36,7 +43,6 @@ Projects by Arkar Yan
 - CSS-Labs: Web-based CSS layout learning tool
 - Security Labs Web Platform: Interactive cybersecurity learning platform
 - Programming Keyboard Trainer: Flutter desktop app for typing practice
-- OneKit Framework: Custom lightweight JavaScript framework
 - Mobile App Portfolio: Various utility software on Google Play Store
 
 Identity / Branding
@@ -46,5 +52,5 @@ Identity / Branding
 Contact
 - Email: info@arkaryan.net
 
-Last updated: 2026-07-29
+Last updated: 2026-12-17
 
