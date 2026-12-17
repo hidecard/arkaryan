@@ -6,7 +6,7 @@ import ProjectsSection from '@/components/sections/projects';
 
 export const metadata: Metadata = {
   title: 'Selected Work',
-  description: 'Selected work by Arkar Yan — AtuThin, ZAP Lang, CortexEnv, YBS AI, WeCare, SmartZay and more products, tools and experiments.',
+  description: 'Selected work by Arkar Yan — AtuThin, Database Engineering Studio, Mm Cut, Mm Speech, Mm AI Train Engine, ZAP Lang, CortexEnv, YBS AI and more products, tools and experiments.',
   alternates: { canonical: 'https://arkaryan.net/selected-work' },
 };
 
