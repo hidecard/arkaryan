@@ -106,7 +106,7 @@ Source: https://github.com/hidecard/mm-cut`
     role: 'Creator',
     period: '2026–Present',
     featured: true,
-    liveDemo: 'https://github.com/hidecard/mm-speech/releases/tag/v0.3.0',
+    liveDemo: 'https://github.com/hidecard/mm-speech/releases/tag/v0.4.0',
     source: 'https://github.com/hidecard/mm-speech',
     features: [
       'Dictate: offline Burmese speech-to-text with on-device models.',
@@ -119,8 +119,8 @@ A free offline Burmese language toolkit — dictation, transcription with subtit
 
 Built with a Flutter interface and a Rust core for Android, Windows, macOS and Linux. Speech models run on-device, so it works offline with no API key.
 
-Role: Creator, 2026–Present. Status: Active, v0.3.0 test release.
-Live: https://github.com/hidecard/mm-speech/releases/tag/v0.3.0
+Role: Creator, 2026–Present. Status: Active, v0.4.0 released.
+Live: https://github.com/hidecard/mm-speech/releases/tag/v0.4.0
 Source: https://github.com/hidecard/mm-speech`
   },
 {
@@ -133,12 +133,12 @@ Source: https://github.com/hidecard/mm-speech`
     role: 'Creator',
     period: '2026–Present',
     featured: true,
-    liveDemo: 'https://github.com/hidecard/mm-ai-train-engine/releases/tag/v0.3.0',
+    liveDemo: 'https://github.com/hidecard/mm-ai-train-engine/releases/tag/v0.6.0',
     source: 'https://github.com/hidecard/mm-ai-train-engine',
     features: [
       'Pure Rust, std-only core built from scratch: tensors, automatic differentiation and optimizers such as AdamW.',
-      'Trains MLP, Transformer and CNN (conv2d/maxpool) models from CSV and numeric JSONL data.',
-      'Custom model output definition and save (binary/JSON), export a trained model and reuse it as a bot.',
+      'Trains MLP, Transformer and CNN (conv2d/maxpool) models from CSV, numeric JSONL, SQLite, PDF text and PNG/PGM/PPM images.',
+      'Custom model output definition and save (binary/JSON/GGUF), export a trained model and reuse it as a bot.',
       'CLI (train/predict/inspect/demo/export/bot) plus a Flutter Train + Bot app for Android, Windows, macOS and Linux.'
     ],
     detailedDescription: `Mm AI Train Engine
@@ -146,8 +146,8 @@ A free offline AI training engine and CLI written from scratch in pure Rust — 
 
 The engine itself is the project: tensors, automatic differentiation, MLP, Transformer and CNN training implemented by hand in std-only Rust. Train from CSV or numeric JSONL with a custom output definition, save and export the model, then reuse it as a bot from the CLI or the Flutter Train + Bot app.
 
-Role: Creator, 2026–Present. Status: Active, v0.3.0 released.
-Live: https://github.com/hidecard/mm-ai-train-engine/releases/tag/v0.3.0
+Role: Creator, 2026–Present. Status: Active, v0.6.0 released.
+Live: https://github.com/hidecard/mm-ai-train-engine/releases/tag/v0.6.0
 Source: https://github.com/hidecard/mm-ai-train-engine`
   },
 {
