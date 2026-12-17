@@ -48,7 +48,7 @@ Live: https://www.atuthin.com/`
     role: 'Creator',
     period: '2026–Present',
     featured: true,
-    liveDemo: 'https://github.com/hidecard/db-quick-browser/releases/tag/v1.1.0',
+    liveDemo: 'https://github.com/hidecard/db-quick-browser/releases/tag/v1.1.1',
     source: 'https://github.com/hidecard/db-quick-browser',
     features: [
       'Schema explorer with lazy-loaded tables, columns, indexes and foreign keys, plus foreign-key quick jump and referenced-by lookup.',
@@ -66,8 +66,8 @@ The approach: A Go backend behind a dialect interface keeps SQLite, MySQL and Po
 
 Safety first: Read-only profiles are locked at three layers — the UI, the backend and the database session itself. Passwords live in the OS keyring, never in the app database, and destructive statements need explicit confirmation.
 
-Role: Creator, 2026–Present. Status: Open source, v1.1.0 released for Windows, Linux and macOS (14 release assets including the dbes CLI, SBOM and checksums; live-tested against 13 database versions in CI).
-Live: https://github.com/hidecard/db-quick-browser/releases/tag/v1.1.0
+Role: Creator, 2026–Present. Status: Open source, v1.1.1 released for Windows, Linux and macOS (14 release assets including the dbes CLI, SBOM and checksums; live-tested against 13 database versions in CI).
+Live: https://github.com/hidecard/db-quick-browser/releases/tag/v1.1.1
 Source: https://github.com/hidecard/db-quick-browser`
   },
 {
