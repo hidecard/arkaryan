@@ -42,7 +42,7 @@ export async function generateMetadata({
     return { title: 'Project not found' };
   }
   return {
-    title: `${project.title} | Arkar Yan`,
+    title: project.title,
     description: project.description,
   };
 }
