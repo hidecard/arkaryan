@@ -39,16 +39,16 @@ Role: Founder & Creator. Status: Active.
 Live: https://www.atuthin.com/`
   },
 {
-    title: 'DB Quick-Browser',
+    title: 'Database Engineering Studio',
     slug: 'db-quick-browser',
-    description: 'A fast, safe local database browser for SQLite, MySQL, PostgreSQL, SQL Server and Oracle, with Redis and MongoDB browsers — grouped navigation, connection home cards, paginated data grid, SQL runner and builder, and three-layer read-only protection, shipped as Windows, Linux and macOS installers with a CLI companion.',
+    description: 'Design. Query. Compare. Engineer. A professional database engineering desktop platform for SQLite, MySQL, PostgreSQL, SQL Server and Oracle, with Redis and MongoDB browsers — grouped navigation, connection home cards, paginated data grid, SQL runner and builder, and three-layer read-only protection, shipped as Windows, Linux and macOS installers with a CLI companion.',
     technologies: ['Go', 'Wails', 'React', 'TypeScript', 'SQLite', 'MySQL', 'PostgreSQL', 'SQL Server', 'Oracle', 'Redis', 'MongoDB'],
     category: 'Developer tools',
     status: 'Open source',
     role: 'Creator',
     period: '2026–Present',
     featured: true,
-    liveDemo: 'https://github.com/hidecard/db-quick-browser/releases/tag/v0.11.0',
+    liveDemo: 'https://github.com/hidecard/db-quick-browser/releases/tag/v1.0.0',
     source: 'https://github.com/hidecard/db-quick-browser',
     features: [
       'Schema explorer with lazy-loaded tables, columns, indexes and foreign keys, plus foreign-key quick jump and referenced-by lookup.',
@@ -59,15 +59,15 @@ Live: https://www.atuthin.com/`
       'ERD view, schema compare with migration SQL preview, code generation for Laravel, Go and TypeScript, backup/dump and a Ctrl+K command palette.',
       'Released for Windows (installer and portable .exe), Linux (.deb) and macOS (.dmg) through GitHub Actions.'
     ],
-    detailedDescription: `DB Quick-Browser
-A fast, safe local database browser for SQLite, MySQL and PostgreSQL — built for daily use, opening quickly and making it hard to change the wrong database by accident.
+    detailedDescription: `Database Engineering Studio
+Design. Query. Compare. Engineer. A professional, safe-by-default database engineering platform for SQLite, MySQL and PostgreSQL — built for daily use, opening quickly and making it hard to change the wrong database by accident.
 
 The approach: A Go backend behind a dialect interface keeps SQLite, MySQL and PostgreSQL differences in one place, while the React and TypeScript frontend talks to it through typed Wails bindings. Identifiers are whitelisted against the schema and quoted per dialect, values are always bound parameters, and every mutation is previewed as SQL before it runs in a transaction.
 
 Safety first: Read-only profiles are locked at three layers — the UI, the backend and the database session itself. Passwords live in the OS keyring, never in the app database, and destructive statements need explicit confirmation.
 
-Role: Creator, 2026–Present. Status: Open source, v0.11.0 released for Windows, Linux and macOS (13 release assets including the dbqb CLI, SBOM and checksums; live-tested against 13 database versions in CI).
-Live: https://github.com/hidecard/db-quick-browser/releases/tag/v0.11.0
+Role: Creator, 2026–Present. Status: Open source, v1.0.0 released for Windows, Linux and macOS (14 release assets including the dbes CLI, SBOM and checksums; live-tested against 13 database versions in CI).
+Live: https://github.com/hidecard/db-quick-browser/releases/tag/v1.0.0
 Source: https://github.com/hidecard/db-quick-browser`
   },
 {

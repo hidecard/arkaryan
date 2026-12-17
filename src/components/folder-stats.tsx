@@ -24,7 +24,7 @@ const folders: Folder[] = [
     label: 'Projects',
     items: [
       { name: 'AtuThin' },
-      { name: 'DB Quick-Browser' },
+      { name: 'Database Engineering Studio' },
       { name: 'Mm Cut' },
       { name: 'Mm Speech' },
     ],
