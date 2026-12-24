@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     template: "%s | Arkar Yan",
   },
   description: "I'm Arkar Yan — a product engineer based in Yangon, Myanmar. I build practical web and mobile products, developer tools and AI-powered features. My work is shaped by teaching: I break problems down until the solution is clear, then build it to last.",
-  keywords: ["Arkar Yan", "Full-Stack & AI Product Engineer", "Product Engineer", "Software Engineer", "Yangon Myanmar", "ZAP Lang", "CortexEnv", "YBS AI", "WeCare", "SmartZay", "MM Match", "MM Career AI", "Security Labs", "CSS-Labs", "OneKit", "Solo VPN", "KG English", "Zap VS Code Ext", "Code Notes Manager", "AtuThin", "Database Engineering Studio", "Mm Cut", "Mm Speech", "Mm AI Train Engine", "TypeScript", "Rust", "Flutter", "Laravel", "Next.js", "React.js", "Gemini AI", "k Square", "Myanmar Cyber Ghost", "Power Agriculture Myanmar", "YHA Computer"],
+  keywords: ["Arkar Yan", "Full-Stack & AI Product Engineer", "Product Engineer", "Software Engineer", "Yangon Myanmar", "Zepa Lang", "CortexEnv", "YBS AI", "WeCare", "SmartZay", "MM Match", "MM Career AI", "Security Labs", "CSS-Labs", "OneKit", "Solo VPN", "KG English", "Zepa VS Code Ext", "Code Notes Manager", "AtuThin", "Database Engineering Studio", "Mm Cut", "Mm Speech", "Mm AI Train Engine", "TypeScript", "Rust", "Flutter", "Laravel", "Next.js", "React.js", "Gemini AI", "k Square", "Myanmar Cyber Ghost", "Power Agriculture Myanmar", "YHA Computer"],
   authors: [{ name: "Arkar Yan" }],
   creator: "Arkar Yan",
   publisher: "Arkar Yan",
