@@ -67,7 +67,7 @@ export default function RootLayout({
                "Node.js",
                "TypeScript",
                "Tailwind CSS",
-               "ZAP Lang",
+               "Zepa Lang",
                "CortexEnv",
                "YBS AI - Intelligent Bus Route Guide",
                "WeCare",
@@ -79,7 +79,7 @@ export default function RootLayout({
                "MM Career AI",
                "Security Labs",
                "CSS-Labs",
-               "Zap VS Code Extension",
+               "Zepa VS Code Extension",
                "Code Notes Manager",
              ],
             sameAs: [

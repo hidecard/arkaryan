@@ -14,7 +14,7 @@ import {
 const skillIcons: Record<string, LucideIcon> = {
   // Programming Languages & Core Tech
   'JavaScript': Braces, 'TypeScript': FileCode2, 'PHP': Code2, 'Python': Terminal,
-  'C#': Hash, 'Rust': Cog, 'Dart': Target, 'Java': Coffee, 'ZAP': Zap,
+  'C#': Hash, 'Rust': Cog, 'Dart': Target, 'Java': Coffee, 'Zepa': Zap,
   'SQL / Query Languages': Database, 'Next.js': Triangle, 'React.js': Atom,
   'Vue.js': Layers, 'Node.js': Hexagon, 'Express.js': Route, 'Laravel': Layers3,
   'Inertia.js': Link2, 'Flutter & Dart': Smartphone, 'Bootstrap': LayoutGrid,
@@ -69,7 +69,7 @@ const skillGroups = [
       "Rust",
       "Dart",
       "Java",
-      "ZAP",
+      "Zepa",
       "SQL / Query Languages",
       "Next.js",
       "React.js",

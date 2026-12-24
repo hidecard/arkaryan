@@ -151,8 +151,8 @@ Live: https://github.com/hidecard/mm-ai-train-engine/releases/tag/v0.3.0
 Source: https://github.com/hidecard/mm-ai-train-engine`
   },
 {
-    title: 'ZAP Lang',
-    slug: 'zap-lang',
+    title: 'Zepa Lang',
+    slug: 'zepa-lang',
     description: 'A fast, expressive programming language and developer tool with a Rust runtime, dynamic typing and a self-hosting compiler toolchain.',
     technologies: ['Rust', 'Compiler', 'CLI', 'TypeScript'],
     category: 'Developer tools',
@@ -161,13 +161,13 @@ Source: https://github.com/hidecard/mm-ai-train-engine`
     period: '2024–Present',
     featured: true,
     liveDemo: 'https://zap-lang.hidecard1500.workers.dev',
-    source: 'https://github.com/hidecard/zap',
-    detailedDescription: `ZAP Lang
+    source: 'https://github.com/hidecard/zepa',
+    detailedDescription: `Zepa Lang (formerly Zap)
 A fast, expressive programming language and developer tool with a Rust runtime, dynamic typing and a self-hosting compiler toolchain.
 
 Role: Creator & Lead Developer, 2024–Present. Status: Active.
 Live: https://zap-lang.hidecard1500.workers.dev
-Source: https://github.com/hidecard/zap
+Source: https://github.com/hidecard/zepa
 Also published on the VS Code Marketplace.`
   },
 {
@@ -292,17 +292,17 @@ Live: https://mm-career-ai.vercel.app/
 Source: https://github.com/hidecard/mm-career-ai`
   },
 {
-    title: 'Zap VS Code Ext',
-    slug: 'zap-vs-code-ext',
-    description: 'Official Visual Studio Code syntax highlighting and language extension for the ZAP programming language.',
+    title: 'Zepa VS Code Ext',
+    slug: 'zepa-vs-code-ext',
+    description: 'Official Visual Studio Code syntax highlighting and language extension for the Zepa programming language.',
     technologies: ['TypeScript', 'VS Code API', 'tmLanguage'],
     category: 'Developer tools',
     status: 'Published',
     role: 'Creator',
     period: '2023–Present',
     featured: true,
-    detailedDescription: `Zap VS Code Ext
-Official Visual Studio Code syntax highlighting and language extension for the ZAP programming language.
+    detailedDescription: `Zepa VS Code Ext
+Official Visual Studio Code syntax highlighting and language extension for the Zepa programming language.
 
 Role: Creator, 2023–Present. Status: Published.`
   },
