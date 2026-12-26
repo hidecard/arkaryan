@@ -194,6 +194,7 @@ export default function HomeSection() {
                   width={900}
                   height={1482}
                   priority
+                  fetchPriority="high"
                   className="h-[min(52svh,600px)] w-auto max-w-[86vw] object-contain lg:h-[min(62svh,680px)] [@media(max-height:700px)]:lg:h-[min(56svh,680px)] [@media(max-height:520px)]:h-[min(40svh,600px)] drop-shadow-[0_24px_60px_rgba(37,99,235,0.35)]"
                 />
               </motion.figure>

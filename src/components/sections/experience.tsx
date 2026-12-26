@@ -11,9 +11,9 @@ const experiences = [
     period: '2026 — Present',
     type: 'Founder',
     description:
-      'Founded AtuThin (atuthin.com), a free self-study education platform with 385 courses and 39,736 lessons covering programming, languages, GED and Grade 12.',
+      'Founded AtuThin (atuthin.com), a free self-study education platform with 396 courses and 40,133 lessons covering programming, languages, GED and Grade 12.',
     bullets: [
-      '385 courses / 39,736 lessons published',
+      '396 courses / 40,133 lessons published',
       'Step-by-step self-study lesson design',
       'Web platform and learner experience',
     ],

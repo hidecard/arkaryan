@@ -33,6 +33,7 @@ export default function AboutSection() {
                 alt="Portrait of Arkar Yan"
                 width={1219}
                 height={1659}
+                sizes="(max-width: 1024px) 440px, 440px"
                 className="aspect-[4/5] w-full object-cover [mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)]"
               />
               <div
