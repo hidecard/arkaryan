@@ -7,16 +7,7 @@ const nextConfig = {
   reactStrictMode: false,
   async redirects() {
     return [
-      {
-        source: "/projects/zap-lang",
-        destination: "/projects/zepa-lang",
-        permanent: true,
-      },
-      {
-        source: "/projects/zap-vs-code-ext",
-        destination: "/projects/zepa-vs-code-ext",
-        permanent: true,
-      },
+      { source: '/projects/zap-lang', destination: '/projects/zepa-lang', permanent: true },
     ];
   },
 };
