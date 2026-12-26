@@ -1,4 +1,4 @@
-// Projects data — synced to the live site (arkaryan.net) 2026-12-11.
+// Projects data — freshness update 2026-12-26 (live diff: arkaryan.net/selected-work, 19 cards; Zepa slug/title already live).
 // Order, titles, descriptions, categories, statuses, roles, periods,
 // technologies and links match the live Selected Work section.
 // Extracted from src/components/sections/projects.tsx so the homepage
@@ -24,7 +24,7 @@ export const projects: Project[] = [
 {
     title: 'AtuThin',
     slug: 'atuthin',
-    description: 'A Myanmar-language learning platform for programming and technology — 385 courses and 39,736 lessons with diagrams, quizzes and code examples, including GED and Myanmar Grade 12 courses.',
+    description: 'A Myanmar-language learning platform for programming and technology — 396 courses and 40,133 lessons with diagrams, quizzes and code examples, including GED and Myanmar Grade 12 courses, plus the Mm Exam, Mm Lang Exam, Mm Code and Mm Kids Code ecosystem apps.',
     technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
     category: 'Education',
     status: 'Active',
@@ -33,7 +33,7 @@ export const projects: Project[] = [
     featured: true,
     liveDemo: 'https://www.atuthin.com/',
     detailedDescription: `AtuThin
-A Myanmar-language learning platform for programming and technology — 385 courses and 39,736 lessons with diagrams, quizzes and code examples, including GED and Myanmar Grade 12 courses. Built with React 19 and Vite as a static site, with Google sign-in via Firebase and a Flutter app.
+A Myanmar-language learning platform for programming and technology — 396 courses and 40,133 lessons with diagrams, quizzes and code examples, including GED and Myanmar Grade 12 courses, plus the Mm Exam, Mm Lang Exam, Mm Code and Mm Kids Code ecosystem apps. Built with React 19 and Vite as a static site, with Google sign-in via Firebase and a Flutter app.
 
 Role: Founder & Creator. Status: Active.
 Live: https://www.atuthin.com/`
@@ -80,47 +80,49 @@ Source: https://github.com/hidecard/db-quick-browser`
     role: 'Creator',
     period: '2026–Present',
     featured: true,
-    liveDemo: 'https://github.com/hidecard/mm-cut/releases/tag/v0.1.39',
+    liveDemo: 'https://github.com/hidecard/mm-cut/releases/tag/v0.6.0',
     source: 'https://github.com/hidecard/mm-cut',
     features: [
       'Timeline video editing with a Flutter interface and a Rust core, built for Android, Windows, macOS and Linux.',
       'On-device Burmese auto captions, AI background removal and Burmese AI voice — no API key and no per-use fee.',
-      'Free and open source with no watermark; releases ship APK, EXE, DMG and DEB builds through GitHub Actions.'
+      'Chroma key, masks, easing curves and Burmese captions (v0.6.0).',
+      'Free and open source with no watermark; releases ship APK, EXE, DMG and DEB builds through GitHub Actions. Preview is an approximation; some builds are unsigned/self-signed.'
     ],
     detailedDescription: `Mm Cut
 A free cross-platform video editor with on-device auto captions, AI background removal and Burmese AI voice — no API, no watermark.
 
 Built with a Flutter interface and a Rust core for Android, Windows, macOS and Linux. The AI features run on-device models, so editing works without an API key or per-use fees.
 
-Role: Creator, 2026–Present. Status: Active, v0.1.39 released.
-Live: https://github.com/hidecard/mm-cut/releases/tag/v0.1.39
+Role: Creator, 2026–Present. Status: Active, v0.6.0 released (22 assets). Note: preview is an approximation of the final render, and some builds are unsigned or self-signed.
+Live: https://github.com/hidecard/mm-cut/releases/tag/v0.6.0
 Source: https://github.com/hidecard/mm-cut`
   },
 {
     title: 'Mm Speech',
     slug: 'mm-speech',
-    description: 'A free offline Burmese language toolkit — dictation, transcription with subtitles, AI voice and Zawgyi/Unicode conversion — with on-device models and no API.',
+    description: 'A free offline Burmese language toolkit — dictation, transcription with subtitles, AI voice, Zawgyi/Unicode conversion, subtitle tools and a PDF reader — with on-device models and no API.',
     technologies: ['Flutter', 'Dart', 'Rust', 'ONNX'],
     category: 'AI / Product',
     status: 'Active',
     role: 'Creator',
     period: '2026–Present',
     featured: true,
-    liveDemo: 'https://github.com/hidecard/mm-speech/releases/tag/v0.3.0',
+    liveDemo: 'https://github.com/hidecard/mm-speech/releases/tag/v1.2.0',
     source: 'https://github.com/hidecard/mm-speech',
     features: [
       'Dictate: offline Burmese speech-to-text with on-device models.',
       'Transcribe: audio and video to text and subtitles, with subtitle burn-in.',
       'Speak: Burmese text-to-speech with multiple voices, plus Zawgyi/Unicode conversion.',
+      'Convert and Subtitle tools, plus a PDF reader (v1.2.0).',
       'One Flutter interface with a Rust core for Android, Windows, macOS and Linux — no API key needed.'
     ],
     detailedDescription: `Mm Speech
-A free offline Burmese language toolkit — dictation, transcription with subtitles, AI voice and Zawgyi/Unicode conversion.
+A free offline Burmese language toolkit — dictation, transcription with subtitles, AI voice, Zawgyi/Unicode conversion, subtitle tools and a PDF reader.
 
 Built with a Flutter interface and a Rust core for Android, Windows, macOS and Linux. Speech models run on-device, so it works offline with no API key.
 
-Role: Creator, 2026–Present. Status: Active, v0.3.0 test release.
-Live: https://github.com/hidecard/mm-speech/releases/tag/v0.3.0
+Role: Creator, 2026–Present. Status: Active, v1.2.0 released.
+Live: https://github.com/hidecard/mm-speech/releases/tag/v1.2.0
 Source: https://github.com/hidecard/mm-speech`
   },
 {
@@ -133,12 +135,12 @@ Source: https://github.com/hidecard/mm-speech`
     role: 'Creator',
     period: '2026–Present',
     featured: true,
-    liveDemo: 'https://github.com/hidecard/mm-ai-train-engine/releases/tag/v0.3.0',
+    liveDemo: 'https://github.com/hidecard/mm-ai-train-engine/releases/tag/v1.4.0',
     source: 'https://github.com/hidecard/mm-ai-train-engine',
     features: [
       'Pure Rust, std-only core built from scratch: tensors, automatic differentiation and optimizers such as AdamW.',
-      'Trains MLP, Transformer and CNN (conv2d/maxpool) models from CSV and numeric JSONL data.',
-      'Custom model output definition and save (binary/JSON), export a trained model and reuse it as a bot.',
+      'Trains MLP, Transformer and CNN (conv2d/maxpool) models from CSV, numeric JSONL, SQLite, PDF text and PNG/PGM/PPM images.',
+      'Custom model output definition and save (binary/JSON/GGUF), export a trained model and reuse it as a bot.',
       'CLI (train/predict/inspect/demo/export/bot) plus a Flutter Train + Bot app for Android, Windows, macOS and Linux.'
     ],
     detailedDescription: `Mm AI Train Engine
@@ -146,34 +148,35 @@ A free offline AI training engine and CLI written from scratch in pure Rust — 
 
 The engine itself is the project: tensors, automatic differentiation, MLP, Transformer and CNN training implemented by hand in std-only Rust. Train from CSV or numeric JSONL with a custom output definition, save and export the model, then reuse it as a bot from the CLI or the Flutter Train + Bot app.
 
-Role: Creator, 2026–Present. Status: Active, v0.3.0 released.
-Live: https://github.com/hidecard/mm-ai-train-engine/releases/tag/v0.3.0
+Role: Creator, 2026–Present. Status: Active, v1.4.0 released.
+Live: https://github.com/hidecard/mm-ai-train-engine/releases/tag/v1.4.0
 Source: https://github.com/hidecard/mm-ai-train-engine`
   },
 {
-    title: 'Zepa Lang',
+    title: 'Zepa',
     slug: 'zepa-lang',
-    description: 'A fast, expressive programming language and developer tool with a Rust runtime, dynamic typing and a self-hosting compiler toolchain.',
+    description: 'Zepa (ဇီပါ), formerly Zap — a programming language with a Rust compiler, VM and toolchain (.zp files), B4-certified, with a VS Code extension, SDKs and a browser playground (Zepa Studio). The CLI is the Rust reference implementation.',
     technologies: ['Rust', 'Compiler', 'CLI', 'TypeScript'],
     category: 'Developer tools',
     status: 'Active',
     role: 'Creator & Lead Developer',
     period: '2024–Present',
     featured: true,
-    liveDemo: 'https://zap-lang.hidecard1500.workers.dev',
+    liveDemo: 'https://zepalang-dev.github.io/zepa-studio/',
     source: 'https://github.com/hidecard/zepa',
-    detailedDescription: `Zepa Lang (formerly Zap)
-A fast, expressive programming language and developer tool with a Rust runtime, dynamic typing and a self-hosting compiler toolchain.
+    detailedDescription: `Zepa
+Zepa (ဇီပါ), formerly Zap — a programming language with a Rust compiler, VM and toolchain (.zp files). B4 certification re-earned 2026-12-25; latest release v2.12.0. The CLI is the Rust reference implementation (self-hosting is a goal, not a current claim). Includes a VS Code extension and SDKs.
 
 Role: Creator & Lead Developer, 2024–Present. Status: Active.
-Live: https://zap-lang.hidecard1500.workers.dev
+Live: https://zepalang-dev.github.io/zepa-studio/ (Zepa Studio WASM playground)
+Docs: https://zepalang-dev.github.io/Zepa-Docs/
 Source: https://github.com/hidecard/zepa
 Also published on the VS Code Marketplace.`
   },
 {
     title: 'CortexEnv',
     slug: 'cortexenv',
-    description: 'A secure execution sandbox and Rust workspace for AI-generated code featuring Wasmtime WASM isolation and resource limits.',
+    description: 'A secure execution sandbox and Rust workspace for AI-generated code featuring Wasmtime WASM isolation and resource limits. Phase 29 adds a multi-node worker pool, autoscaling, multi-region support, GPU profiles and vertical labs; the external beta gate is still in progress.',
     technologies: ['Rust', 'Wasmtime', 'WebAssembly', 'Security'],
     category: 'Security / AI',
     status: 'Open source',
@@ -184,13 +187,15 @@ Also published on the VS Code Marketplace.`
     detailedDescription: `CortexEnv
 A secure execution sandbox and Rust workspace for AI-generated code featuring Wasmtime WASM isolation and resource limits.
 
-Role: Creator, 2024–Present. Status: Open source.
+Phase 29: multi-node worker pool with exactly-once delivery, autoscaling, multi-region/residency, GPU/ML profiles and vertical labs. The external beta gate has not passed yet — security review, staging and pilot evidence are still in progress.
+
+Role: Creator, 2024–Present. Status: Open source, Phase 29 (beta gate in progress).
 Source: https://github.com/hidecard/CortexEnv`
   },
 {
     title: 'YBS AI',
     slug: 'ybs-ai',
-    description: 'An intelligent bus route guide for Yangon with offline functionality, NFC card reading, BFS routing and Burmese voice alerts.',
+    description: 'Yangon YBS Guide (YBS AI) v3.6.2 — an intelligent bus route guide for Yangon with offline routes, nearest stops, NFC card reading, BFS routing and Burmese voice alerts.',
     technologies: ['Flutter', 'Dart', 'Gemini AI', 'SQLite'],
     category: 'AI / Product',
     status: 'Play Store',
@@ -202,10 +207,163 @@ Source: https://github.com/hidecard/CortexEnv`
     detailedDescription: `YBS AI
 An intelligent bus route guide for Yangon with offline functionality, NFC card reading, BFS routing and Burmese voice alerts.
 
-Role: Founder & Creator, 2025–Present. Status: Play Store.
+Role: Founder & Creator, 2025–Present. Status: Play Store, v3.6.2.
 Live: Google Play (net.arkaryan.ybs_ai)
 Source: https://github.com/hidecard/YBS-AI-App
 Route data: https://github.com/hidecard/yangon-ybs-guide`
+  },
+{
+    title: 'Mm Exam',
+    slug: 'mm-exam',
+    description: 'Offline Burmese GED + Grade 12 exam preparation — lessons, diagrams, mocks and weak-topic drills, part of the AtuThin ecosystem (v1.5.2).',
+    technologies: ['Flutter', 'Dart', 'SQLite'],
+    category: 'Education',
+    status: 'Active',
+    role: 'Creator',
+    period: '2026–Present',
+    featured: true,
+    liveDemo: 'https://github.com/hidecard/mm-exam/releases/tag/v1.5.2',
+    source: 'https://github.com/hidecard/mm-exam',
+    detailedDescription: `Mm Exam
+Offline Burmese GED + Grade 12 exam preparation with lessons, diagrams, mock exams and weak-topic drills. Part of the AtuThin ecosystem; own-written material in old-question style.
+
+Role: Creator, 2026–Present. Status: Active, v1.5.2 released for Android and Windows.
+Live: https://github.com/hidecard/mm-exam/releases/tag/v1.5.2
+Source: https://github.com/hidecard/mm-exam`
+  },
+{
+    title: 'Mm Lang Exam',
+    slug: 'mm-lang-exam',
+    description: 'Offline Burmese language-exam preparation for Korean, Japanese, English and Chinese — lessons, vocabulary and mock exams by level (v0.4.0), part of the AtuThin ecosystem.',
+    technologies: ['Flutter', 'Dart', 'SQLite'],
+    category: 'Education',
+    status: 'Active',
+    role: 'Creator',
+    period: '2026–Present',
+    featured: true,
+    liveDemo: 'https://github.com/hidecard/mm-lang-exam/releases/tag/v0.4.0',
+    source: 'https://github.com/hidecard/mm-lang-exam',
+    detailedDescription: `Mm Lang Exam
+Offline Burmese language-exam preparation for Korean, Japanese, English and Chinese, organised by level with lessons, vocabulary and mock exams. Part of the AtuThin ecosystem.
+
+Role: Creator, 2026–Present. Status: Active, v0.4.0 released for Android and Windows.
+Live: https://github.com/hidecard/mm-lang-exam/releases/tag/v0.4.0
+Source: https://github.com/hidecard/mm-lang-exam`
+  },
+{
+    title: 'Mm Code',
+    slug: 'mm-code',
+    description: 'Offline Burmese coding playground for Python, JavaScript, HTML/CSS and SQL — exercises with auto-check and Burmese error explanations (v1.4.0), part of the AtuThin ecosystem.',
+    technologies: ['Flutter', 'Dart', 'Pyodide'],
+    category: 'Education',
+    status: 'Active',
+    role: 'Creator',
+    period: '2026–Present',
+    featured: true,
+    liveDemo: 'https://github.com/hidecard/mm-code/releases/tag/v1.4.0',
+    source: 'https://github.com/hidecard/mm-code',
+    detailedDescription: `Mm Code
+Offline Burmese coding playground for Python, JavaScript, HTML/CSS and SQL, with exercises, auto-check and Burmese error explanations. Part of the AtuThin ecosystem.
+
+Role: Creator, 2026–Present. Status: Active, v1.4.0 released.
+Live: https://github.com/hidecard/mm-code/releases/tag/v1.4.0
+Source: https://github.com/hidecard/mm-code`
+  },
+{
+    title: 'Mm Kids Code',
+    slug: 'mm-kids-code',
+    description: 'Block coding for kids, Burmese-first with English — fully offline lessons and challenges that lead into Mm Code (v1.1.0), part of the AtuThin ecosystem.',
+    technologies: ['Flutter', 'Dart'],
+    category: 'Education',
+    status: 'Active',
+    role: 'Creator',
+    period: '2026–Present',
+    featured: true,
+    liveDemo: 'https://github.com/hidecard/mm-kids-code/releases/tag/v1.1.0',
+    source: 'https://github.com/hidecard/mm-kids-code',
+    detailedDescription: `Mm Kids Code
+Block coding for kids, Burmese-first with English, fully offline. Lessons and challenges form a ladder into Mm Code. Part of the AtuThin ecosystem.
+
+Role: Creator, 2026–Present. Status: Active, v1.1.0 released.
+Live: https://github.com/hidecard/mm-kids-code/releases/tag/v1.1.0
+Source: https://github.com/hidecard/mm-kids-code`
+  },
+{
+    title: 'Mm Shop POS',
+    slug: 'mm-shop-pos',
+    description: 'Burmese POS, inventory and credit ledger for Myanmar small shops — Flutter for Android and Windows, fully offline (v1.3.7).',
+    technologies: ['Flutter', 'Dart', 'SQLite'],
+    category: 'AI / Product',
+    status: 'Active',
+    role: 'Creator',
+    period: '2026–Present',
+    featured: true,
+    liveDemo: 'https://github.com/hidecard/mm-shop/releases/tag/v1.3.7',
+    source: 'https://github.com/hidecard/mm-shop',
+    detailedDescription: `Mm Shop POS
+Burmese point-of-sale, inventory and credit ledger for Myanmar small shops. Flutter for Android and Windows, fully offline.
+
+Role: Creator, 2026–Present. Status: Active, v1.3.7 released for Android and Windows.
+Live: https://github.com/hidecard/mm-shop/releases/tag/v1.3.7
+Source: https://github.com/hidecard/mm-shop`
+  },
+{
+    title: 'Zepa Studio',
+    slug: 'zepa-studio',
+    description: 'Browser playground for the Zepa language — real WASM evaluator in a Web Worker, examples and the official package registry, no install needed.',
+    technologies: ['WebAssembly', 'Rust', 'TypeScript'],
+    category: 'Developer tools',
+    status: 'Active',
+    role: 'Creator',
+    period: '2026–Present',
+    featured: true,
+    liveDemo: 'https://zepalang-dev.github.io/zepa-studio/',
+    source: 'https://github.com/ZepaLang-Dev/zepa-studio',
+    detailedDescription: `Zepa Studio
+Browser playground for the Zepa language: a real WASM evaluator running in a Web Worker, runnable examples and the official package registry.
+
+Role: Creator, 2026–Present. Status: Active, live on the web.
+Live: https://zepalang-dev.github.io/zepa-studio/
+Docs: https://zepalang-dev.github.io/Zepa-Docs/
+Source: https://github.com/ZepaLang-Dev/zepa-studio`
+  },
+{
+    title: 'Codexa Scanner',
+    slug: 'codexa-scanner',
+    description: 'Security scanner with an English/Myanmar playbook linked to AtuThin lessons — Go + Wails desktop app for Windows and Linux (v1.6.0).',
+    technologies: ['Go', 'Wails', 'React', 'TypeScript'],
+    category: 'Security / AI',
+    status: 'Active',
+    role: 'Creator',
+    period: '2026–Present',
+    featured: true,
+    liveDemo: 'https://github.com/hidecard/codexa-scanner/releases/tag/v1.6.0',
+    source: 'https://github.com/hidecard/codexa-scanner',
+    detailedDescription: `Codexa Scanner
+Security scanner with an English/Myanmar playbook linked to AtuThin lessons, built with Go and Wails.
+
+Role: Creator, 2026–Present. Status: Active, v1.6.0 released for Windows and Linux.
+Live: https://github.com/hidecard/codexa-scanner/releases/tag/v1.6.0
+Source: https://github.com/hidecard/codexa-scanner`
+  },
+{
+    title: 'Zap Ai Tool',
+    slug: 'zap-ai-tool',
+    description: 'On-device AI assistant tool with local Qwen models — free, no API key, Windows/Linux installers (v0.4.0, unsigned). Name kept as Zap Ai Tool.',
+    technologies: ['GGUF', 'Local LLM', 'CLI'],
+    category: 'AI / Product',
+    status: 'Active',
+    role: 'Creator',
+    period: '2026–Present',
+    featured: true,
+    liveDemo: 'https://github.com/hidecard/Zap-Ai-Tool/releases/tag/v0.4.0',
+    source: 'https://github.com/hidecard/Zap-Ai-Tool',
+    detailedDescription: `Zap Ai Tool
+On-device AI assistant tool running local Qwen models, free and cross-platform with no API key. (Name kept as Zap Ai Tool; not part of the Zepa rename.)
+
+Role: Creator, 2026–Present. Status: Active, v0.4.0 released.
+Live: https://github.com/hidecard/Zap-Ai-Tool/releases/tag/v0.4.0
+Source: https://github.com/hidecard/Zap-Ai-Tool`
   },
 {
     title: 'WeCare',
@@ -293,7 +451,7 @@ Source: https://github.com/hidecard/mm-career-ai`
   },
 {
     title: 'Zepa VS Code Ext',
-    slug: 'zepa-vs-code-ext',
+    slug: 'zap-vs-code-ext',
     description: 'Official Visual Studio Code syntax highlighting and language extension for the Zepa programming language.',
     technologies: ['TypeScript', 'VS Code API', 'tmLanguage'],
     category: 'Developer tools',
@@ -324,7 +482,7 @@ Role: Creator, 2023–Present. Status: Published.`
 {
     title: 'OneKit Library',
     slug: 'onekit',
-    description: 'A lightweight JavaScript library published on npm for DOM manipulation, animation, reactive state and routing.',
+    description: 'A lightweight JavaScript library published on npm (onekit-js v3.1.19) for DOM manipulation, animation, reactive state and routing — 530/530 tests passing.',
     technologies: ['JavaScript', 'ES Modules', 'DOM'],
     category: 'Library',
     status: 'npm',
@@ -336,7 +494,7 @@ Role: Creator, 2023–Present. Status: Published.`
     detailedDescription: `OneKit Library
 A lightweight JavaScript library published on npm for DOM manipulation, animation, reactive state and routing.
 
-Role: Creator, 2022–Present. Status: npm.
+Role: Creator, 2022–Present. Status: npm, v3.1.19 (530/530 tests).
 Live: https://www.npmjs.com/package/onekit-js
 Source: https://github.com/hidecard/onekit-js`
   },
