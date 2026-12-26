@@ -5,7 +5,7 @@ Site: https://arkaryan.net/
 About
 - Arkar Yan is a full-stack developer, software architect, and educator.
 - He builds modern web/mobile systems and teaches practical development to Myanmar students.
-- Core domains: enterprise SaaS, AI solutions, cybersecurity advocacy, and software architecture. Founder & Creator of AtuThin (atuthin.com, 385 courses / 39,736 lessons) and YBS AI. 19 featured projects including AtuThin, Database Engineering Studio, Mm Cut, Mm Speech, Mm AI Train Engine, Zepa Lang, CortexEnv and YBS AI.
+- Core domains: enterprise SaaS, AI solutions, cybersecurity advocacy, and software architecture. Founder & Creator of AtuThin (atuthin.com, 396 courses / 40,133 lessons) and YBS AI. 27 featured projects including AtuThin, Database Engineering Studio, Mm Cut, Mm Speech, Mm AI Train Engine, Zepa, CortexEnv, YBS AI, Mm Exam, Mm Lang Exam, Mm Code, Mm Kids Code, Mm Shop POS, Zepa Studio, Codexa Scanner and Zap Ai Tool.
 
 What you can find on this site
 - Portfolio & personal profile
@@ -23,12 +23,16 @@ Topics / Skills
 - Cybersecurity & incident response (educational content)
 
 Projects by Arkar Yan
-- AtuThin: Myanmar self-study platform, 385 courses / 39,736 lessons (atuthin.com)
+- AtuThin: Myanmar self-study platform, 396 courses / 40,133 lessons (atuthin.com)
 - Database Engineering Studio: local database engineering platform (Go + Wails + React)
 - Mm Cut: free cross-platform video editor with on-device Burmese AI captions/voice
 - Mm Speech: offline Burmese dictation, transcription, AI voice and Zawgyi/Unicode conversion
 - Mm AI Train Engine: pure-Rust AI training engine and CLI built from scratch
-- Zepa Lang: programming language with Rust runtime
+- Zepa: programming language (.zp) with Rust compiler/VM, B4-certified; docs zepalang-dev.github.io/Zepa-Docs/, playground Zepa Studio
+- Mm Exam / Mm Lang Exam / Mm Code / Mm Kids Code: offline Burmese AtuThin-ecosystem learning apps
+- Mm Shop POS: offline Burmese POS/inventory/credit ledger
+- Codexa Scanner: security scanner with English/Myanmar playbook
+- Zap Ai Tool: on-device AI assistant (name kept)
 - CortexEnv: Rust sandbox runtime (Wasmtime + Axum)
 - YBS AI (Intelligent Public Transport): AI-powered bus route guide for Yangon, Myanmar
 - MM Match: Tinder-style Telegram dating bot with swipe functionality
@@ -52,5 +56,5 @@ Identity / Branding
 Contact
 - Email: info@arkaryan.net
 
-Last updated: 2026-12-17
+Last updated: 2026-12-26
 
