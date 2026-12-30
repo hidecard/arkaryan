@@ -26,7 +26,6 @@ jobs:
           find /tmp/cardzip -type f | sort
           SCRIPT=$(find /tmp/cardzip -name apply_card_images.py | head -1)
           test -n "$SCRIPT"
-          echo "--- apply script: $SCRIPT ---"
           cat "$SCRIPT"
           find /tmp/cardzip -type f \( -name '*.md' -o -name '*.txt' \) -print -exec cat {} \; || true
           CHANGED=$(find /tmp/cardzip -type d -name changed | head -1)
@@ -36,13 +35,12 @@ jobs:
             find /tmp/cardzip -path '*/public/projects/*.webp' -exec cp {} public/projects/ \;
           }
           restore_images
-          echo "webp count after copy: $(ls public/projects/*.webp | wc -l)"
           ls -l public/projects
           applied=0
           run_try() {
             echo "TRY: $*"
             "$@" || echo 'try exited non-zero'
-            if grep -Rqs 'projects/.*\.webp' src/; then applied=1; echo 'card image references found in src'; return 0; fi
+            if grep -Rqs 'projects/.*\.webp' src/; then applied=1; return 0; fi
             git checkout -- . 2>/dev/null || true
             restore_images
             return 1
@@ -50,9 +48,7 @@ jobs:
           run_try python3 "$SCRIPT" "$GITHUB_WORKSPACE" || true
           if [ "$applied" = 0 ]; then run_try python3 "$SCRIPT" || true; fi
           if [ "$applied" = 0 ]; then run_try bash -c 'cd "$1" && python3 "$2" "$3"' _ "$(dirname "$SCRIPT")" "$SCRIPT" "$GITHUB_WORKSPACE" || true; fi
-          if [ "$applied" = 0 ]; then run_try bash -c 'cd "$1" && python3 "$2"' _ "$(dirname "$SCRIPT")" "$SCRIPT" || true; fi
-          if [ "$applied" = 0 ]; then run_try bash -c 'cd "$1" && python3 "$2" "$3"' _ /tmp/cardzip "$SCRIPT" "$GITHUB_WORKSPACE" || true; fi
-          if [ "$applied" = 0 ]; then echo 'ERROR: apply script did not add card image references'; git status --short; exit 1; fi
+          if [ "$applied" = 0 ]; then echo 'ERROR apply script'; exit 1; fi
           grep -Rn 'projects/.*\.webp' src/ || true
           rm -fv public/projects/mm-speech*.webp
           python3 - <<'PY'
@@ -60,22 +56,17 @@ jobs:
           for p in pathlib.Path('src').rglob('*'):
               if p.is_file() and p.suffix in ('.ts','.tsx'):
                   t=p.read_text(); orig=t
-                  lines=[ln for ln in t.splitlines(True) if not ('mm-speech' in ln and ('.webp' in ln or 'image' in ln))]
-                  t=''.join(lines)
+                  t=''.join([ln for ln in t.splitlines(True) if not ('mm-speech' in ln and ('.webp' in ln or 'image' in ln))])
                   t=re.sub(r"image:\s*['\"]/projects/mm-speech[^'\"]*['\"],?\s*", '', t)
-                  if t!=orig:
-                      p.write_text(t); print('removed mm-speech image entry in',p)
+                  if t!=orig: p.write_text(t); print('removed mm-speech entry',p)
           pp=pathlib.Path('src/data/projects.ts'); t=pp.read_text()
-          if 'image?' not in t and 'image:' not in t.split('export const projects')[0]:
-              if 'gradient: string;' in t:
-                  t=t.replace('gradient: string;','gradient: string;\n  image?: string;',1)
-                  pp.write_text(t); print('added image?: string to Project type')
+          if 'image?' not in t and 'image:' not in t.split('export const projects')[0] and 'gradient: string;' in t:
+              pp.write_text(t.replace('gradient: string;','gradient: string;\n  image?: string;',1))
           src=None
           for cand in ['public/projects/zepa-studio.webp','public/projects/smartzay.webp','public/projects/atuthin.webp']:
               if pathlib.Path(cand).exists(): src=cand; break
-          if not src:
-              webps=sorted(pathlib.Path('public/projects').glob('*.webp')); src=str(webps[0])
-          shutil.copy(src,'public/og-image.webp'); print('og image copied from',src)
+          if not src: src=str(sorted(pathlib.Path('public/projects').glob('*.webp'))[0])
+          shutil.copy(src,'public/og-image.webp'); print('og from',src)
           data=pathlib.Path('public/og-image.webp').read_bytes(); w=h=None
           if data[12:16]==b'VP8X':
               w=1+int.from_bytes(data[24:27],'little'); h=1+int.from_bytes(data[27:30],'little')
@@ -86,39 +77,23 @@ jobs:
           print('og dimensions',w,h)
           mp=pathlib.Path('src/app/metadata.ts'); m=mp.read_text()
           m=re.sub(r"\n  verification: \{[^}]*\},", '', m)
-          m=m.replace("'/profile.jpg'", "'/og-image.webp'")
-          m=m.replace("type: 'image/jpeg'", "type: 'image/webp'")
-          if w and h:
-              m=m.replace('width: 1200', f'width: {w}').replace('height: 630', f'height: {h}')
+          m=m.replace("'/profile.jpg'", "'/og-image.webp'").replace("type: 'image/jpeg'", "type: 'image/webp'")
+          if w and h: m=m.replace('width: 1200', f'width: {w}').replace('height: 630', f'height: {h}')
           if 'Arkar Yan portfolio' not in m:
               m=m.replace('keywords: [', "keywords: [\n    'Arkar Yan portfolio', 'Myanmar AI developer', 'Burmese language AI',",1)
-          mp.write_text(m); print('metadata.ts updated')
+          mp.write_text(m); print('metadata updated')
           ip=pathlib.Path('src/app/selected-work/page.tsx'); it=ip.read_text()
           new_meta='''export const metadata: Metadata = {
             title: 'Selected Work',
             description: 'Selected work by Arkar Yan - AI products, Burmese language technology, fintech, and open-source tools including AtuThin, Zepa Studio, MM Speech, and SmartZay.',
             keywords: ['Arkar Yan selected work', 'AI projects Myanmar', 'Burmese language AI', 'open source Myanmar', 'AtuThin', 'Zepa Studio', 'SmartZay'],
             alternates: { canonical: 'https://www.arkaryan.net/selected-work' },
-            openGraph: {
-              title: 'Selected Work | Arkar Yan',
-              description: 'Selected work by Arkar Yan - AI products, Burmese language technology, fintech, and open-source tools.',
-              url: 'https://www.arkaryan.net/selected-work',
-              siteName: 'Arkar Yan',
-              locale: 'en_US',
-              type: 'website',
-              images: [{ url: '/og-image.webp', alt: 'Selected work by Arkar Yan' }],
-            },
-            twitter: {
-              card: 'summary_large_image',
-              title: 'Selected Work | Arkar Yan',
-              description: 'Selected work by Arkar Yan - AI products, Burmese language technology, fintech, and open-source tools.',
-              images: ['/og-image.webp'],
-            },
+            openGraph: { title: 'Selected Work | Arkar Yan', description: 'Selected work by Arkar Yan - AI products, Burmese language technology, fintech, and open-source tools.', url: 'https://www.arkaryan.net/selected-work', siteName: 'Arkar Yan', locale: 'en_US', type: 'website', images: [{ url: '/og-image.webp', alt: 'Selected work by Arkar Yan' }] },
+            twitter: { card: 'summary_large_image', title: 'Selected Work | Arkar Yan', description: 'Selected work by Arkar Yan - AI products, Burmese language technology, fintech, and open-source tools.', images: ['/og-image.webp'] },
             robots: { index: true, follow: true },
           };'''
           it2=re.sub(r'export const metadata: Metadata = \{.*?\n\};', new_meta, it, count=1, flags=re.S)
-          assert it2!=it, 'selected-work metadata replacement failed'
-          ip.write_text(it2); print('selected-work metadata updated')
+          assert it2!=it; ip.write_text(it2); print('selected-work metadata updated')
           ogmap={p.stem: '/projects/'+p.name for p in sorted(pathlib.Path('public/projects').glob('*.webp'))}
           print('ogmap',ogmap)
           dp=pathlib.Path('src/app/projects/[slug]/page.tsx'); d=dp.read_text()
@@ -135,65 +110,47 @@ jobs:
               keywords: [project.title, project.category, ...project.technologies, 'Arkar Yan', 'Myanmar AI'],
               authors: [{ name: 'Arkar Yan', url: 'https://www.arkaryan.net' }],
               alternates: { canonical: url },
-              openGraph: {
-                title: `${project.title} | Arkar Yan`,
-                description: project.description,
-                url,
-                siteName: 'Arkar Yan',
-                locale: 'en_US',
-                type: 'article',
-                images: [{ url: image, alt: project.title }],
-              },
-              twitter: {
-                card: 'summary_large_image',
-                title: `${project.title} | Arkar Yan`,
-                description: project.description,
-                images: [image],
-              },
+              openGraph: { title: `${project.title} | Arkar Yan`, description: project.description, url, siteName: 'Arkar Yan', locale: 'en_US', type: 'article', images: [{ url: image, alt: project.title }] },
+              twitter: { card: 'summary_large_image', title: `${project.title} | Arkar Yan`, description: project.description, images: [image] },
               robots: { index: true, follow: true },
             };
           }'''.replace('OG_MAP_PLACEHOLDER', repr(ogmap))
           d2=re.sub(r'export async function generateMetadata.*?\n\}\n', new_gen+'\n', d, count=1, flags=re.S)
-          assert d2!=d, 'generateMetadata replacement failed'
-          d=d2
+          assert d2!=d; d=d2
           if 'application/ld+json' not in d:
               ld='''<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'CreativeWork', name: project.title, description: project.description, url: `https://www.arkaryan.net/projects/${project.slug}`, image: `https://www.arkaryan.net${PROJECT_OG_IMAGES[project.slug] ?? '/og-image.webp'}`, keywords: project.technologies.join(', '), author: { '@type': 'Person', name: 'Arkar Yan', url: 'https://www.arkaryan.net' } }) }} />'''
               start=d.find('export default')
               mroot=re.search(r'return \(\s*<[^>]+>', d[start:])
-              assert mroot, 'root element not found for JSON-LD'
+              assert mroot
               pos=start+mroot.end()
               d=d[:pos]+'\n      '+ld+d[pos:]
-              print('JSON-LD inserted after',mroot.group(0)[:80])
-          dp.write_text(d); print('project detail metadata + JSON-LD updated')
+          dp.write_text(d); print('detail metadata + JSON-LD updated')
           sp=pathlib.Path('src/app/sitemap.xml/route.ts')
           if sp.exists():
-              s=sp.read_text(); proj=pp.read_text()
-              pairs={}
+              s=sp.read_text(); proj=pp.read_text(); pairs={}
               for mm in re.finditer(r"slug:\s*'([^']+)'(.{0,600}?)(?=slug:|\]\s*;)" , proj, re.S):
                   im=re.search(r"image:\s*'(/projects/[^']+\.webp)'", mm.group(2))
                   if im and mm.group(1)!='mm-speech': pairs[mm.group(1)]=im.group(1)
-              if not pairs:
-                  pairs=dict(ogmap)
-              print('sitemap image pairs',pairs)
+              if not pairs: pairs=dict(ogmap)
+              print('sitemap pairs',pairs)
               if pairs and 'PROJECT_IMAGES' not in s:
-                  rec='const PROJECT_IMAGES: Record<string, string> = '+repr(pairs)+';\n\n'
-                  s=s.replace('export async function GET()', rec+'export async function GET()',1)
+                  s=s.replace('export async function GET()', 'const PROJECT_IMAGES: Record<string, string> = '+repr(pairs)+';\n\nexport async function GET()',1)
                   s=s.replace('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">')
                   s=s.replace('<priority>0.8</priority>','<priority>0.8</priority>${PROJECT_IMAGES[slug] ? `<image:image><image:loc>https://www.arkaryan.net${PROJECT_IMAGES[slug]}</image:loc></image:image>` : \'\'}',1)
                   sp.write_text(s); print('sitemap updated')
           PY
-          echo '--- webps ---'; ls -l public/projects; echo "count=$(ls public/projects/*.webp | wc -l)"
+          ls -l public/projects; echo "count=$(ls public/projects/*.webp | wc -l)"
           test "$(ls public/projects/*.webp | wc -l)" = "15"
-          if grep -Rqs 'mm-speech.*\.webp' src/; then echo 'ERROR mm-speech webp still referenced'; grep -Rn 'mm-speech' src/; exit 1; fi
-          echo '--- image refs ---'; grep -Rn 'projects/.*\.webp' src/ | head -60
+          if grep -Rqs 'mm-speech.*\.webp' src/; then echo 'ERROR mm-speech webp referenced'; exit 1; fi
+          grep -Rn 'projects/.*\.webp' src/ | head -60
           git status --short
           npm ci
           set +e
           npx tsc --noEmit > /tmp/tsc.log 2>&1; TSC=$?
           set -e
           cat /tmp/tsc.log; echo "tsc exit=$TSC"
-          if grep -E 'src/app/(metadata\.ts|selected-work/page\.tsx|projects/\[slug\]/page\.tsx|sitemap\.xml/route\.ts)' /tmp/tsc.log; then echo 'ERROR: tsc errors in SEO files'; exit 1; fi
-          echo 'tsc: no errors in SEO files; any errors above are pre-existing elsewhere'
+          if grep -E 'src/app/(metadata\.ts|selected-work/page\.tsx|projects/\[slug\]/page\.tsx|sitemap\.xml/route\.ts)' /tmp/tsc.log; then echo 'ERROR tsc SEO files'; exit 1; fi
+          echo 'tsc: no errors in SEO files; above are pre-existing elsewhere'
           rm -f "$ZIP"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -202,5 +159,12 @@ jobs:
           git diff --cached --stat
           if git diff --cached --name-only | grep -q '^\.github/workflows/'; then echo 'ERROR workflow staged'; exit 1; fi
           git commit -m 'Add project card images and SEO metadata'
-          git push origin main
+          for i in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then echo 'PUSH_OK'; break; fi
+            echo "push attempt $i failed, retrying"
+            sleep 5
+            if [ "$i" = "3" ]; then exit 1; fi
+          done
           echo "COMMIT=$(git rev-parse HEAD)"
