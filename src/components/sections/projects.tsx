@@ -115,7 +115,19 @@ const ProjectCard = memo(function ProjectCard({
           aria-label={`View ${project.title} details`}
           className="block h-full w-full"
         >
-          <ProjectArt project={project} index={index} />
+          {project.image ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={project.image}
+              alt={`${project.title} screenshot`}
+              width={1280}
+              height={800}
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <ProjectArt project={project} index={index} />
+          )}
         </Link>
         <span className="absolute left-4 top-4 max-w-[46%] truncate rounded-full bg-white/85 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#0B1B3A] backdrop-blur-md">
           {project.category}

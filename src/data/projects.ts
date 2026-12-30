@@ -14,6 +14,7 @@ export interface Project {
   role: string;
   period: string;
   featured: boolean;
+  image?: string;
   liveDemo?: string;
   source?: string;
   features?: string[];
@@ -24,6 +25,7 @@ export const projects: Project[] = [
 {
     title: 'AtuThin',
     slug: 'atuthin',
+    image: '/projects/atuthin.webp',
     description: 'A Myanmar-language learning platform for programming and technology — 396 courses and 40,133 lessons with diagrams, quizzes and code examples, including GED and Myanmar Grade 12 courses, plus the Mm Exam, Mm Lang Exam, Mm Code and Mm Kids Code ecosystem apps.',
     technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
     category: 'Education',
@@ -41,6 +43,7 @@ Live: https://www.atuthin.com/`
 {
     title: 'Database Engineering Studio',
     slug: 'db-quick-browser',
+    image: '/projects/db-quick-browser.webp',
     description: 'Design. Query. Compare. Engineer. A professional database engineering desktop platform for SQLite, MySQL, PostgreSQL, SQL Server and Oracle, with Redis and MongoDB browsers — grouped navigation, connection home cards, paginated data grid, SQL runner and builder, and three-layer read-only protection, shipped as Windows, Linux and macOS installers with a CLI companion.',
     technologies: ['Go', 'Wails', 'React', 'TypeScript', 'SQLite', 'MySQL', 'PostgreSQL', 'SQL Server', 'Oracle', 'Redis', 'MongoDB'],
     category: 'Developer tools',
@@ -73,6 +76,7 @@ Source: https://github.com/hidecard/db-quick-browser`
 {
     title: 'Mm Cut',
     slug: 'mm-cut',
+    image: '/projects/mm-cut.webp',
     description: 'A free cross-platform video editor with on-device auto captions, AI background removal and Burmese AI voice — no API, no watermark, for Android, Windows, macOS and Linux.',
     technologies: ['Flutter', 'Dart', 'Rust', 'FFmpeg', 'ONNX'],
     category: 'AI / Product',
@@ -155,6 +159,7 @@ Source: https://github.com/hidecard/mm-ai-train-engine`
 {
     title: 'Zepa',
     slug: 'zepa-lang',
+    image: '/projects/zepa-lang.webp',
     description: 'Zepa (ဇီပါ), formerly Zap — a programming language with a Rust compiler, VM and toolchain (.zp files), partial B4 on Linux and Windows, with a VS Code extension, SDKs and a browser playground (Zepa Studio). The CLI is the Rust reference implementation.',
     technologies: ['Rust', 'Compiler', 'CLI', 'TypeScript'],
     category: 'Developer tools',
@@ -195,6 +200,7 @@ Source: https://github.com/hidecard/CortexEnv`
 {
     title: 'YBS AI',
     slug: 'ybs-ai',
+    image: '/projects/ybs-ai.webp',
     description: 'Yangon YBS Guide (YBS AI) v3.6.6 — an intelligent bus route guide for Yangon with offline routes, nearest stops, NFC card reading, BFS routing and Burmese voice alerts.',
     technologies: ['Flutter', 'Dart', 'Gemini AI', 'SQLite'],
     category: 'AI / Product',
@@ -215,6 +221,7 @@ Route data: https://github.com/hidecard/yangon-ybs-guide`
 {
     title: 'Mm Exam',
     slug: 'mm-exam',
+    image: '/projects/mm-exam.webp',
     description: 'Offline Burmese GED + Grade 12 exam preparation — lessons, diagrams, mocks and weak-topic drills, part of the AtuThin ecosystem (v1.6.0).',
     technologies: ['Flutter', 'Dart', 'SQLite'],
     category: 'Education',
@@ -234,6 +241,7 @@ Source: https://github.com/hidecard/mm-exam`
 {
     title: 'Mm Lang Exam',
     slug: 'mm-lang-exam',
+    image: '/projects/mm-lang-exam.webp',
     description: 'Offline Burmese language-exam preparation for Korean, Japanese, English and Chinese — lessons, vocabulary and mock exams by level (v0.5.0), part of the AtuThin ecosystem.',
     technologies: ['Flutter', 'Dart', 'SQLite'],
     category: 'Education',
@@ -272,6 +280,7 @@ Source: https://github.com/hidecard/mm-code`
 {
     title: 'Mm Kids Code',
     slug: 'mm-kids-code',
+    image: '/projects/mm-kids-code.webp',
     description: 'Block coding for kids, Burmese-first with English — fully offline lessons and challenges that lead into Mm Code (v1.1.0), part of the AtuThin ecosystem.',
     technologies: ['Flutter', 'Dart'],
     category: 'Education',
@@ -310,6 +319,7 @@ Source: https://github.com/hidecard/mm-shop`
 {
     title: 'Zepa Studio',
     slug: 'zepa-studio',
+    image: '/projects/zepa-studio.webp',
     description: 'Browser playground for the Zepa language — real WASM evaluator in a Web Worker, examples and the official package registry, no install needed.',
     technologies: ['WebAssembly', 'Rust', 'TypeScript'],
     category: 'Developer tools',
@@ -330,6 +340,7 @@ Source: https://github.com/ZepaLang-Dev/zepa-studio`
 {
     title: 'Codexa Scanner',
     slug: 'codexa-scanner',
+    image: '/projects/codexa-scanner.webp',
     description: 'Security scanner with an English/Myanmar playbook linked to AtuThin lessons — Go + Wails desktop app for Windows and Linux (v1.7.0).',
     technologies: ['Go', 'Wails', 'React', 'TypeScript'],
     category: 'Security / AI',
@@ -349,6 +360,7 @@ Source: https://github.com/hidecard/codexa-scanner`
 {
     title: 'Zap Ai Tool',
     slug: 'zap-ai-tool',
+    image: '/projects/zap-ai-tool.webp',
     description: 'On-device AI assistant tool with local Qwen models — free, no API key, Windows/Linux installers (v0.4.0, unsigned). Name kept as Zap Ai Tool.',
     technologies: ['GGUF', 'Local LLM', 'CLI'],
     category: 'AI / Product',
@@ -368,6 +380,7 @@ Source: https://github.com/hidecard/Zap-Ai-Tool`
 {
     title: 'WeCare',
     slug: 'wecare',
+    image: '/projects/wecare.webp',
     description: 'A charitable web application built for supporting underprivileged street elders in Myanmar with transparent financial tracking.',
     technologies: ['Laravel', 'React', 'MySQL', 'Tailwind'],
     category: 'Social / Web',
@@ -387,6 +400,7 @@ Source: https://github.com/hidecard/WeCare_MM`
 {
     title: 'SmartZay',
     slug: 'smartzay',
+    image: '/projects/smartzay.webp',
     description: 'A SaaS e-commerce marketplace platform for sellers and buyers featuring custom product attributes, POS integration and P2P chat.',
     technologies: ['Laravel', 'Inertia.js', 'MySQL', 'Vue'],
     category: 'E-Commerce',
@@ -423,6 +437,7 @@ Source: https://github.com/hidecard/mm-match`
 {
     title: 'MM Career AI',
     slug: 'mm-career-ai',
+    image: '/projects/mm-career-ai.webp',
     description: 'A career guidance platform for Myanmar professionals with skill assessment, job matching and learning roadmaps.',
     technologies: ['TypeScript', 'AI', 'Vite', 'Tailwind'],
     category: 'AI / Product',
@@ -501,6 +516,7 @@ Source: https://github.com/hidecard/onekit-js`
 {
     title: 'CSS-Labs Playground',
     slug: 'css-labs',
+    image: '/projects/css-labs.webp',
     description: 'An interactive CSS learning playground with live preview, grid/flexbox visualizers and code generation.',
     technologies: ['React', 'CSS', 'Education'],
     category: 'Education',

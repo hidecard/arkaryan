@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import { projects } from '@/data/projects';
 import { archiveProjects } from '@/data/project-details';
 
+const PROJECT_IMAGES: Record<string, string> = {'atuthin': '/projects/atuthin.webp', 'codexa-scanner': '/projects/codexa-scanner.webp', 'css-labs': '/projects/css-labs.webp', 'db-quick-browser': '/projects/db-quick-browser.webp', 'mm-career-ai': '/projects/mm-career-ai.webp', 'mm-cut': '/projects/mm-cut.webp', 'mm-exam': '/projects/mm-exam.webp', 'mm-kids-code': '/projects/mm-kids-code.webp', 'mm-lang-exam': '/projects/mm-lang-exam.webp', 'smartzay': '/projects/smartzay.webp', 'wecare': '/projects/wecare.webp', 'ybs-ai': '/projects/ybs-ai.webp', 'zap-ai-tool': '/projects/zap-ai-tool.webp', 'zepa-lang': '/projects/zepa-lang.webp', 'zepa-studio': '/projects/zepa-studio.webp'};
+
 export async function GET() {
   const baseUrl = 'https://arkaryan.net';
   const currentDate = new Date().toISOString();

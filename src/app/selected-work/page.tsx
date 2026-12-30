@@ -6,8 +6,12 @@ import ProjectsSection from '@/components/sections/projects';
 
 export const metadata: Metadata = {
   title: 'Selected Work',
-  description: 'Selected work by Arkar Yan — AtuThin, Database Engineering Studio, Mm Cut, Mm Speech, Mm AI Train Engine, Zepa, CortexEnv, Mm Exam, Mm Lang Exam, Mm Code, Mm Kids Code, Mm Shop POS, Zepa Studio, Codexa Scanner, Zap Ai Tool, YBS AI and more products, tools and experiments.',
-  alternates: { canonical: 'https://arkaryan.net/selected-work' },
+  description: 'Selected work by Arkar Yan - AI products, Burmese language technology, fintech, and open-source tools including AtuThin, Zepa Studio, MM Speech, and SmartZay.',
+  keywords: ['Arkar Yan selected work', 'AI projects Myanmar', 'Burmese language AI', 'open source Myanmar', 'AtuThin', 'Zepa Studio', 'SmartZay'],
+  alternates: { canonical: 'https://www.arkaryan.net/selected-work' },
+  openGraph: { title: 'Selected Work | Arkar Yan', description: 'Selected work by Arkar Yan - AI products, Burmese language technology, fintech, and open-source tools.', url: 'https://www.arkaryan.net/selected-work', siteName: 'Arkar Yan', locale: 'en_US', type: 'website', images: [{ url: '/og-image.webp', alt: 'Selected work by Arkar Yan' }] },
+  twitter: { card: 'summary_large_image', title: 'Selected Work | Arkar Yan', description: 'Selected work by Arkar Yan - AI products, Burmese language technology, fintech, and open-source tools.', images: ['/og-image.webp'] },
+  robots: { index: true, follow: true },
 };
 
 export default function ProjectsPage() {

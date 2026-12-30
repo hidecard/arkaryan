@@ -6,7 +6,8 @@ export const metadata: Metadata = {
     template: "%s | Arkar Yan",
   },
   description: "I'm Arkar Yan — a product engineer based in Yangon, Myanmar. I build practical web and mobile products, developer tools and AI-powered features. My work is shaped by teaching: I break problems down until the solution is clear, then build it to last.",
-  keywords: ["Arkar Yan", "Full-Stack & AI Product Engineer", "Product Engineer", "Software Engineer", "Yangon Myanmar", "Zepa", "CortexEnv", "YBS AI", "WeCare", "SmartZay", "MM Match", "MM Career AI", "Security Labs", "CSS-Labs", "OneKit", "Solo VPN", "KG English", "Zepa VS Code Ext", "Code Notes Manager", "AtuThin", "Database Engineering Studio", "Mm Cut", "Mm Speech", "Mm AI Train Engine", "TypeScript", "Rust", "Flutter", "Laravel", "Next.js", "React.js", "Gemini AI", "k Square", "Myanmar Cyber Ghost", "Power Agriculture Myanmar", "YHA Computer"],
+  keywords: [
+    'Arkar Yan portfolio', 'Myanmar AI developer', 'Burmese language AI',"Arkar Yan", "Full-Stack & AI Product Engineer", "Product Engineer", "Software Engineer", "Yangon Myanmar", "Zepa", "CortexEnv", "YBS AI", "WeCare", "SmartZay", "MM Match", "MM Career AI", "Security Labs", "CSS-Labs", "OneKit", "Solo VPN", "KG English", "Zepa VS Code Ext", "Code Notes Manager", "AtuThin", "Database Engineering Studio", "Mm Cut", "Mm Speech", "Mm AI Train Engine", "TypeScript", "Rust", "Flutter", "Laravel", "Next.js", "React.js", "Gemini AI", "k Square", "Myanmar Cyber Ghost", "Power Agriculture Myanmar", "YHA Computer"],
   authors: [{ name: "Arkar Yan" }],
   creator: "Arkar Yan",
   publisher: "Arkar Yan",
@@ -34,8 +35,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/profile.jpg",
-        width: 1200,
-        height: 630,
+        width: 1280,
+        height: 800,
         alt: "Arkar Yan | Full-Stack & AI Product Engineer in Yangon, Myanmar",
       },
     ],
@@ -58,9 +59,5 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
-  },
-  verification: {
-    google: "your-google-verification-code",
-    yandex: "your-yandex-verification-code",
   },
 };
