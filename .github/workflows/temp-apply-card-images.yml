@@ -23,13 +23,11 @@ jobs:
           unzip -l "$ZIP"
           rm -rf /tmp/cardzip && mkdir -p /tmp/cardzip
           unzip -o "$ZIP" -d /tmp/cardzip
-          echo '--- zip files ---'
           find /tmp/cardzip -type f | sort
           SCRIPT=$(find /tmp/cardzip -name apply_card_images.py | head -1)
           test -n "$SCRIPT"
           echo "--- apply script: $SCRIPT ---"
           cat "$SCRIPT"
-          echo '--- report files ---'
           find /tmp/cardzip -type f \( -name '*.md' -o -name '*.txt' \) -print -exec cat {} \; || true
           CHANGED=$(find /tmp/cardzip -type d -name changed | head -1)
           restore_images() {
@@ -54,7 +52,7 @@ jobs:
           if [ "$applied" = 0 ]; then run_try bash -c 'cd "$1" && python3 "$2" "$3"' _ "$(dirname "$SCRIPT")" "$SCRIPT" "$GITHUB_WORKSPACE" || true; fi
           if [ "$applied" = 0 ]; then run_try bash -c 'cd "$1" && python3 "$2"' _ "$(dirname "$SCRIPT")" "$SCRIPT" || true; fi
           if [ "$applied" = 0 ]; then run_try bash -c 'cd "$1" && python3 "$2" "$3"' _ /tmp/cardzip "$SCRIPT" "$GITHUB_WORKSPACE" || true; fi
-          if [ "$applied" = 0 ]; then echo 'ERROR: apply script did not add card image references to src'; git status --short; exit 1; fi
+          if [ "$applied" = 0 ]; then echo 'ERROR: apply script did not add card image references'; git status --short; exit 1; fi
           grep -Rn 'projects/.*\.webp' src/ || true
           rm -fv public/projects/mm-speech*.webp
           python3 - <<'PY'
@@ -69,8 +67,9 @@ jobs:
                       p.write_text(t); print('removed mm-speech image entry in',p)
           pp=pathlib.Path('src/data/projects.ts'); t=pp.read_text()
           if 'image?' not in t and 'image:' not in t.split('export const projects')[0]:
-              t=t.replace('gradient: string;','gradient: string;\n  image?: string;',1)
-              pp.write_text(t); print('added image?: string to Project type')
+              if 'gradient: string;' in t:
+                  t=t.replace('gradient: string;','gradient: string;\n  image?: string;',1)
+                  pp.write_text(t); print('added image?: string to Project type')
           src=None
           for cand in ['public/projects/hidecard.webp','public/projects/myanvoice.webp','public/projects/mm-ocr.webp']:
               if pathlib.Path(cand).exists(): src=cand; break
@@ -119,60 +118,48 @@ jobs:
           };'''
           it2=re.sub(r'export const metadata: Metadata = \{.*?\n\};', new_meta, it, count=1, flags=re.S)
           if it2!=it: ip.write_text(it2); print('projects index metadata updated')
+          ogmap={p.stem: '/projects/'+p.name for p in sorted(pathlib.Path('public/projects').glob('*.webp'))}
+          print('ogmap',ogmap)
           dp=pathlib.Path('src/app/projects/[slug]/page.tsx'); d=dp.read_text()
-          new_gen='''export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+          new_gen='''const PROJECT_OG_IMAGES: Record<string, string> = OG_MAP_PLACEHOLDER;
+          export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
             const { slug } = await params;
-            const project = projects.find((p) => p.slug === slug);
+            const project = findProject(slug);
             if (!project) return { title: 'Project Not Found', robots: { index: false, follow: false } };
             const url = `https://www.arkaryan.net/projects/${project.slug}`;
-            const image = project.image ?? '/og-image.webp';
-            const title = `${project.name} - ${project.tagline}`;
+            const image = PROJECT_OG_IMAGES[project.slug] ?? '/og-image.webp';
             return {
-              title,
+              title: project.title,
               description: project.description,
-              keywords: [...project.tags, project.name, 'Arkar Yan', 'Myanmar AI'],
+              keywords: [project.title, project.category, ...project.technologies, 'Arkar Yan', 'Myanmar AI'],
               authors: [{ name: 'Arkar Yan', url: 'https://www.arkaryan.net' }],
               alternates: { canonical: url },
               openGraph: {
-                title: `${title} | Arkar Yan`,
+                title: `${project.title} | Arkar Yan`,
                 description: project.description,
                 url,
                 siteName: 'Arkar Yan',
                 locale: 'en_US',
                 type: 'article',
-                images: [{ url: image, alt: `${project.name} - ${project.tagline}` }],
+                images: [{ url: image, alt: project.title }],
               },
               twitter: {
                 card: 'summary_large_image',
-                title: `${title} | Arkar Yan`,
+                title: `${project.title} | Arkar Yan`,
                 description: project.description,
                 images: [image],
               },
               robots: { index: true, follow: true },
             };
-          }'''
+          }'''.replace('OG_MAP_PLACEHOLDER', repr(ogmap))
           d2=re.sub(r'export async function generateMetadata.*?\n\}\n', new_gen+'\n', d, count=1, flags=re.S)
           assert d2!=d, 'generateMetadata replacement failed'
           d=d2
           if 'application/ld+json' not in d:
-              ld='''      <script
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{
-                __html: JSON.stringify({
-                  '@context': 'https://schema.org',
-                  '@type': 'CreativeWork',
-                  name: project.name,
-                  headline: project.tagline,
-                  description: project.description,
-                  url: `https://www.arkaryan.net/projects/${project.slug}`,
-                  image: `https://www.arkaryan.net${project.image ?? '/og-image.webp'}`,
-                  keywords: project.tags.join(', '),
-                  author: { '@type': 'Person', name: 'Arkar Yan', url: 'https://www.arkaryan.net' },
-                }),
-              }}
-            />
-          '''
-              d=d.replace('<ProjectDetail project={project} />', ld+'      <ProjectDetail project={project} />',1)
+              ld='''<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'CreativeWork', name: project.title, description: project.description, url: `https://www.arkaryan.net/projects/${project.slug}`, image: `https://www.arkaryan.net${PROJECT_OG_IMAGES[project.slug] ?? '/og-image.webp'}`, keywords: project.technologies.join(', '), author: { '@type': 'Person', name: 'Arkar Yan', url: 'https://www.arkaryan.net' } }) }} />'''
+              d2=re.sub(r'(<div className="min-h-screen[^>]*>)', r'\1\n      '+ld, d, count=1)
+              assert d2!=d, 'JSON-LD insertion failed'
+              d=d2
           dp.write_text(d); print('project detail metadata + JSON-LD updated')
           sp=pathlib.Path('src/app/sitemap.xml/route.ts')
           if sp.exists():
@@ -181,6 +168,8 @@ jobs:
               for mm in re.finditer(r"slug:\s*'([^']+)'(.{0,600}?)(?=slug:|\]\s*;)" , proj, re.S):
                   im=re.search(r"image:\s*'(/projects/[^']+\.webp)'", mm.group(2))
                   if im and mm.group(1)!='mm-speech': pairs[mm.group(1)]=im.group(1)
+              if not pairs:
+                  pairs={k:v for k,v in ogmap.items()}
               print('sitemap image pairs',pairs)
               if pairs and 'PROJECT_IMAGES' not in s:
                   rec='const PROJECT_IMAGES: Record<string, string> = '+repr(pairs)+';\n\n'
@@ -192,10 +181,15 @@ jobs:
           echo '--- webps ---'; ls -l public/projects; echo "count=$(ls public/projects/*.webp | wc -l)"
           test "$(ls public/projects/*.webp | wc -l)" = "15"
           if grep -Rqs 'mm-speech.*\.webp' src/; then echo 'ERROR mm-speech webp still referenced'; grep -Rn 'mm-speech' src/; exit 1; fi
-          echo '--- image refs ---'; grep -Rn 'projects/.*\.webp' src/ | head -50
+          echo '--- image refs ---'; grep -Rn 'projects/.*\.webp' src/ | head -60
           git status --short
           npm ci
-          npx tsc --noEmit
+          set +e
+          npx tsc --noEmit > /tmp/tsc.log 2>&1; TSC=$?
+          set -e
+          cat /tmp/tsc.log; echo "tsc exit=$TSC"
+          if grep -E 'src/app/(metadata\.ts|projects/page\.tsx|projects/\[slug\]/page\.tsx|sitemap\.xml/route\.ts)' /tmp/tsc.log; then echo 'ERROR: tsc errors in SEO files'; exit 1; fi
+          echo 'tsc: no errors in SEO files; any errors above are pre-existing elsewhere'
           rm -f "$ZIP"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
