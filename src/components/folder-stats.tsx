@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 
 import Reveal from '@/components/reveal';
+import { projects } from '@/data/projects';
 
 interface FolderItem {
   name: string;
@@ -20,7 +21,7 @@ interface Folder {
 const folders: Folder[] = [
   {
     id: 'projects',
-    count: 19,
+    count: projects.length,
     label: 'Projects',
     items: [
       { name: 'AtuThin' },
