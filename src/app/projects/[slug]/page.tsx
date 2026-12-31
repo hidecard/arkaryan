@@ -31,17 +31,21 @@ export function generateStaticParams() {
   return allDetailSlugs.map((slug) => ({ slug }));
 }
 
-const PROJECT_OG_IMAGES: Record<string, string> = {'atuthin': '/projects/atuthin.webp', 'codexa-scanner': '/projects/codexa-scanner.webp', 'css-labs': '/projects/css-labs.webp', 'db-quick-browser': '/projects/db-quick-browser.webp', 'mm-career-ai': '/projects/mm-career-ai.webp', 'mm-cut': '/projects/mm-cut.webp', 'mm-exam': '/projects/mm-exam.webp', 'mm-kids-code': '/projects/mm-kids-code.webp', 'mm-lang-exam': '/projects/mm-lang-exam.webp', 'smartzay': '/projects/smartzay.webp', 'wecare': '/projects/wecare.webp', 'ybs-ai': '/projects/ybs-ai.webp', 'zap-ai-tool': '/projects/zap-ai-tool.webp', 'zepa-lang': '/projects/zepa-lang.webp', 'zepa-studio': '/projects/zepa-studio.webp'};
+// OG/JSON-LD image comes from the project data (gradient-art cards fall
+// back to the site og-image), so new projects need no map entry here.
+function projectOgImage(project: { image?: string }): string {
+  return project.image ?? '/og-image.webp';
+}
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const project = findProject(slug);
   if (!project) return { title: 'Project Not Found', robots: { index: false, follow: false } };
   const url = `https://www.arkaryan.net/projects/${project.slug}`;
-  const image = PROJECT_OG_IMAGES[project.slug] ?? '/og-image.webp';
+  const image = projectOgImage(project);
   return {
     title: project.title,
     description: project.description,
-    keywords: [project.title, project.category, ...project.technologies, 'Arkar Yan', 'Myanmar AI'],
+    keywords: [project.title, project.category, ...project.technologies, 'Arkar Yan', 'Yangon', 'Myanmar AI'],
     authors: [{ name: 'Arkar Yan', url: 'https://www.arkaryan.net' }],
     alternates: { canonical: url },
     openGraph: { title: `${project.title} | Arkar Yan`, description: project.description, url, siteName: 'Arkar Yan', locale: 'en_US', type: 'article', images: [{ url: image, alt: project.title }] },
@@ -95,7 +99,7 @@ export default async function ProjectDetailPage({
 
   return (
     <div className="bg-[#050B1E] font-sans text-[#F4F7FF]">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'CreativeWork', name: project.title, description: project.description, url: `https://www.arkaryan.net/projects/${project.slug}`, image: `https://www.arkaryan.net${PROJECT_OG_IMAGES[project.slug] ?? '/og-image.webp'}`, keywords: project.technologies.join(', '), author: { '@type': 'Person', name: 'Arkar Yan', url: 'https://www.arkaryan.net' } }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'CreativeWork', name: project.title, description: project.description, url: `https://www.arkaryan.net/projects/${project.slug}`, image: `https://www.arkaryan.net${projectOgImage(project)}`, keywords: project.technologies.join(', '), author: { '@type': 'Person', name: 'Arkar Yan', url: 'https://www.arkaryan.net' } }) }} />
       {/* Hero Section */}
       <section className="border-b border-white/[0.13]">
         <div className="preview-wrap pb-[clamp(48px,8vw,96px)] pt-28">
