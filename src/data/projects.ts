@@ -1,4 +1,4 @@
-// Projects data — restored 27 cards from e9591e2, version refresh 2026-12-30.
+// Projects data — 31 cards, version + private-repo link refresh 2026-12-31.
 // Order, titles, descriptions, categories, statuses, roles, periods,
 // technologies and links match the live Selected Work section.
 // Extracted from src/components/sections/projects.tsx so the homepage
@@ -77,7 +77,7 @@ Source: https://github.com/hidecard/db-quick-browser`
     title: 'Mm Cut',
     slug: 'mm-cut',
     image: '/projects/mm-cut.webp',
-    description: 'A free cross-platform video editor with on-device auto captions, AI background removal and Burmese AI voice — no API, no watermark, for Android, Windows, macOS and Linux.',
+    description: 'A free cross-platform video editor with on-device auto captions, AI background removal and Burmese AI voice — no API, no watermark, for Android, Windows, macOS and Linux (v0.8.0).',
     technologies: ['Flutter', 'Dart', 'Rust', 'FFmpeg', 'ONNX'],
     category: 'AI / Product',
     status: 'Active',
@@ -104,7 +104,7 @@ Source: https://github.com/hidecard/mm-cut`
 {
     title: 'Mm Speech',
     slug: 'mm-speech',
-    description: 'A free offline Burmese language toolkit — dictation, transcription with subtitles, AI voice, Zawgyi/Unicode conversion, subtitle tools and a PDF reader — with on-device models and no API.',
+    description: 'A free offline Burmese language toolkit — dictation, transcription with subtitles, AI voice, Zawgyi/Unicode conversion, subtitle tools and a PDF reader — with on-device models and no API (v1.2.1).',
     technologies: ['Flutter', 'Dart', 'Rust', 'ONNX'],
     category: 'AI / Product',
     status: 'Active',
@@ -132,14 +132,14 @@ Source: https://github.com/hidecard/mm-speech`
 {
     title: 'Mm AI Train Engine',
     slug: 'mm-ai-train-engine',
-    description: 'A free offline AI training engine and CLI written from scratch in pure Rust — tensor, autodiff, MLP, Transformer and CNN training with custom model output, no framework and no API key (v2.1.0).',
+    description: 'A free offline AI training engine and CLI written from scratch in pure Rust — tensor, autodiff, MLP, Transformer and CNN training with custom model output, no framework and no API key (v2.3.0).',
     technologies: ['Rust', 'CLI', 'Flutter'],
     category: 'Developer tools',
     status: 'Active',
     role: 'Creator',
     period: '2026–Present',
     featured: true,
-    liveDemo: 'https://github.com/hidecard/mm-ai-train-engine/releases/tag/v2.1.0',
+    liveDemo: 'https://github.com/hidecard/mm-ai-train-engine/releases/tag/v2.3.0',
     source: 'https://github.com/hidecard/mm-ai-train-engine',
     features: [
       'Pure Rust, std-only core built from scratch: tensors, automatic differentiation and optimizers such as AdamW.',
@@ -152,8 +152,8 @@ A free offline AI training engine and CLI written from scratch in pure Rust — 
 
 The engine itself is the project: tensors, automatic differentiation, MLP, Transformer and CNN training implemented by hand in std-only Rust. Train from CSV or numeric JSONL with a custom output definition, save and export the model, then reuse it as a bot from the CLI or the Flutter Train + Bot app.
 
-Role: Creator, 2026–Present. Status: Active, v2.1.0 released.
-Live: https://github.com/hidecard/mm-ai-train-engine/releases/tag/v2.1.0
+Role: Creator, 2026–Present. Status: Active, v2.3.0 released.
+Live: https://github.com/hidecard/mm-ai-train-engine/releases/tag/v2.3.0
 Source: https://github.com/hidecard/mm-ai-train-engine`
   },
 {
@@ -229,14 +229,12 @@ Route data: https://github.com/hidecard/yangon-ybs-guide`
     role: 'Creator',
     period: '2026–Present',
     featured: true,
-    liveDemo: 'https://github.com/hidecard/mm-exam/releases/tag/v1.6.0',
-    source: 'https://github.com/hidecard/mm-exam',
+    liveDemo: 'https://www.atuthin.com/mm-exam/',
     detailedDescription: `Mm Exam
 Offline Burmese GED + Grade 12 exam preparation with lessons, diagrams, mock exams and weak-topic drills. Part of the AtuThin ecosystem; own-written material in old-question style.
 
 Role: Creator, 2026–Present. Status: Active, v1.6.0 released for Android and Windows.
-Live: https://github.com/hidecard/mm-exam/releases/tag/v1.6.0
-Source: https://github.com/hidecard/mm-exam`
+Live: https://www.atuthin.com/mm-exam/`
   },
 {
     title: 'Mm Lang Exam',
@@ -249,72 +247,66 @@ Source: https://github.com/hidecard/mm-exam`
     role: 'Creator',
     period: '2026–Present',
     featured: true,
-    liveDemo: 'https://github.com/hidecard/mm-lang-exam/releases/tag/v0.5.0',
-    source: 'https://github.com/hidecard/mm-lang-exam',
+    liveDemo: 'https://www.atuthin.com/mm-lang-exam/',
     detailedDescription: `Mm Lang Exam
 Offline Burmese language-exam preparation for Korean, Japanese, English and Chinese, organised by level with lessons, vocabulary and mock exams. Part of the AtuThin ecosystem.
 
 Role: Creator, 2026–Present. Status: Active, v0.5.0 released for Android and Windows.
-Live: https://github.com/hidecard/mm-lang-exam/releases/tag/v0.5.0
-Source: https://github.com/hidecard/mm-lang-exam`
+Live: https://www.atuthin.com/mm-lang-exam/`
   },
 {
     title: 'Mm Code',
     slug: 'mm-code',
-    description: 'Offline Burmese coding playground for Python, JavaScript, HTML/CSS and SQL — exercises with auto-check and Burmese error explanations (v1.4.0), part of the AtuThin ecosystem.',
+    description: 'Offline Burmese coding playground for Python, JavaScript, HTML/CSS and SQL — exercises with auto-check and Burmese error explanations (v1.5.0), part of the AtuThin ecosystem.',
     technologies: ['Flutter', 'Dart', 'Pyodide'],
     category: 'Education',
     status: 'Active',
     role: 'Creator',
     period: '2026–Present',
     featured: true,
-    liveDemo: 'https://github.com/hidecard/mm-code/releases/tag/v1.4.0',
+    liveDemo: 'https://github.com/hidecard/mm-code/releases/tag/v1.5.0',
     source: 'https://github.com/hidecard/mm-code',
     detailedDescription: `Mm Code
 Offline Burmese coding playground for Python, JavaScript, HTML/CSS and SQL, with exercises, auto-check and Burmese error explanations. Part of the AtuThin ecosystem.
 
-Role: Creator, 2026–Present. Status: Active, v1.4.0 released.
-Live: https://github.com/hidecard/mm-code/releases/tag/v1.4.0
+Role: Creator, 2026–Present. Status: Active, v1.5.0 released.
+Live: https://github.com/hidecard/mm-code/releases/tag/v1.5.0
 Source: https://github.com/hidecard/mm-code`
   },
 {
     title: 'Mm Kids Code',
     slug: 'mm-kids-code',
     image: '/projects/mm-kids-code.webp',
-    description: 'Block coding for kids, Burmese-first with English — fully offline lessons and challenges that lead into Mm Code (v1.1.0), part of the AtuThin ecosystem.',
+    description: 'Block coding for kids, Burmese-first with English — fully offline lessons and challenges that lead into Mm Code (v1.2.0), part of the AtuThin ecosystem.',
     technologies: ['Flutter', 'Dart'],
     category: 'Education',
     status: 'Active',
     role: 'Creator',
     period: '2026–Present',
     featured: true,
-    liveDemo: 'https://github.com/hidecard/mm-kids-code/releases/tag/v1.1.0',
+    liveDemo: 'https://github.com/hidecard/mm-kids-code/releases/tag/v1.2.0',
     source: 'https://github.com/hidecard/mm-kids-code',
     detailedDescription: `Mm Kids Code
 Block coding for kids, Burmese-first with English, fully offline. Lessons and challenges form a ladder into Mm Code. Part of the AtuThin ecosystem.
 
-Role: Creator, 2026–Present. Status: Active, v1.1.0 released.
-Live: https://github.com/hidecard/mm-kids-code/releases/tag/v1.1.0
+Role: Creator, 2026–Present. Status: Active, v1.2.0 released.
+Live: https://github.com/hidecard/mm-kids-code/releases/tag/v1.2.0
 Source: https://github.com/hidecard/mm-kids-code`
   },
 {
     title: 'Mm Shop POS',
     slug: 'mm-shop-pos',
-    description: 'Burmese POS, inventory and credit ledger for Myanmar small shops — Flutter for Android and Windows, fully offline (v1.5.0).',
+    description: 'Burmese POS, inventory and credit ledger for Myanmar small shops — Flutter for Android and Windows, fully offline (v1.5.1).',
     technologies: ['Flutter', 'Dart', 'SQLite'],
     category: 'AI / Product',
     status: 'Active',
     role: 'Creator',
     period: '2026–Present',
     featured: true,
-    liveDemo: 'https://github.com/hidecard/mm-shop/releases/tag/v1.5.0',
-    source: 'https://github.com/hidecard/mm-shop',
     detailedDescription: `Mm Shop POS
 Burmese point-of-sale, inventory and credit ledger for Myanmar small shops. Flutter for Android and Windows, fully offline.
 
-Role: Creator, 2026–Present. Status: Active, v1.5.0 released for Android and Windows.
-Live: https://github.com/hidecard/mm-shop/releases/tag/v1.5.0
-Source: https://github.com/hidecard/mm-shop`
+Role: Creator, 2026–Present. Status: Active, v1.5.1 released for Android and Windows.`
   },
 {
     title: 'Zepa Studio',
@@ -376,6 +368,114 @@ On-device AI assistant tool running local Qwen models, free and cross-platform w
 Role: Creator, 2026–Present. Status: Active, v0.4.0 released.
 Live: https://github.com/hidecard/Zap-Ai-Tool/releases/tag/v0.4.0
 Source: https://github.com/hidecard/Zap-Ai-Tool`
+  },
+{
+    title: 'Mm NayNan',
+    slug: 'mm-naynan',
+    description: 'Myanmar astrology web app (နေ့နံ) — daily, monthly and yearly readings by day sign, Mahabote chart, numerology, tarot, dream dictionary and Myanmar calendar tools, live on the web (v1.7).',
+    technologies: ['React', 'Vite', 'TypeScript', 'Turso', 'Vercel'],
+    category: 'AI / Product',
+    status: 'Active',
+    role: 'Creator',
+    period: '2026–Present',
+    featured: true,
+    liveDemo: 'https://mm-naynan.vercel.app',
+    source: 'https://github.com/hidecard/mm-naynan',
+    features: [
+      'Eight Myanmar day signs (Wednesday afternoon = Rahu) with daily, monthly and yearly readings across seven life categories.',
+      'Traditional Mahabote seven-house chart, numerology (phone, name, life path, house and car), compatibility and a Myanmar calendar converter.',
+      '78-card tarot (1/3/5-card, love/work/money, yes/no), a 220-entry dream dictionary, baby names and auspicious-day tools.',
+      'React + Vite + TypeScript with Turso (libSQL) through Vercel serverless API routes; Pro lifetime tier with an admin approval dashboard.'
+    ],
+    detailedDescription: `Mm NayNan
+Myanmar astrology web app (နေ့နံ) with daily, monthly and yearly readings by day sign, a traditional Mahabote chart, numerology, tarot, a dream dictionary and Myanmar calendar tools.
+
+Built with React, Vite and TypeScript, with Turso (libSQL) behind Vercel serverless API routes. A Pro lifetime tier is approved through an admin dashboard.
+
+Role: Creator, 2026–Present. Status: Active, v1.7 live on the web.
+Live: https://mm-naynan.vercel.app
+Source: https://github.com/hidecard/mm-naynan`
+  },
+{
+    title: 'Mm Freefall',
+    slug: 'mm-freefall',
+    description: 'Voice-and-screen agent — talk and it plans, confirms and clicks: Flutter app with a Go brain, Rust safety core and Zepa (.zp) packs, for Android, Windows and macOS (v0.3.0).',
+    technologies: ['Flutter', 'Go', 'Rust', 'Zepa'],
+    category: 'AI / Product',
+    status: 'Active',
+    role: 'Creator',
+    period: '2026–Present',
+    featured: true,
+    liveDemo: 'https://github.com/hidecard/mm-freefall/releases/tag/v0.3.0',
+    source: 'https://github.com/hidecard/mm-freefall',
+    features: [
+      'Dry-run, Guide, Background and Drive modes with instant English/Myanmar switching and a demo planner.',
+      'Live turn-based voice/screen sessions with a companion overlay, Esc-twice/touch pause and per-app notes that never disable confirmations.',
+      'Go brain (serve/doctor/demo) plus a Rust core for the safety gate, grammar and protocol; Zepa .zp packs run via WASM.',
+      'Go MCP server (6 tools) behind the same safety gate; builds are unsigned and screen capture is one-shot.'
+    ],
+    detailedDescription: `Mm Freefall
+Voice-and-screen agent: talk and it plans, confirms and clicks. A Flutter app with a Go brain, a Rust safety core and Zepa (.zp) packs, for Android, Windows and macOS.
+
+Safety first: consequential actions need confirmation, per-app notes never disable confirms, and the MCP server runs behind the same gate. Builds are unsigned and screen capture is one-shot.
+
+Role: Creator, 2026–Present. Status: Active, v0.3.0 released for Android, Windows and macOS.
+Live: https://github.com/hidecard/mm-freefall/releases/tag/v0.3.0
+Source: https://github.com/hidecard/mm-freefall`
+  },
+{
+    title: 'ShotVerdict',
+    slug: 'shotverdict',
+    description: 'Visual QA CLI for AI-built apps — screenshots checked for tofu glyphs, line clipping and font fallback in complex scripts, plus passive web security checks (v1.5.0, npm shotverdict).',
+    technologies: ['TypeScript', 'Playwright', 'CLI', 'MCP'],
+    category: 'Developer tools',
+    status: 'Active',
+    role: 'Creator',
+    period: '2026–Present',
+    featured: true,
+    liveDemo: 'https://www.npmjs.com/package/shotverdict',
+    source: 'https://github.com/hidecard/shotverdict',
+    features: [
+      'Complex-script wedge: tofu-glyph, line-clipping and font-fallback detection that screenshot diffs miss.',
+      'Chromium, Firefox and WebKit plus Storybook support, font-scale and focus-visible checks.',
+      'Passive web security checks alongside visual QA — a scanner, not a penetration test.',
+      'Ships as an npm CLI with a GitHub Action, an agent skill and an MCP server; docs in English and Myanmar.'
+    ],
+    detailedDescription: `ShotVerdict
+Visual QA CLI for AI-built apps: screenshots checked for tofu glyphs, line clipping and font fallback in complex scripts, plus passive web security checks.
+
+Built with TypeScript and Playwright, published on npm with a GitHub Action, an agent skill and an MCP server. Honest limit: tofu detection measures the checking machine's fonts, and the security side is passive, not a penetration test.
+
+Role: Creator, 2026–Present. Status: Active, v1.5.0 on npm.
+Live: https://www.npmjs.com/package/shotverdict
+Source: https://github.com/hidecard/shotverdict`
+  },
+{
+    title: 'Zepa Skills + MCP',
+    slug: 'zepa-skills',
+    description: 'Agent skills and an MCP server for the Zepa language — 4 skills (zepa, zepa-web, zepa-packages, zepa-debug) plus a Rust stdio MCP server with 9 tools including sandboxed zepa_run (v0.3.1).',
+    technologies: ['Rust', 'MCP', 'Zepa', 'Agent Skills'],
+    category: 'Developer tools',
+    status: 'Active',
+    role: 'Creator',
+    period: '2026–Present',
+    featured: true,
+    liveDemo: 'https://github.com/ZepaLang-Dev/zepa-skills/releases/tag/v0.3.1',
+    source: 'https://github.com/ZepaLang-Dev/zepa-skills',
+    features: [
+      'Four agent skills — zepa, zepa-web, zepa-packages and zepa-debug — verified against the released Zepa v2.14.0 binary.',
+      'Rust stdio MCP server with 9 tools, including sandboxed zepa_run (untrusted mode, temp dir, timeout and output caps; filesystem and network denied).',
+      'Docs-drift CI gate keeps the skills in sync with the language release.',
+      'Published as zepa-mcp on npm and in the MCP Registry; Linux, Windows and macOS arm64 builds (unsigned).'
+    ],
+    detailedDescription: `Zepa Skills + MCP
+Agent skills and an MCP server for the Zepa programming language: four skills (zepa, zepa-web, zepa-packages, zepa-debug) plus a Rust stdio MCP server with 9 tools.
+
+The sandboxed zepa_run tool runs untrusted code in a temp directory with timeouts and caps, with filesystem and network access denied. Skills are verified against the released Zepa binary and kept in sync by a docs-drift CI gate.
+
+Role: Creator, 2026–Present. Status: Active, v0.3.1 released.
+Live: https://github.com/ZepaLang-Dev/zepa-skills/releases/tag/v0.3.1
+Source: https://github.com/ZepaLang-Dev/zepa-skills`
   },
 {
     title: 'WeCare',
@@ -467,7 +567,7 @@ Source: https://github.com/hidecard/mm-career-ai`
 {
     title: 'Zepa VS Code Ext',
     slug: 'zap-vs-code-ext',
-    description: 'Official Visual Studio Code syntax highlighting and language extension for the Zepa programming language — Marketplace v0.3.0 (v0.3.1 in repo, pending publish).',
+    description: 'Official Visual Studio Code syntax highlighting and language extension for the Zepa programming language — Marketplace v0.3.1 live.',
     technologies: ['TypeScript', 'VS Code API', 'tmLanguage'],
     category: 'Developer tools',
     status: 'Published',
@@ -477,7 +577,7 @@ Source: https://github.com/hidecard/mm-career-ai`
     detailedDescription: `Zepa VS Code Ext
 Official Visual Studio Code syntax highlighting and language extension for the Zepa programming language.
 
-Role: Creator, 2023–Present. Status: Published.`
+Role: Creator, 2023–Present. Status: Published, Marketplace v0.3.1 live.`
   },
 {
     title: 'Code Notes Manager',
@@ -497,7 +597,7 @@ Role: Creator, 2023–Present. Status: Published.`
 {
     title: 'OneKit Library',
     slug: 'onekit',
-    description: 'A lightweight JavaScript library published on npm (onekit-js v3.1.19) for DOM manipulation, animation, reactive state and routing — 530/530 tests passing.',
+    description: 'A lightweight JavaScript library for DOM manipulation, animation, reactive state and routing — repo v3.2.1, npm onekit-js v3.1.19, 530/530 tests passing.',
     technologies: ['JavaScript', 'ES Modules', 'DOM'],
     category: 'Library',
     status: 'npm',
@@ -509,7 +609,7 @@ Role: Creator, 2023–Present. Status: Published.`
     detailedDescription: `OneKit Library
 A lightweight JavaScript library published on npm for DOM manipulation, animation, reactive state and routing.
 
-Role: Creator, 2022–Present. Status: npm, v3.1.19 (530/530 tests).
+Role: Creator, 2022–Present. Status: repo v3.2.1, npm v3.1.19 (530/530 tests).
 Live: https://www.npmjs.com/package/onekit-js
 Source: https://github.com/hidecard/onekit-js`
   },
