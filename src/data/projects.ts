@@ -1,4 +1,4 @@
-// Projects data — 31 cards, version + private-repo link refresh 2026-12-31.
+// Projects data — 32 cards, Jan 1 refresh 2027-01-01 (Flutter UI Peek added; ShotVerdict v3.0.0, Mm Freefall v1.1.0, Mm AI Train Engine v2.9.0 — releases verified 2027-01-01).
 // Order, titles, descriptions, categories, statuses, roles, periods,
 // technologies and links match the live Selected Work section.
 // Extracted from src/components/sections/projects.tsx so the homepage
@@ -132,14 +132,14 @@ Source: https://github.com/hidecard/mm-speech`
 {
     title: 'Mm AI Train Engine',
     slug: 'mm-ai-train-engine',
-    description: 'A free offline AI training engine and CLI written from scratch in pure Rust — tensor, autodiff, MLP, Transformer and CNN training with custom model output, no framework and no API key (v2.3.0).',
+    description: 'A free offline AI training engine and CLI written from scratch in pure Rust — tensor, autodiff, MLP, Transformer and CNN training with custom model output, no framework and no API key (v2.9.0).',
     technologies: ['Rust', 'CLI', 'Flutter'],
     category: 'Developer tools',
     status: 'Active',
     role: 'Creator',
     period: '2026–Present',
     featured: true,
-    liveDemo: 'https://github.com/hidecard/mm-ai-train-engine/releases/tag/v2.3.0',
+    liveDemo: 'https://github.com/hidecard/mm-ai-train-engine/releases/tag/v2.9.0',
     source: 'https://github.com/hidecard/mm-ai-train-engine',
     features: [
       'Pure Rust, std-only core built from scratch: tensors, automatic differentiation and optimizers such as AdamW.',
@@ -152,8 +152,8 @@ A free offline AI training engine and CLI written from scratch in pure Rust — 
 
 The engine itself is the project: tensors, automatic differentiation, MLP, Transformer and CNN training implemented by hand in std-only Rust. Train from CSV or numeric JSONL with a custom output definition, save and export the model, then reuse it as a bot from the CLI or the Flutter Train + Bot app.
 
-Role: Creator, 2026–Present. Status: Active, v2.3.0 released.
-Live: https://github.com/hidecard/mm-ai-train-engine/releases/tag/v2.3.0
+Role: Creator, 2026–Present. Status: Active, v2.9.0 released.
+Live: https://github.com/hidecard/mm-ai-train-engine/releases/tag/v2.9.0
 Source: https://github.com/hidecard/mm-ai-train-engine`
   },
 {
@@ -399,14 +399,14 @@ Source: https://github.com/hidecard/mm-naynan`
 {
     title: 'Mm Freefall',
     slug: 'mm-freefall',
-    description: 'Voice-and-screen agent — talk and it plans, confirms and clicks: Flutter app with a Go brain, Rust safety core and Zepa (.zp) packs, for Android, Windows and macOS (v0.3.0).',
+    description: 'Voice-and-screen agent — talk and it plans, confirms and clicks: Flutter app with a Go brain, Rust safety core and Zepa (.zp) packs, for Android, Windows and macOS (v1.1.0).',
     technologies: ['Flutter', 'Go', 'Rust', 'Zepa'],
     category: 'AI / Product',
     status: 'Active',
     role: 'Creator',
     period: '2026–Present',
     featured: true,
-    liveDemo: 'https://github.com/hidecard/mm-freefall/releases/tag/v0.3.0',
+    liveDemo: 'https://github.com/hidecard/mm-freefall/releases/tag/v1.1.0',
     source: 'https://github.com/hidecard/mm-freefall',
     features: [
       'Dry-run, Guide, Background and Drive modes with instant English/Myanmar switching and a demo planner.',
@@ -419,14 +419,14 @@ Voice-and-screen agent: talk and it plans, confirms and clicks. A Flutter app wi
 
 Safety first: consequential actions need confirmation, per-app notes never disable confirms, and the MCP server runs behind the same gate. Builds are unsigned and screen capture is one-shot.
 
-Role: Creator, 2026–Present. Status: Active, v0.3.0 released for Android, Windows and macOS.
-Live: https://github.com/hidecard/mm-freefall/releases/tag/v0.3.0
+Role: Creator, 2026–Present. Status: Active, v1.1.0 released for Android, Windows and macOS.
+Live: https://github.com/hidecard/mm-freefall/releases/tag/v1.1.0
 Source: https://github.com/hidecard/mm-freefall`
   },
 {
     title: 'ShotVerdict',
     slug: 'shotverdict',
-    description: 'Visual QA CLI for AI-built apps — screenshots checked for tofu glyphs, line clipping and font fallback in complex scripts, plus passive web security checks (v1.5.0, npm shotverdict).',
+    description: 'Visual QA CLI for AI-built apps — screenshots checked for tofu glyphs, line clipping and font fallback in complex scripts, plus passive web security checks (v3.0.0, npm shotverdict).',
     technologies: ['TypeScript', 'Playwright', 'CLI', 'MCP'],
     category: 'Developer tools',
     status: 'Active',
@@ -437,7 +437,7 @@ Source: https://github.com/hidecard/mm-freefall`
     source: 'https://github.com/hidecard/shotverdict',
     features: [
       'Complex-script wedge: tofu-glyph, line-clipping and font-fallback detection that screenshot diffs miss.',
-      'Chromium, Firefox and WebKit plus Storybook support, font-scale and focus-visible checks.',
+      'Chromium, Firefox and WebKit plus Storybook support, font-scale and focus-visible checks; v3.0.0 adds multi-page docs, Tamil/Sinhala coverage and SvelteKit/Nuxt recipes.',
       'Passive web security checks alongside visual QA — a scanner, not a penetration test.',
       'Ships as an npm CLI with a GitHub Action, an agent skill and an MCP server; docs in English and Myanmar.'
     ],
@@ -446,9 +446,38 @@ Visual QA CLI for AI-built apps: screenshots checked for tofu glyphs, line clipp
 
 Built with TypeScript and Playwright, published on npm with a GitHub Action, an agent skill and an MCP server. Honest limit: tofu detection measures the checking machine's fonts, and the security side is passive, not a penetration test.
 
-Role: Creator, 2026–Present. Status: Active, v1.5.0 on npm.
+Role: Creator, 2026–Present. Status: Active, v3.0.0 on npm.
 Live: https://www.npmjs.com/package/shotverdict
 Source: https://github.com/hidecard/shotverdict`
+  },
+{
+    title: 'Flutter UI Peek',
+    slug: 'flutter-ui-peek',
+    image: '/projects/flutter-ui-peek.webp',
+    description: 'Preview registered Flutter screens in a phone frame inside VS Code, no emulator — manual screen register, device frames, all-devices grid and screenshot export (v0.4.0, VS Code Marketplace).',
+    technologies: ['Flutter', 'Dart', 'TypeScript', 'VS Code API'],
+    category: 'Developer tools',
+    status: 'Published',
+    role: 'Creator',
+    period: '2027–Present',
+    featured: true,
+    liveDemo: 'https://marketplace.visualstudio.com/items?itemName=ArkarYan.flutter-ui-peek',
+    source: 'https://github.com/hidecard/flutter-ui-peek',
+    features: [
+      'Manual screen register (no auto-detect in V1): preview real Flutter screens in a phone frame beside your code, with save-to-reload and auto-refresh.',
+      'Frame designs — punch-hole, Dynamic Island, notch, minimal or none — plus frame colors, fit zoom, device sizes, light/dark and text scale.',
+      'All-devices grid, screenshot PNG export and an overflow explanation card for the yellow/black stripes.',
+      'Setup command generates the preview harness without overwriting files and detects your app widget from lib/main.dart.',
+      'Honest limit: not an emulator replacement — native plugins need mocks and the final test is on a real phone.'
+    ],
+    detailedDescription: `Flutter UI Peek
+Preview registered Flutter screens in a phone frame inside VS Code, without an emulator. Screens are registered manually, rendered with Flutter Web at real device sizes, and refreshed on save.
+
+Frame designs (punch-hole, Dynamic Island, notch, minimal, none), fit zoom, an all-devices grid, screenshot PNG export and overflow guidance make phone layout problems visible while coding. Native plugins need mocks; final testing still belongs on a real phone.
+
+Role: Creator, 2027–Present. Status: Published, v0.4.0 on the VS Code Marketplace (ArkarYan.flutter-ui-peek).
+Live: https://marketplace.visualstudio.com/items?itemName=ArkarYan.flutter-ui-peek
+Source: https://github.com/hidecard/flutter-ui-peek`
   },
 {
     title: 'Zepa Skills + MCP',
