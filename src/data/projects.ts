@@ -1,4 +1,4 @@
-// Projects data — 32 cards, Jan 1 refresh 2027-01-01 (Flutter UI Peek added; ShotVerdict v3.0.0, Mm Freefall v1.1.0, Mm AI Train Engine v2.9.0 — releases verified 2027-01-01).
+// Projects data — 32 cards, Jan 1 evening refresh 2027-01-01 (Mm Shop POS v1.5.3; Solo VPN card updated to the 2027 Flutter + Cloudflare Worker project, tag v0.1.12 on GitHub; ShotVerdict v3.1.0, Mm Freefall v1.1.0, Mm AI Train Engine v2.9.0, Flutter UI Peek v0.4.0 — verified 2027-01-01).
 // Order, titles, descriptions, categories, statuses, roles, periods,
 // technologies and links match the live Selected Work section.
 // Extracted from src/components/sections/projects.tsx so the homepage
@@ -296,7 +296,7 @@ Source: https://github.com/hidecard/mm-kids-code`
 {
     title: 'Mm Shop POS',
     slug: 'mm-shop-pos',
-    description: 'Burmese POS, inventory and credit ledger for Myanmar small shops — Flutter for Android and Windows, fully offline (v1.5.1).',
+    description: 'Burmese POS, inventory and credit ledger for Myanmar small shops — Flutter for Android, Windows and macOS, fully offline (v1.5.3).',
     technologies: ['Flutter', 'Dart', 'SQLite'],
     category: 'AI / Product',
     status: 'Active',
@@ -304,9 +304,9 @@ Source: https://github.com/hidecard/mm-kids-code`
     period: '2026–Present',
     featured: true,
     detailedDescription: `Mm Shop POS
-Burmese point-of-sale, inventory and credit ledger for Myanmar small shops. Flutter for Android and Windows, fully offline.
+Burmese point-of-sale, inventory and credit ledger for Myanmar small shops. Flutter for Android, Windows and macOS, fully offline, with receipt printing.
 
-Role: Creator, 2026–Present. Status: Active, v1.5.1 released for Android and Windows.`
+Role: Creator, 2026–Present. Status: Active, v1.5.3 released for Android, Windows and macOS.`
   },
 {
     title: 'Zepa Studio',
@@ -426,7 +426,7 @@ Source: https://github.com/hidecard/mm-freefall`
 {
     title: 'ShotVerdict',
     slug: 'shotverdict',
-    description: 'Visual QA CLI for AI-built apps — screenshots checked for tofu glyphs, line clipping and font fallback in complex scripts, plus passive web security checks (v3.0.0, npm shotverdict).',
+    description: 'Visual QA CLI for AI-built apps — screenshots checked for tofu glyphs, line clipping and font fallback in complex scripts, plus passive web security checks (v3.1.0, npm shotverdict).',
     technologies: ['TypeScript', 'Playwright', 'CLI', 'MCP'],
     category: 'Developer tools',
     status: 'Active',
@@ -437,7 +437,7 @@ Source: https://github.com/hidecard/mm-freefall`
     source: 'https://github.com/hidecard/shotverdict',
     features: [
       'Complex-script wedge: tofu-glyph, line-clipping and font-fallback detection that screenshot diffs miss.',
-      'Chromium, Firefox and WebKit plus Storybook support, font-scale and focus-visible checks; v3.0.0 adds multi-page docs, Tamil/Sinhala coverage and SvelteKit/Nuxt recipes.',
+      'Chromium, Firefox and WebKit plus Storybook support, font-scale and focus-visible checks, including multi-page docs, Tamil/Sinhala coverage and SvelteKit/Nuxt recipes.',
       'Passive web security checks alongside visual QA — a scanner, not a penetration test.',
       'Ships as an npm CLI with a GitHub Action, an agent skill and an MCP server; docs in English and Myanmar.'
     ],
@@ -446,7 +446,7 @@ Visual QA CLI for AI-built apps: screenshots checked for tofu glyphs, line clipp
 
 Built with TypeScript and Playwright, published on npm with a GitHub Action, an agent skill and an MCP server. Honest limit: tofu detection measures the checking machine's fonts, and the security side is passive, not a penetration test.
 
-Role: Creator, 2026–Present. Status: Active, v3.0.0 on npm.
+Role: Creator, 2026–Present. Status: Active, v3.1.0 on npm.
 Live: https://www.npmjs.com/package/shotverdict
 Source: https://github.com/hidecard/shotverdict`
   },
@@ -663,17 +663,29 @@ Live: https://css-labs.vercel.app/`
 {
     title: 'Solo VPN',
     slug: 'solo-vpn',
-    description: 'A native Android VPN application focused on secure protocols, encryption and high-performance connectivity.',
-    technologies: ['Java', 'OpenVPN', 'Android SDK'],
+    description: 'Your own personal VPN — a Cloudflare Worker server you deploy yourself (VLESS/Trojan over WebSocket) plus a Burmese-first Flutter app for Android, Windows and macOS, free and open source for personal use (v0.1.12).',
+    technologies: ['Flutter', 'Cloudflare Workers', 'VLESS', 'Trojan', 'sing-box'],
     category: 'Mobile',
-    status: 'Archived',
-    role: 'Android Developer',
-    period: '2021–2022',
+    status: 'Active',
+    role: 'Creator',
+    period: '2027–Present',
     featured: true,
+    liveDemo: 'https://github.com/hidecard/solo-vpn/releases/tag/v0.1.12',
+    source: 'https://github.com/hidecard/solo-vpn',
+    features: [
+      'No account, no subscription service and nothing to buy: deploy the Worker to your own Cloudflare account and connect with your private subscription link.',
+      'Subscription import in base64, Clash/Mihomo and sing-box formats; VLESS, VMess, Trojan, Shadowsocks, Hysteria2 and TUIC share links parsed.',
+      'Burmese-first Flutter app (English included) with latency ping and favourites, plus a Chrome extension that uses the desktop local core.',
+      'Honest limit: in active development for personal use — connection fixes are still landing release by release.'
+    ],
     detailedDescription: `Solo VPN
-A native Android VPN application focused on secure protocols, encryption and high-performance connectivity.
+Your own personal VPN: a small Cloudflare Worker server you deploy to your own Cloudflare account, plus a Flutter app for Android, Windows and macOS. The Worker serves VLESS and Trojan over WebSocket + TLS with a private subscription endpoint; traffic goes through your own Worker, nobody else's server.
 
-Role: Android Developer, 2021–2022. Status: Archived.`
+Free and open source (GPL-3.0) for personal use — no account to create, no subscription to buy. Burmese-first UI with English included.
+
+Role: Creator, 2027–Present. Status: Active, v0.1.12 tagged on GitHub, in active development.
+Live: https://github.com/hidecard/solo-vpn/releases/tag/v0.1.12
+Source: https://github.com/hidecard/solo-vpn`
   },
 {
     title: 'KG English App',
