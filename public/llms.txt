@@ -5,7 +5,7 @@ Site: https://arkaryan.net/
 About
 - Arkar Yan is a full-stack developer, software architect, and educator.
 - He builds modern web/mobile systems and teaches practical development to Myanmar students.
-- Core domains: enterprise SaaS, AI solutions, cybersecurity advocacy, and software architecture. Founder & Creator of AtuThin (atuthin.com, 396 courses / 40,133 lessons) and YBS AI. 31 featured projects including AtuThin, Database Engineering Studio, Mm Cut, Mm Speech, Mm AI Train Engine, Zepa, CortexEnv, YBS AI, Mm Exam, Mm Lang Exam, Mm Code, Mm Kids Code, Mm Shop POS, Zepa Studio, Codexa Scanner, Zap Ai Tool, Mm NayNan, Mm Freefall, ShotVerdict and Zepa Skills + MCP.
+- Core domains: enterprise SaaS, AI solutions, cybersecurity advocacy, and software architecture. Founder & Creator of AtuThin (atuthin.com, 396 courses / 40,133 lessons) and YBS AI. 32 featured projects including AtuThin, Database Engineering Studio, Mm Cut, Mm Speech, Mm AI Train Engine, Zepa, CortexEnv, YBS AI, Mm Exam, Mm Lang Exam, Mm Code, Mm Kids Code, Mm Shop POS, Zepa Studio, Codexa Scanner, Zap Ai Tool, Mm NayNan, Mm Freefall, ShotVerdict, Flutter UI Peek and Zepa Skills + MCP.
 
 What you can find on this site
 - Portfolio & personal profile
@@ -27,15 +27,16 @@ Projects by Arkar Yan
 - Database Engineering Studio: local database engineering platform (Go + Wails + React)
 - Mm Cut: free cross-platform video editor with on-device Burmese AI captions/voice
 - Mm Speech: offline Burmese dictation, transcription, AI voice and Zawgyi/Unicode conversion
-- Mm AI Train Engine: pure-Rust AI training engine and CLI built from scratch
+- Mm AI Train Engine: pure-Rust AI training engine and CLI built from scratch (v2.9.0)
 - Zepa: programming language (.zp) with Rust compiler/VM, B4-certified; docs zepalang-dev.github.io/Zepa-Docs/, playground Zepa Studio
 - Mm Exam / Mm Lang Exam / Mm Code / Mm Kids Code: offline Burmese AtuThin-ecosystem learning apps
 - Mm Shop POS: offline Burmese POS/inventory/credit ledger
 - Codexa Scanner: security scanner with English/Myanmar playbook
 - Zap Ai Tool: on-device AI assistant (name kept)
 - Mm NayNan: Myanmar astrology web app (day signs, Mahabote, numerology, tarot) live at mm-naynan.vercel.app (v1.7)
-- Mm Freefall: voice-and-screen agent, Flutter + Go brain + Rust safety core + Zepa packs (v0.3.0)
-- ShotVerdict: visual QA CLI for AI-built apps, complex-script tofu/clipping checks + passive web security checks (v1.5.0, npm)
+- Mm Freefall: voice-and-screen agent, Flutter + Go brain + Rust safety core + Zepa packs (v1.1.0)
+- ShotVerdict: visual QA CLI for AI-built apps, complex-script tofu/clipping checks + passive web security checks (v3.0.0, npm)
+- Flutter UI Peek: preview registered Flutter screens in a phone frame inside VS Code, no emulator (v0.4.0, VS Code Marketplace ArkarYan.flutter-ui-peek)
 - Zepa Skills + MCP: 4 agent skills + Rust MCP server (9 tools, sandboxed zepa_run) for the Zepa language (v0.3.1)
 - CortexEnv: Rust sandbox runtime (Wasmtime + Axum)
 - YBS AI (Intelligent Public Transport): AI-powered bus route guide for Yangon, Myanmar
@@ -60,5 +61,5 @@ Identity / Branding
 Contact
 - Email: info@arkaryan.net
 
-Last updated: 2026-12-31
+Last updated: 2027-01-01
 
