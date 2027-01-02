@@ -1,4 +1,4 @@
-// Projects data — 32 cards, Jan 1 evening refresh 2027-01-01 (Mm Shop POS v1.5.3; Solo VPN card updated to the 2027 Flutter + Cloudflare Worker project, tag v0.1.12 on GitHub; ShotVerdict v3.1.0, Mm Freefall v1.1.0, Mm AI Train Engine v2.9.0, Flutter UI Peek v0.4.0 — verified 2027-01-01).
+// Projects data — 32 cards, Jan 1 evening refresh 2027-01-01 (Mm Shop POS v1.6.1; Solo VPN card updated to the 2027 Flutter + Cloudflare Worker project, tag v0.1.12 on GitHub; ShotVerdict v3.5.0, Mm Freefall v1.3.1, Mm AI Train Engine v3.1.1, Flutter UI Peek v0.4.0 — verified 2027-01-01).
 // Order, titles, descriptions, categories, statuses, roles, periods,
 // technologies and links match the live Selected Work section.
 // Extracted from src/components/sections/projects.tsx so the homepage
@@ -132,14 +132,14 @@ Source: https://github.com/hidecard/mm-speech`
 {
     title: 'Mm AI Train Engine',
     slug: 'mm-ai-train-engine',
-    description: 'A free offline AI training engine and CLI written from scratch in pure Rust — tensor, autodiff, MLP, Transformer and CNN training with custom model output, no framework and no API key (v2.9.0).',
+    description: 'A free offline AI training engine and CLI written from scratch in pure Rust — tensor, autodiff, MLP, Transformer and CNN training with custom model output, no framework and no API key (v3.1.1).',
     technologies: ['Rust', 'CLI', 'Flutter'],
     category: 'Developer tools',
     status: 'Active',
     role: 'Creator',
     period: '2026–Present',
     featured: true,
-    liveDemo: 'https://github.com/hidecard/mm-ai-train-engine/releases/tag/v2.9.0',
+    liveDemo: 'https://github.com/hidecard/mm-ai-train-engine/releases/tag/v3.1.1',
     source: 'https://github.com/hidecard/mm-ai-train-engine',
     features: [
       'Pure Rust, std-only core built from scratch: tensors, automatic differentiation and optimizers such as AdamW.',
@@ -152,15 +152,15 @@ A free offline AI training engine and CLI written from scratch in pure Rust — 
 
 The engine itself is the project: tensors, automatic differentiation, MLP, Transformer and CNN training implemented by hand in std-only Rust. Train from CSV or numeric JSONL with a custom output definition, save and export the model, then reuse it as a bot from the CLI or the Flutter Train + Bot app.
 
-Role: Creator, 2026–Present. Status: Active, v2.9.0 released.
-Live: https://github.com/hidecard/mm-ai-train-engine/releases/tag/v2.9.0
+Role: Creator, 2026–Present. Status: Active, v3.1.1 released.
+Live: https://github.com/hidecard/mm-ai-train-engine/releases/tag/v3.1.1
 Source: https://github.com/hidecard/mm-ai-train-engine`
   },
 {
     title: 'Zepa',
     slug: 'zepa-lang',
     image: '/projects/zepa-lang.webp',
-    description: 'Zepa (ဇီပါ), formerly Zap — a programming language with a Rust compiler, VM and toolchain (.zp files), v2.14.0 on Linux and Windows (macOS pending, partial B4), 79-package registry with `web` 0.2.0, VS Code extension, SDKs and a browser playground (Zepa Studio). `http_serve` is on master for v2.15, not in v2.14.0. The CLI is the Rust reference implementation.',
+    description: 'Zepa (ဇီပါ), formerly Zap — a programming language with a Rust compiler, VM and toolchain (.zp files), v2.15.0 on Linux and Windows only (macOS pending, partial B4), 79-package registry with `web` 0.3.0 and `auth` 0.2.0, VS Code extension, SDKs and a browser playground (Zepa Studio). `http_serve` is on master for v2.15, not in v2.14.0. The CLI is the Rust reference implementation.',
     technologies: ['Rust', 'Compiler', 'CLI', 'TypeScript'],
     category: 'Developer tools',
     status: 'Active',
@@ -170,7 +170,7 @@ Source: https://github.com/hidecard/mm-ai-train-engine`
     liveDemo: 'https://zepalang-dev.github.io/zepa-studio/',
     source: 'https://github.com/hidecard/zepa',
     detailedDescription: `Zepa
-Zepa (ဇီပါ), formerly Zap — a programming language with a Rust compiler, VM and toolchain (.zp files). Partial B4 on Linux and Windows; latest release v2.14.0. The CLI is the Rust reference implementation (self-hosting is a goal, not a current claim). Includes a VS Code extension and SDKs.
+Zepa (ဇီပါ), formerly Zap — a programming language with a Rust compiler, VM and toolchain (.zp files). Partial B4 on Linux and Windows; latest release v2.15.0 (Linux and Windows only, macOS pending). The CLI is the Rust reference implementation (self-hosting is a goal, not a current claim). Includes a VS Code extension and SDKs.
 
 Role: Creator & Lead Developer, 2024–Present. Status: Active.
 Live: https://zepalang-dev.github.io/zepa-studio/ (Zepa Studio WASM playground)
@@ -181,7 +181,7 @@ Also published on the VS Code Marketplace.`
 {
     title: 'CortexEnv',
     slug: 'cortexenv',
-    description: 'A secure execution sandbox and Rust workspace for AI-generated code featuring Wasmtime WASM isolation and resource limits. Phase 29 added the multi-node worker pool and autoscaling; Phase 30 adds the Redis queue and Tauri desktop shell (real-Redis and native-build paths unverified). External beta gate still in progress — not a hostile-code boundary yet.',
+    description: 'A secure execution sandbox and Rust workspace for AI-generated code featuring Wasmtime WASM isolation and resource limits. Phase 29 added the multi-node worker pool and autoscaling; Phase 33 is current (external beta NOT passed); Phase 30 added the Redis queue and Tauri desktop shell (real-Redis and native-build paths unverified). External beta gate still in progress — not a hostile-code boundary yet.',
     technologies: ['Rust', 'Wasmtime', 'WebAssembly', 'Security'],
     category: 'Security / AI',
     status: 'Open source',
@@ -201,7 +201,7 @@ Source: https://github.com/hidecard/CortexEnv`
     title: 'YBS AI',
     slug: 'ybs-ai',
     image: '/projects/ybs-ai.webp',
-    description: 'Yangon YBS Guide (YBS AI) v3.6.6 — an intelligent bus route guide for Yangon with offline routes, nearest stops, NFC card reading, BFS routing and Burmese voice alerts.',
+    description: 'Yangon YBS Guide (YBS AI) v3.7.0 — an intelligent bus route guide for Yangon with offline routes, nearest stops, NFC card reading, BFS routing and Burmese voice alerts.',
     technologies: ['Flutter', 'Dart', 'Gemini AI', 'SQLite'],
     category: 'AI / Product',
     status: 'Play Store',
@@ -213,7 +213,7 @@ Source: https://github.com/hidecard/CortexEnv`
     detailedDescription: `YBS AI
 An intelligent bus route guide for Yangon with offline functionality, NFC card reading, BFS routing and Burmese voice alerts.
 
-Role: Founder & Creator, 2025–Present. Status: Play Store, v3.6.6.
+Role: Founder & Creator, 2025–Present. Status: Play Store, v3.7.0.
 Live: Google Play (net.arkaryan.ybs_ai)
 Source: https://github.com/hidecard/YBS-AI-App
 Route data: https://github.com/hidecard/yangon-ybs-guide`
@@ -296,7 +296,7 @@ Source: https://github.com/hidecard/mm-kids-code`
 {
     title: 'Mm Shop POS',
     slug: 'mm-shop-pos',
-    description: 'Burmese POS, inventory and credit ledger for Myanmar small shops — Flutter for Android, Windows and macOS, fully offline (v1.5.3).',
+    description: 'Burmese POS, inventory and credit ledger for Myanmar small shops — Flutter for Android, Windows and macOS, fully offline (v1.6.1).',
     technologies: ['Flutter', 'Dart', 'SQLite'],
     category: 'AI / Product',
     status: 'Active',
@@ -306,7 +306,7 @@ Source: https://github.com/hidecard/mm-kids-code`
     detailedDescription: `Mm Shop POS
 Burmese point-of-sale, inventory and credit ledger for Myanmar small shops. Flutter for Android, Windows and macOS, fully offline, with receipt printing.
 
-Role: Creator, 2026–Present. Status: Active, v1.5.3 released for Android, Windows and macOS.`
+Role: Creator, 2026–Present. Status: Active, v1.6.1 released for Android, Windows and macOS.`
   },
 {
     title: 'Zepa Studio',
@@ -426,7 +426,7 @@ Source: https://github.com/hidecard/mm-freefall`
 {
     title: 'ShotVerdict',
     slug: 'shotverdict',
-    description: 'Visual QA CLI for AI-built apps — screenshots checked for tofu glyphs, line clipping and font fallback in complex scripts, plus passive web security checks (v3.1.0, npm shotverdict).',
+    description: 'Visual QA CLI for AI-built apps — screenshots checked for tofu glyphs, line clipping and font fallback in complex scripts, plus passive web security checks (v3.5.0, npm shotverdict).',
     technologies: ['TypeScript', 'Playwright', 'CLI', 'MCP'],
     category: 'Developer tools',
     status: 'Active',
@@ -446,7 +446,7 @@ Visual QA CLI for AI-built apps: screenshots checked for tofu glyphs, line clipp
 
 Built with TypeScript and Playwright, published on npm with a GitHub Action, an agent skill and an MCP server. Honest limit: tofu detection measures the checking machine's fonts, and the security side is passive, not a penetration test.
 
-Role: Creator, 2026–Present. Status: Active, v3.1.0 on npm.
+Role: Creator, 2026–Present. Status: Active, v3.5.0 on npm.
 Live: https://www.npmjs.com/package/shotverdict
 Source: https://github.com/hidecard/shotverdict`
   },
@@ -626,7 +626,7 @@ Role: Creator, 2023–Present. Status: Published.`
 {
     title: 'OneKit Library',
     slug: 'onekit',
-    description: 'A lightweight JavaScript library for DOM manipulation, animation, reactive state and routing — repo v3.2.1, npm onekit-js v3.1.19, 530/530 tests passing.',
+    description: 'A lightweight JavaScript library for DOM manipulation, animation, reactive state and routing — repo v3.2.1 (onekitjs rename pending, not yet published), npm onekit-js v3.1.19, 557 tests passing.',
     technologies: ['JavaScript', 'ES Modules', 'DOM'],
     category: 'Library',
     status: 'npm',
@@ -638,7 +638,7 @@ Role: Creator, 2023–Present. Status: Published.`
     detailedDescription: `OneKit Library
 A lightweight JavaScript library published on npm for DOM manipulation, animation, reactive state and routing.
 
-Role: Creator, 2022–Present. Status: repo v3.2.1, npm v3.1.19 (530/530 tests).
+Role: Creator, 2022–Present. Status: repo v3.2.1 (onekitjs rename pending, not yet published), npm v3.1.19 (557 tests).
 Live: https://www.npmjs.com/package/onekit-js
 Source: https://github.com/hidecard/onekit-js`
   },
