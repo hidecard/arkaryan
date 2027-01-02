@@ -27,24 +27,24 @@ Projects by Arkar Yan
 - Database Engineering Studio: local database engineering platform (Go + Wails + React)
 - Mm Cut: free cross-platform video editor with on-device Burmese AI captions/voice
 - Mm Speech: offline Burmese dictation, transcription, AI voice and Zawgyi/Unicode conversion
-- Mm AI Train Engine: pure-Rust AI training engine and CLI built from scratch (v2.9.0)
-- Zepa: programming language (.zp) with Rust compiler/VM, v2.14.0 Linux+Windows (partial B4, macOS pending); docs zepalang-dev.github.io/Zepa-Docs/, playground Zepa Studio
+- Mm AI Train Engine: pure-Rust AI training engine and CLI built from scratch (v3.1.1)
+- Zepa: programming language (.zp) with Rust compiler/VM, v2.15.0 Linux+Windows only (partial B4, macOS pending; registry web 0.3.0, auth 0.2.0); docs zepalang-dev.github.io/Zepa-Docs/, playground Zepa Studio
 - Mm Exam / Mm Lang Exam / Mm Code / Mm Kids Code: offline Burmese AtuThin-ecosystem learning apps
-- Mm Shop POS: offline Burmese POS/inventory/credit ledger for Android, Windows and macOS (v1.5.3)
+- Mm Shop POS: offline Burmese POS/inventory/credit ledger for Android, Windows and macOS (v1.6.1)
 - Codexa Scanner: security scanner with English/Myanmar playbook
 - Zap Ai Tool: on-device AI assistant (name kept)
 - Mm NayNan: Myanmar astrology web app (day signs, Mahabote, numerology, tarot) live at mm-naynan.vercel.app (v1.7)
-- Mm Freefall: voice-and-screen agent, Flutter + Go brain + Rust safety core + Zepa packs (v1.1.0)
-- ShotVerdict: visual QA CLI for AI-built apps, complex-script tofu/clipping checks + passive web security checks (v3.1.0, npm)
+- Mm Freefall: voice-and-screen agent, Flutter + Go brain + Rust safety core + Zepa packs (v1.3.1)
+- ShotVerdict: visual QA CLI for AI-built apps, complex-script tofu/clipping checks + passive web security checks (v3.5.0, npm)
 - Flutter UI Peek: preview registered Flutter screens in a phone frame inside VS Code, no emulator (v0.4.0, VS Code Marketplace ArkarYan.flutter-ui-peek)
 - Zepa Skills + MCP: 4 agent skills + Rust MCP server (9 tools, sandboxed zepa_run) for the Zepa language (v0.3.1)
-- CortexEnv: Rust sandbox runtime (Wasmtime + Axum)
-- YBS AI (Intelligent Public Transport): AI-powered bus route guide for Yangon, Myanmar
+- CortexEnv: Rust sandbox runtime (Wasmtime + Axum), Phase 33 (external beta NOT passed)
+- YBS AI (Intelligent Public Transport): AI-powered bus route guide for Yangon, Myanmar (v3.7.0)
 - MM Match: Tinder-style Telegram dating bot with swipe functionality
 - Solo VPN: personal VPN you deploy yourself — Cloudflare Worker server (VLESS/Trojan) + Burmese-first Flutter app for Android, Windows and macOS, GPL-3.0, personal use (v0.1.12, github.com/hidecard/solo-vpn)
 - KG English: Interactive educational mobile app for English language learning
 - DWMBlurGlass: Free open-source Windows blur effects application
-- OneKit - Modern JavaScript Library: Lightweight JS library for modern web development
+- OneKit - Modern JavaScript Library: Lightweight JS library for modern web development (onekitjs rename pending; repo v3.2.1 not yet published, 557 tests)
 - MM Career AI: AI-powered career guidance platform for Myanmar professionals
 - PhotoBooth: Interactive web-based photo booth application
 - Exam System: Secure online examination system with PDF rendering
